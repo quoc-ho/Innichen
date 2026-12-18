@@ -1,0 +1,85 @@
+% Run lualatex InnichenMath-Symbols.tex from samples/.
+\documentclass[11pt]{article}
+\usepackage[paperwidth=177mm,paperheight=239mm,left=18mm,right=18mm,top=15mm,bottom=15mm]{geometry}
+\usepackage{xcolor,amsmath,unicode-math}
+\setmainfont{Innichen}[Path=../build/otf/,Extension=.otf,UprightFont=*-Regular,
+  ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,Renderer=HarfBuzz]
+\input{InnichenMath-Setup.tex}
+\setmathfont[Path=../build/otf/]{InnichenMath-Regular.otf}
+\tracinglostchars=3
+\definecolor{ink}{HTML}{000000}
+\definecolor{green}{HTML}{7A324C}
+\definecolor{bronze}{HTML}{915029}
+\definecolor{hair}{HTML}{CEB8BF}
+\pagestyle{empty}\parindent=0pt
+\tracinglostchars=3
+\setlength{\parskip}{0pt}
+\newcommand{\captext}[1]{{\addfontfeatures{LetterSpace=7}\scshape #1}}
+\newcommand{\tinyhead}[1]{{\color{green}\fontsize{10}{12}\selectfont\captext{#1}}}
+\newcommand{\tagline}[1]{{\color{bronze}\fontsize{10}{12}\selectfont\captext{#1}}\par\nobreak\vspace{4pt}}
+\newcommand{\pagehead}[2]{\noindent\tinyhead{innichen math}\hfill\tinyhead{#1}\par\vspace{4pt}
+  {\color{hair}\hrule height .48pt}\vspace{14pt}
+  {\fontsize{25}{27}\selectfont #2\par}\vspace{14pt}}
+\newcommand{\foot}[1]{\vfill{\color{hair}\hrule height .48pt}\vspace{5pt}
+  {\color{green}\fontsize{9.5}{11}\selectfont #1\hfill\textit{Innichen Math}\enspace /\enspace \thepage\par}}
+\newcommand{\newpart}[1]{\vfill\tagline{#1}}
+\newcommand{\showline}[1]{\par\noindent\hbox to\linewidth{\hfil$\displaystyle #1$\hfil}\par}
+\newcommand{\row}[2]{\noindent\makebox[24mm][l]{\textit{#1}}$#2$\par}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Sh}{Sh}
+\DeclareMathOperator{\tr}{tr}
+
+\def\rowheight{53pt}
+\newcommand{\cell}[1]{\vbox to \rowheight{\hsize=.111\linewidth\offinterlineskip\vfil
+\hbox to \hsize{\hfil\vrule height 17pt depth 6pt width 0pt%
+\setbox0=\hbox{\fontsize{16}{18}\selectfont$\Umathchar 0 0 "#1\relax$}%
+\ifdim\dimexpr\ht0+\dp0\relax>21pt\relax\setbox0=\hbox{\resizebox*{!}{21pt}{\box0}}\fi
+\ifdim\wd0>39pt\relax\setbox0=\hbox{\resizebox{39pt}{!}{\box0}}\fi
+\box0\hfil}
+\vskip 3pt\hbox to \hsize{\hfil\color{green}\fontsize{8.5}{9}\selectfont\addfontfeatures{Numbers={Lining,Monospaced}}#1\hfil}\vfil}}
+
+\usepackage{graphicx}\begin{document}\color{ink}
+\pagehead{symbol index}{Arrows and harpoons}
+{\offinterlineskip
+\hbox{\cell{2190}\cell{2191}\cell{2192}\cell{2193}\cell{2194}\cell{2195}\cell{2196}\cell{2197}\cell{2198}}
+\hbox{\cell{2199}\cell{219A}\cell{219B}\cell{219C}\cell{219D}\cell{219E}\cell{219F}\cell{21A0}\cell{21A1}}
+\hbox{\cell{21A2}\cell{21A3}\cell{21A4}\cell{21A5}\cell{21A6}\cell{21A7}\cell{21A8}\cell{21A9}\cell{21AA}}
+\hbox{\cell{21AB}\cell{21AC}\cell{21AD}\cell{21AE}\cell{21AF}\cell{21B0}\cell{21B1}\cell{21B2}\cell{21B3}}
+\hbox{\cell{21B4}\cell{21B5}\cell{21B6}\cell{21B7}\cell{21B8}\cell{21B9}\cell{21BA}\cell{21BB}\cell{21BC}}
+\hbox{\cell{21BD}\cell{21BE}\cell{21BF}\cell{21C0}\cell{21C1}\cell{21C2}\cell{21C3}\cell{21C4}\cell{21C5}}
+\hbox{\cell{21C6}\cell{21C7}\cell{21C8}\cell{21C9}\cell{21CA}\cell{21CB}\cell{21CC}\cell{21CD}\cell{21CE}}
+\hbox{\cell{21CF}\cell{21D0}\cell{21D1}\cell{21D2}\cell{21D3}\cell{21D4}\cell{21D5}\cell{21D6}\cell{21D7}}
+}
+\foot{Innichen Math 1.0\enspace ·\enspace Unicode in hexadecimal\enspace ·\enspace 72 symbols}
+\newpage
+\pagehead{symbol index}{Operators and integrals}
+{\offinterlineskip
+\hbox{\cell{2200}\cell{2201}\cell{2202}\cell{2203}\cell{2204}\cell{2205}\cell{2206}\cell{2207}\cell{2208}}
+\hbox{\cell{2209}\cell{220A}\cell{220B}\cell{220C}\cell{220D}\cell{220E}\cell{220F}\cell{2210}\cell{2211}}
+\hbox{\cell{2212}\cell{2213}\cell{2214}\cell{2215}\cell{2216}\cell{2217}\cell{2218}\cell{2219}\cell{221A}}
+\hbox{\cell{221D}\cell{221E}\cell{221F}\cell{2220}\cell{2221}\cell{2222}\cell{2223}\cell{2224}\cell{2225}}
+\hbox{\cell{2226}\cell{2227}\cell{2228}\cell{2229}\cell{222A}\cell{222B}\cell{222C}\cell{222D}\cell{222E}}
+\hbox{\cell{222F}\cell{2230}\cell{2231}\cell{2232}\cell{2233}\cell{2234}\cell{2235}\cell{2236}\cell{2237}}
+\hbox{\cell{2238}\cell{2239}\cell{223A}\cell{223B}\cell{223C}\cell{223D}\cell{223E}\cell{223F}\cell{2240}}
+\hbox{\cell{2241}\cell{2242}\cell{2243}\cell{2244}\cell{2245}\cell{2246}\cell{2247}\cell{2248}\cell{2249}}
+}
+\foot{Innichen Math 1.0\enspace ·\enspace Unicode in hexadecimal\enspace ·\enspace 72 symbols}
+\newpage
+\pagehead{symbol index}{Relations and products}
+{\offinterlineskip
+\hbox{\cell{2260}\cell{2261}\cell{2262}\cell{2263}\cell{2264}\cell{2265}\cell{2266}\cell{2267}\cell{2268}}
+\hbox{\cell{2269}\cell{226A}\cell{226B}\cell{226C}\cell{226D}\cell{226E}\cell{226F}\cell{2270}\cell{2271}}
+\hbox{\cell{2272}\cell{2273}\cell{2274}\cell{2275}\cell{2276}\cell{2277}\cell{2278}\cell{2279}\cell{227A}}
+\hbox{\cell{227B}\cell{227C}\cell{227D}\cell{227E}\cell{227F}\cell{2280}\cell{2281}\cell{2282}\cell{2283}}
+\hbox{\cell{2284}\cell{2285}\cell{2286}\cell{2287}\cell{2288}\cell{2289}\cell{228A}\cell{228B}\cell{228C}}
+\hbox{\cell{228D}\cell{228E}\cell{228F}\cell{2290}\cell{2291}\cell{2292}\cell{2293}\cell{2294}\cell{2295}}
+\hbox{\cell{2296}\cell{2297}\cell{2298}\cell{2299}\cell{229A}\cell{229B}\cell{229C}\cell{229D}\cell{229E}}
+\hbox{\cell{229F}\cell{22A0}\cell{22A1}\cell{22A2}\cell{22A3}\cell{22A4}\cell{22A5}\cell{22A6}\cell{22A7}}
+}
+\foot{Innichen Math 1.0\enspace ·\enspace Unicode in hexadecimal\enspace ·\enspace 72 symbols}
+\end{document}

@@ -1,0 +1,39 @@
+"""Build the four Innichen text styles, optionally including WOFF2."""
+
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+import argparse
+import shutil
+import sys
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from compiler import compile_face
+
+STYLES = ("Regular", "Italic", "Bold", "BoldItalic")
+
+
+def render(style, out, web):
+    target = out / "Desktop" / f"Innichen-{style}.otf"
+    compile_face(HERE / "masters" / style, target)
+    if web:
+        from fontTools.ttLib.woff2 import compress
+
+        compress(target, out / "Web" / target.with_suffix(".woff2").name)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=HERE / "build")
+    parser.add_argument("--jobs", type=int, default=2)
+    parser.add_argument("--web", action="store_true")
+    args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error("Use at least one job")
+    if args.web:
+        (args.out / "Web").mkdir(exist_ok=True, parents=True)
+        shutil.copyfile(HERE / "Innichen.css", args.out / "Web/Innichen.css")
+    with ProcessPoolExecutor(max_workers=min(args.jobs, 4)) as workers:
+        jobs = [workers.submit(render, s, args.out.resolve(), args.web) for s in STYLES]
+        for job in jobs:
+            job.result()

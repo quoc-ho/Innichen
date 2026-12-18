@@ -1,0 +1,31 @@
+@font-face {
+  font-family: "Innichen";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("Innichen-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Innichen";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("Innichen-Italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Innichen";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("Innichen-Bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Innichen";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("Innichen-BoldItalic.woff2") format("woff2");
+}

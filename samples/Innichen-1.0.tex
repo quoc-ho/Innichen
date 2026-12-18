@@ -1,0 +1,63 @@
+% Run lualatex Innichen-1.0.tex from samples/. Keep the supplied setup file beside this example.
+\documentclass[11pt]{article}
+\usepackage[paperwidth=177mm,paperheight=239mm,top=17mm,bottom=16mm,left=19mm,right=19mm]{geometry}
+\usepackage{xcolor,amsmath,unicode-math}
+\setmainfont{Innichen}[Path=../build/otf/,Extension=.otf,UprightFont=*-Regular,
+  ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,Renderer=HarfBuzz]
+\input{InnichenMath-Setup.tex}
+\setmathfont[Path=../build/otf/]{InnichenMath-Regular.otf}
+\tracinglostchars=3
+\definecolor{ink}{HTML}{000000}
+\definecolor{jade}{HTML}{14665D}
+\definecolor{rulecolor}{HTML}{96BCAD}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\rubric}[1]{{\color{jade}\fontsize{10}{12}\selectfont
+    \addfontfeatures{LetterSpace=7}\scshape #1}}
+\newcommand{\linebreakrule}{\par\vspace{6pt}{\color{rulecolor}\hrule height .45pt}}
+\newcommand{\semib}[1]{{\bfseries #1}}
+\begin{document}
+\color{ink}\fontsize{11.5}{15.5}\selectfont
+\rubric{innichen}\hfill\rubric{text \& mathematics}\hfill\rubric{1.0}
+\linebreakrule
+\vspace{26pt}
+{\fontsize{33}{37}\selectfont Flags on a \textit{finite line}\par}
+\vspace{8pt}
+{\color{jade}\fontsize{15}{18}\selectfont The simplest Hecke algebra\par}
+\vspace{23pt}
+Let $V$ be a plane over the field $\symbf F_q$. A complete flag in $V$ is
+determined by a single line. There are $q^2-1$ nonzero vectors, and each line
+contains $q-1$ of them. Thus the set $X=\symbf P(V)$ has $q+1$ elements.
+\par\medskip
+The group $\mathrm{GL}(V)$ has two orbits on $X\times X$. Write $I$ for the
+indicator of the diagonal and $T$ for the indicator of its complement.
+The product of two kernels is their convolution.
+\[
+     (K\star L)(x,z)=\sum_{y\in X}K(x,y)\,L(y,z).
+\]
+\semib{Proposition.}\enspace\textit{The kernel $I$ is the identity, and $T$ satisfies the relation}
+{\color{jade}\large
+\[
+                  (T-qI)\star(T+I)=0.
+\]}
+\semib{\textit{Proof.}}\enspace
+Convolution with $I$ fixes every kernel. Now $(T\star T)(x,z)$ counts the
+lines other than $x$ and $z$. There are $q$ if $x=z$ and $q-1$ otherwise. Thus
+\[
+                T\star T=qI+(q-1)T,
+\]
+which gives the relation.\hfill$\Umathchar 0 0 "25A1$
+\vfill
+\rubric{the two eigenspaces}\par\vspace{6pt}
+The operator $T$ acts by $q$ on constants and by $-1$ on functions with sum zero. Writing $\mathbf{1}$ for the constant function with value one, we obtain
+\[
+  \symbf C^X=\symbf C\,\mathbf{1}
+  \oplus\Bigl\{f\in\symbf C^X \;\Bigm|\; \sum_{x\in X} f(x)=0\Bigr\}.
+\]
+The two eigenvalues therefore have multiplicities $1$ and $q$, respectively.
+\vfill
+\linebreakrule
+\vspace{6pt}
+{\fontsize{10}{12}\selectfont\color{jade}Innichen \& Innichen Math\hfill
+\textit{LuaLaTeX}\hfill © 2026 Quoc Ho}
+\end{document}
