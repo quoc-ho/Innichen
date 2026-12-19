@@ -2023,6 +2023,7 @@
           <Substitution in="four" out="four.inferior"/>
           <Substitution in="nine" out="nine.inferior"/>
           <Substitution in="one.onum" out="one.inferior"/>
+          <Substitution in="one" out="one.inferior"/>
           <Substitution in="seven" out="seven.inferior"/>
           <Substitution in="six" out="six.inferior"/>
           <Substitution in="three" out="three.inferior"/>

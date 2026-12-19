@@ -188,6 +188,57 @@ def individual_pairs(sub, pairs, glyph_ids):
     sub.PairSetCount = len(sub.PairSet)
 
 
+def mark_kerning(font, master):
+    """Make room for a combining accent that reaches into a neighboring letter.
+
+    Only the advance of the first glyph changes. Match both lookahead glyphs,
+    including marks. The mark remains attached to its own base.
+    """
+    from fontTools.otlLib.builder import buildLookup, buildSinglePos
+
+    rules = read(master, "mark-kerning")
+    glyph_ids = font.getReverseGlyphMap()
+    by_advance = {}
+    for first, items in rules.items():
+        for second, third, distance in items:
+            by_advance.setdefault(distance, {})[first] = buildValue(
+                {"XAdvance": distance}
+            )
+
+    # Context-only adjustments stay out of the feature's top-level lookup list.
+    references = {}
+    lookups = font["GPOS"].table.LookupList.Lookup
+    for distance, records in sorted(by_advance.items()):
+        references[distance] = len(lookups)
+        lookups.append(buildLookup(buildSinglePos(records, glyph_ids)))
+
+    table = ot.ChainContextPos()
+    table.Format = 1
+    table.Coverage = buildCoverage(rules, glyph_ids)
+    table.ChainPosRuleSet = []
+    for first in table.Coverage.glyphs:
+        group = ot.ChainPosRuleSet()
+        group.ChainPosRule = []
+        seen = set()
+        for second, third, distance in rules[first]:
+            if (second, third) in seen:
+                raise ValueError("Repeated combining mark context")
+            seen.add((second, third))
+            rule = ot.ChainPosRule()
+            rule.Backtrack, rule.BacktrackGlyphCount = [], 0
+            rule.Input, rule.InputGlyphCount = [], 1
+            rule.LookAhead, rule.LookAheadGlyphCount = [second, third], 2
+            link = ot.PosLookupRecord()
+            link.SequenceIndex = 0
+            link.LookupListIndex = references[distance]
+            rule.PosLookupRecord, rule.PosCount = [link], 1
+            group.ChainPosRule.append(rule)
+        group.ChainPosRuleCount = len(group.ChainPosRule)
+        table.ChainPosRuleSet.append(group)
+    table.ChainPosRuleSetCount = len(table.ChainPosRuleSet)
+    add_lookup(font, "GPOS", "kern", buildLookup([table]))
+
+
 def layout(font, master):
     """Populate the pair lookups declared in the layout source."""
     font.importXML(master / "layout.ttx")
@@ -205,6 +256,9 @@ def layout(font, master):
                 individual_pairs(sub, pairs.pop(key), font.getReverseGlyphMap())
     if classes or pairs:
         raise ValueError("Unreferenced kerning subtable")
+
+    if (master / "mark-kerning.json").is_file():
+        mark_kerning(font, master)
 
     # The optical corrections are additive. Group identical rows and columns
     # so accented letters share a single value in the compiled font.

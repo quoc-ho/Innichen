@@ -1873,6 +1873,7 @@
           <Substitution in="four" out="four.inferior"/>
           <Substitution in="nine" out="nine.inferior"/>
           <Substitution in="one.onum" out="one.inferior"/>
+          <Substitution in="one" out="one.inferior"/>
           <Substitution in="seven" out="seven.inferior"/>
           <Substitution in="six" out="six.inferior"/>
           <Substitution in="three" out="three.inferior"/>
@@ -1971,6 +1972,7 @@
           <Substitution in="slash" out="slash.superior"/>
           <Substitution in="t" out="t.sup"/>
           <Substitution in="three.inferior" out="threesuperior"/>
+          <Substitution in="three" out="threesuperior"/>
           <Substitution in="two" out="twosuperior"/>
           <Substitution in="u" out="u.sup"/>
           <Substitution in="v" out="v.sup"/>

@@ -1,2 +1,4 @@
 fonttools==4.61.1
 brotli==1.2.1
+# For src/verify.py
+uharfbuzz==0.57.0

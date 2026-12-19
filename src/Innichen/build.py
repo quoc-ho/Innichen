@@ -17,9 +17,21 @@ def render(style, out, web):
     target = out / "Desktop" / f"Innichen-{style}.otf"
     compile_face(HERE / "masters" / style, target)
     if web:
+        import struct
+        from fontTools.ttLib import TTFont
         from fontTools.ttLib.woff2 import compress
 
-        compress(target, out / "Web" / target.with_suffix(".woff2").name)
+        output = out / "Web" / target.with_suffix(".woff2").name
+        compress(target, output)
+        # The WOFF2 header stores two integers. The OpenType revision is 16.16.
+        with TTFont(target) as font:
+            version = font["name"].getDebugName(5).removeprefix("Version ")
+        major, minor = map(int, version.split("."))
+        with output.open("r+b") as stream:
+            if stream.read(4) != b"wOF2":
+                raise ValueError("Expected a WOFF2 header")
+            stream.seek(24)
+            stream.write(struct.pack(">HH", major, minor))
 
 
 if __name__ == "__main__":

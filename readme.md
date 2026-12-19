@@ -1,16 +1,16 @@
-# Innichen & Innichen Math 1.0
+# Innichen & Innichen Math 1.1
 
 Copyright © 2026 Quoc Ho.
 
-Quoc Ho based Innichen on ETbb and ET Bembo. The Regular and Italic have fine joins, while the bold faces pair heavier downstrokes with finer crossbars. The companion math font carries the same shapes into equations.
+Innichen is a serif family based on ETbb and ET Bembo. It includes four text styles and a companion OpenType math font.
 
-[Read the specimen](Innichen-Specimen.pdf) · [Browse every glyph](Innichen-Glyphs.pdf) · [Open the fonts](build/otf/) · [Edit the masters](src/DESIGN.md)
+[Read the specimen](Innichen-Specimen.pdf) · [Browse every glyph](Innichen-Glyphs.pdf) · [Open the fonts](build/otf/) · [Edit the masters](src/DESIGN.md) · [Changelog](changelog.md)
 
 Open the [interactive specimen](samples/Innichen.html) in a browser after unpacking the full package. Edit the text, change its size and switch OpenType features on and off using the bundled web fonts.
 
 ## Installation
 
-This edition updates the embedded credits. All five fonts retain their existing version strings and unique identifiers ending in `20261218-02`.
+Replace earlier copies of Innichen before installing these files. Restart applications that cached a previous copy. For a website, update the font URLs or refresh the web cache.
 
 Install the five OTF files in [build/otf](build/otf/). Select **Innichen** for text and **Innichen Math** for equations. All five files allow installable embedding (`fsType = 0`).
 
@@ -26,7 +26,7 @@ For a website, keep [Innichen.css](build/web/Innichen.css) beside the four text 
 
 ## Setting text
 
-Start with kerning and common ligatures enabled. Pages 3–12 of the specimen show the four faces at reading sizes, Latin accents, Vietnamese and Greek mathematical letters.
+Start with kerning and common ligatures enabled. For Vietnamese paragraphs with stacked accents, try a line height of 1.4 em (10-point type on 14-point lines). Give particular attention to uppercase lines with **Ẳ**, **Ễ** and **Ở** under descenders. Pages 3–12 of the specimen show the four faces at reading sizes, Latin accents, Vietnamese and Greek mathematical letters.
 
 | Feature | Use |
 |---|---|
@@ -34,11 +34,12 @@ Start with kerning and common ligatures enabled. Pages 3–12 of the specimen sh
 | `smcp`, `c2sc` | Select small capitals from lowercase or uppercase. |
 | `onum`, `lnum` | Select old-style or lining figures. |
 | `pnum`, `tnum` | Select proportional or tabular spacing. |
+| `sups`, `sinf`, `dnom` | Select superior, scientific inferior or denominator forms. All three features cover the ten digits. |
 | `swsh` | Select a long-tailed Q. In shaping engines that process contextual substitutions, a shorter Q appears where a descender or low accent needs the space. |
 
 ## LuaLaTeX
 
-For a quick test without installing the fonts, open [the Hecke algebra example](samples/Innichen-1.0.tex). The following preamble works from the `samples` directory.
+For a quick test without installing the fonts, open [the Hecke algebra example](samples/Innichen-1.1.tex). The following preamble works from the `samples` directory.
 
 ```tex
 \documentclass[11pt]{article}
@@ -62,7 +63,7 @@ Use a LuaLaTeX installation with `fontspec`, `unicode-math`, `amsmath`, `luacode
 
 ```sh
 cd samples
-lualatex -halt-on-error Innichen-1.0.tex
+lualatex -halt-on-error Innichen-1.1.tex
 lualatex -halt-on-error Innichen-Specimen.tex
 lualatex -halt-on-error Innichen-Specimen.tex
 lualatex -halt-on-error Innichen-Glyphs.tex
@@ -80,6 +81,7 @@ python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 python build.py --web
+python src/verify.py
 ```
 
 Use `python build.py` for the desktop fonts alone. To write both formats to a different directory, run `python build.py --web --out dist --jobs 4`. This compiles the four text faces in parallel. See the [editing guide](src/DESIGN.md) for the master formats.
@@ -88,6 +90,6 @@ Use `python build.py` for the desktop fonts alone. To write both formats to a di
 
 Innichen and Innichen Math trace their text designs to Michael Sharpe’s ETbb and to ET Bembo, designed by Dmitry Krasny for Edward Tufte. The family also draws on Daniel Benjamin Miller’s XETBook and on ETBook by Dmitry Krasny, Bonnie Scranton and Edward Tufte. The italics incorporate forms from David J. Perry’s Cardo.
 
-EB Garamond Math inspired many mathematical forms. The [Garamond-Math project](https://ctan.org/pkg/garamond-math) by Yuansheng Zhao and Xiangdong Zeng supplied drawings and layout data for Innichen Math. The script alphabet draws on Euler. STIX Two Math contributed symbols, variants and the double-struck forms, whose downstrokes Quoc Ho strengthened.
+EB Garamond Math inspired many mathematical forms. The [Garamond-Math project](https://ctan.org/pkg/garamond-math) by Yuansheng Zhao and Xiangdong Zeng supplied drawings and layout data for Innichen Math. The script alphabet draws on Euler. STIX Two Math contributed symbols, variants and the double-struck forms.
 
 The families are distributed under the SIL Open Font License 1.1. Retain the [license, copyright notices and ETbb permission notice](OFL.txt) with redistributed copies.

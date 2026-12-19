@@ -1,4 +1,4 @@
-# Editing Innichen and Innichen Math 1.0
+# Editing Innichen and Innichen Math 1.1
 
 Copyright © 2026 Quoc Ho.
 
@@ -19,7 +19,10 @@ The four independent text masters are in [Innichen/masters](Innichen/masters/). 
 | `layout.ttx` | Script, language, feature, lookup and mark attachment structure. |
 | `classes.json`, `exceptions.json` | Class and individual positioning data for the lookups in the layout file. |
 | `spacing.json` | Final text pair adjustments in design units. The compiler groups identical rows and columns into kerning classes. |
+| `mark-kerning.json` | Each starting glyph maps to rows of `[second, third, extra advance]`. These rules keep a separately attached mark clear of the neighboring letter. |
 | `swash.json` | Following glyphs that select the short form of Q when the optional swash would interfere. |
+
+When editing the text spacing, check the words *minimum*, *morning*, *honneur*, *những*, *hôm* and *thường*. Check the two arches of *m* at small sizes. Test both the bare *h* and the exits of *Th*, *fh* and *ffh*. Compare precomposed and decomposed accents with common ligatures enabled.
 
 The short and long versions of *Q* share the same incoming kerning. Keep both glyphs in the same right-hand classes when editing the pair tables. Their tails have different reach, so their outgoing kerning can differ. Test a preceding small capital with both the swash and small capitals enabled.
 
