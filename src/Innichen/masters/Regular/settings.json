@@ -3,9 +3,9 @@
     "0": "Copyright © 2026 Quoc Ho.\nETBembo designed for Edward Tufte / Graphics Press Copyright (c) 2002 Dmitry Krasny / Deka Design\nETBook Copyright (c) 2015 Dmitry Krasny, Bonnie Scranton, Edward Tufte.\nCardo Italic Copyright (c) 2002-2011 David J. Perry\nXETBook Copyright (c) 2019 Daniel Benjamin Miller\nETbb Copyright (c) 2020-2023 Michael Sharpe",
     "1": "Innichen",
     "2": "Regular",
-    "3": "1.1.7;INCH;Innichen-Regular;20261219-07",
+    "3": "1.1.9;INCH;Innichen-Regular;20261219-09",
     "4": "Innichen Regular",
-    "5": "Version 1.1.7",
+    "5": "Version 1.1.9",
     "6": "Innichen-Regular",
     "13": "SIL Open Font License 1.1. Includes ETbb under its MIT permission notice. See OFL.txt for credits and terms.",
     "14": "https://openfontlicense.org",
@@ -15,7 +15,7 @@
   },
   "head": {
     "tableVersion": 1.0,
-    "fontRevision": 1.107,
+    "fontRevision": 1.109,
     "magicNumber": 1594834165,
     "flags": 11,
     "unitsPerEm": 1000,
@@ -108,7 +108,7 @@
     "usMaxContext": 3
   },
   "cff": {
-    "version": "1.1.7",
+    "version": "1.1.9",
     "FullName": "Innichen Regular",
     "FamilyName": "Innichen",
     "Weight": "Regular",

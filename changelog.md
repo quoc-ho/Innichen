@@ -1,5 +1,23 @@
 # Innichen and Innichen Math
 
+## 1.1.9 · 19 December 2026
+
+### Vietnamese diacritics
+
+- Shifted the accents of capital and small-cap E toward the center of the upper arm, giving the projecting left serif less weight. Centered the dot below separately against the foot in *Ẹ* and *Ệ*.
+- Kept the circumflex on one axis through *Ê Ế Ề Ể Ễ Ệ* and the corresponding A and O families, including lowercase, italics and small capitals. Moved each tone with its circumflex to retain the gap between them.
+- Aligned the shared Vietnamese letters in Innichen Math with Regular. Updated text mark anchors and CFF hint masks for the moved accents. Retuned spacing beside tall letters, punctuation and raised signs.
+- Added checks for the apex of each circumflex relative to its base letter. Preserved the component drawings, advance widths, vertical metrics and mathematical layout.
+
+## 1.1.8 · 19 December 2026
+
+### Punctuation spacing
+
+- Tightened both sides of the apostrophe in *o'clock* and *o’clock* across all four text faces. Set separate fits for straight and curved marks, with more room beside ascenders, accents and the overhang of *f*.
+- Refined opening and closing quotes, low quotes, guillemets, stops, colons, semicolons and ellipses. Rebalanced dashes, hyphens, slashes and brackets against the shapes of their neighbors.
+- Added contextual kerning when two letters reach across punctuation, as in italic *L’A*. Protected the tail of the bold swash *Q* before a straight apostrophe and a dotted Vietnamese capital.
+- Smoothed a notch at the upper tip of the bold italic opening parenthesis and aligned its horizontal hint with the closing parenthesis. Preserved all other glyph drawings and hint programs, advance widths, mark anchors and mathematical positioning.
+
 ## 1.1.7 · 19 December 2026
 
 ### Vietnamese diacritics

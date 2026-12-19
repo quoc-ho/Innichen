@@ -95,6 +95,29 @@ def verify_vietnamese(tt, src, style, glyphs, hints):
                     expected = shape(font, sample, **features)
                     assert len(expected) == 1 and expected[0][0] == tt.getGlyphID(name)
                     assert expected == shape(font, normalize("NFD", sample), **features)
+                if root in "âêô":
+                    # An oblique tone must not pull the circumflex off the vowel.
+                    pen = RecordingPen()
+                    gs[name].draw(pen)
+                    parts = []
+                    for op, pts in pen.value:
+                        if op == "moveTo":
+                            parts.append([])
+                        if pts:
+                            parts[-1].append(pts[-1])
+                    roof = parts[-1 if mark in ("", "\u0323") else -2]
+                    high = max(y for x, y in roof)
+                    top = [x for x, y in roof if y >= high - 2]
+                    apex = (min(top) + max(top)) / 2
+                    ref = cmap[ord(letter)] + (".sc" if case == "small" else "")
+                    apex -= glyphs[name][2][0][1] - glyphs[ref][2][0][1]
+                    if not mark:
+                        roof_axis = apex
+                        if letter == "Ê":
+                            target = {"Regular": 317, "Italic": 462, "Bold": 342.5,
+                                      "BoldItalic": 480, "Math": 319}[style]
+                            assert abs(roof_axis - target) <= .5, (style, name, roof_axis)
+                    assert abs(apex - roof_axis) <= .5, (style, name, apex, roof_axis)
                 hint = hints[name]
                 nh = len(hint["h"])
                 stems = hint["h"] + hint["v"]
@@ -263,6 +286,38 @@ def verify_contexts(tt, master, font):
     assert seen == required
     for sample in ["m\u0302\u0301", "i\u030bL", "fa\u030c", "n\u0308", "Yc\u0306"]:
         assert shape(font, sample) == shape(font, normalize("NFC", sample))
+
+
+def verify_punctuation(tt, font, style):
+    """Test both apostrophes, contextual relief and canonical equivalence."""
+    targets = {
+        "Regular": (-72, -74, -96, -98),
+        "Italic": (-99, -50, -78, -81),
+        "Bold": (-48, -47, -89, -88),
+        "BoldItalic": (-97, -52, -75, -80),
+    }
+    for pair, change in zip(("o'", "'c", "o’", "’c"), targets[style]):
+        on, off = shape(font, pair), shape(font, pair, kern=False)
+        assert len(on) == len(off) == 2
+        assert on[0][1] - off[0][1] == change, (style, pair)
+    for text in ("o'clock", "o’clock", "‘ế’", "d’Art", "“Đến rồi!”", "l’été"):
+        assert shape(font, text) == shape(font, normalize("NFD", text))
+    for mark in ("'", "’"):
+        word = shape(font, "o" + mark + "c")
+        assert word[0] == shape(font, "o" + mark)[0]
+        assert word[1:] == shape(font, mark + "c")
+        assert shape(font, "I" + mark)[0][1] - shape(font, "I")[0][1] > (
+            shape(font, "o" + mark)[0][1] - shape(font, "o")[0][1]
+        )
+    for pair in ("V.", "P,", ".”", ",”", "T–", "“A"):
+        assert shape(font, pair)[0][1] < shape(font, pair, kern=False)[0][1]
+    context = shape(font, "A’A")
+    assert context[1][1] > shape(font, "’A")[0][1]
+    assert context[1][3] > 0
+    if style == "Bold":
+        special = shape(font, "Q'Ạ", swsh=True)
+        assert special[0][0] == tt.getGlyphID("Q.swsh")
+        assert special[1][1] - shape(font, "'Ạ")[0][1] == 48
 
 
 def verify_spacing(tt, master):
@@ -506,9 +561,9 @@ def verify(style, size, folder):
     top = tt["CFF "].cff.topDictIndex[0]
     assert names.getDebugName(1) == ("Innichen Math" if is_math else "Innichen")
     assert names.getDebugName(6) + ".otf" == filename
-    assert names.getDebugName(5) == "Version 1.1.7"
-    assert names.getDebugName(3).startswith("1.1.7;INCH;" + names.getDebugName(6) + ";")
-    assert top.version == "1.1.7" and abs(tt["head"].fontRevision - 1.107) < 0.00001
+    assert names.getDebugName(5) == "Version 1.1.9"
+    assert names.getDebugName(3).startswith("1.1.9;INCH;" + names.getDebugName(6) + ";")
+    assert top.version == "1.1.9" and abs(tt["head"].fontRevision - 1.109) < 0.00001
     assert names.getDebugName(0).startswith("Copyright © 2026 Quoc Ho.")
     assert top.Copyright == "Copyright (c) 2026 Quoc Ho."
     if is_math:
@@ -545,6 +600,7 @@ def verify(style, size, folder):
     if not is_math:
         font = hb.Font(hb.Face(src.read_bytes()))
         verify_spacing(tt, master)
+        verify_punctuation(tt, font, style)
         verify_contexts(tt, master, font)
         for sample in ("Qua", "Quốc", "Quý", "Quartet"):
             assert shape(font, sample, swsh=True)[0][0] == tt.getGlyphID("Q.swsh")

@@ -211,6 +211,44 @@ def individual_pairs(sub, pairs, glyph_ids):
     sub.PairSetCount = len(sub.PairSet)
 
 
+def punctuation_kerning(font, master):
+    """Keep overhanging letters clear across a narrow punctuation mark.
+
+    Each row lists the preceding glyphs, separators, following glyphs and
+    the extra advance of the separator. Leave the outer pair fits intact.
+    """
+    from fontTools.otlLib.builder import buildLookup, buildSinglePos
+
+    data = read(master, "punctuation")
+    ids = font.getReverseGlyphMap()
+    lookups = font["GPOS"].table.LookupList.Lookup
+    positions = {}
+    for _, marks, _, advance in data:
+        for mark in marks:
+            value = {"XAdvance": advance}
+            if mark in {"quotesingle", "quoteleft", "quoteright"}:
+                value["XPlacement"] = advance // 2
+            positions.setdefault(advance, {})[mark] = buildValue(value)
+    references = {}
+    for advance, changes in sorted(positions.items()):
+        references[advance] = len(lookups)
+        lookups.append(buildLookup(buildSinglePos(changes, ids)))
+
+    subtables = []
+    for left, marks, right, advance in data:
+        rule = ot.ChainContextPos()
+        rule.Format = 3
+        rule.BacktrackCoverage = [buildCoverage(left, ids)]
+        rule.InputCoverage = [buildCoverage(marks, ids)]
+        rule.LookAheadCoverage = [buildCoverage(right, ids)]
+        rule.BacktrackGlyphCount = rule.InputGlyphCount = rule.LookAheadGlyphCount = 1
+        ref = ot.PosLookupRecord()
+        ref.SequenceIndex, ref.LookupListIndex = 0, references[advance]
+        rule.PosLookupRecord, rule.PosCount = [ref], 1
+        subtables.append(rule)
+    add_lookup(font, "GPOS", "kern", buildLookup(subtables, flags=8))
+
+
 def mark_kerning(font, master):
     """Make room for a combining accent that reaches into a neighboring letter.
 
@@ -279,6 +317,9 @@ def layout(font, master):
                 individual_pairs(sub, pairs.pop(key), font.getReverseGlyphMap())
     if classes or pairs:
         raise ValueError("Unreferenced kerning subtable")
+
+    if (master / "punctuation.json").is_file():
+        punctuation_kerning(font, master)
 
     if (master / "mark-kerning.json").is_file():
         mark_kerning(font, master)
