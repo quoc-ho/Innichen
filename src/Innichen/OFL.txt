@@ -1,4 +1,4 @@
-Innichen and Innichen Math 1.1.6
+Innichen and Innichen Math 1.1.7
 Copyright © 2026 Quoc Ho.
 
 Quoc Ho based Innichen and Innichen Math on ETbb and ET Bembo.

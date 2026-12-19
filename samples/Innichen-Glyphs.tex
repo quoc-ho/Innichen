@@ -1,4 +1,4 @@
-% Innichen 1.1.6 | Complete glyph sheet
+% Innichen 1.1.7 | Complete glyph sheet
 % Run lualatex -halt-on-error Innichen-Glyphs.tex from samples/.
 % The five OTFs may also be placed beside this file. No generated lists,
 % installed Innichen fonts, shell escape, or external scripts are needed.
@@ -7,7 +7,7 @@
 \usepackage{fontspec,graphicx,xcolor,luacode}
 \usepackage[unicode,hidelinks,pdfdisplaydoctitle=true]{hyperref}
 \usepackage{bookmark}
-\hypersetup{pdftitle={Innichen and Innichen Math 1.1.6 | Glyph sheet},
+\hypersetup{pdftitle={Innichen and Innichen Math 1.1.7 | Glyph sheet},
   pdfauthor={Quoc Ho},pdfsubject={Complete OpenType glyph inventory by glyph ID}}
 \IfFileExists{../build/otf/Innichen-Regular.otf}{\def\FontDir{../build/otf/}}{%
   \IfFileExists{build/otf/Innichen-Regular.otf}{\def\FontDir{build/otf/}}{%
@@ -166,7 +166,7 @@ function sheet.setup()
     readface(t)
     if i<5 then add(i,t.title,nil,7,12,base) end
   end
-  -- Continuous GID ranges in the 1.1.6 math master. The wide and tall
+  -- Continuous GID ranges in the 1.1.7 math master. The wide and tall
   -- families use common scales so that successive sizes remain comparable.
   add(5,"Letters, figures and marks",       533,7,11,base)
   add(5,"Punctuation and symbols",         1598,7,12,base)
@@ -271,7 +271,7 @@ end
 \bookmark[page=1,level=0]{Glyph index}
 \startpage
 \put(0,-12){\sz{12}\color{green}\caps{glyph index}}
-\rightat{8}{\sz{12}\color{green}\caps{edition} \enspace 1.1.6}
+\rightat{8}{\sz{12}\color{green}\caps{edition} \enspace 1.1.7}
 \lineat{25}{green}{0.65}
 \put(0,-71){\sz{44}\color{forest}Innichen \textit{\color{bronze}\&} Innichen Math}
 \indexhead{130}{innichen}

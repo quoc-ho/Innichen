@@ -1,4 +1,4 @@
-# Editing Innichen and Innichen Math 1.1.6
+# Editing Innichen and Innichen Math 1.1.7
 
 Copyright © 2026 Quoc Ho.
 
@@ -33,9 +33,15 @@ When editing the text spacing, check the words *minimum*, *morning*, *honneur*, 
 
 The short and long versions of *Q* share the same incoming kerning. Keep both glyphs in the same right-hand classes when editing the pair tables. Their tails have different reach, so their outgoing kerning can differ. Test a preceding small capital with both the swash and small capitals enabled.
 
-The 672 shared paths cover 1,345 master references. A path may also serve many glyphs within a face. Before changing it, check every placement. For a local variant, replace the reference with a private path string or point just that glyph at a new part. After any edit, check the left bearing and the positions of accents, ligatures and small capitals.
+The 674 shared paths cover 1,349 master references. A path may also serve many glyphs within a face. Before changing it, check every placement. For a local variant, replace the reference with a private path string or point just that glyph at a new part. After any edit, check the left bearing and the positions of accents, ligatures and small capitals.
 
 Exterior contours run counterclockwise and counters run clockwise. Check joins at large size, then reduce the sample. A tangent aligned on the drawing board can still give a dark spot at 12 pixels. Check the derivative direction and the neighboring stroke widths before adding a new point.
+
+## Vietnamese vowels
+
+The last two parts in *ế ề ể ễ* and *ắ ằ ẳ ẵ* are the vowel mark and its tone. The shared parts with names beginning with `viet.` use `lc` for lowercase, `uc` for capitals and `sc` for small capitals. The grave belongs on the right slope of the circumflex. Use the shallower circumflex only under a tilde. Center the lower end of a tone over the inside of the breve. The dot below has an independent position.
+
+Judge the slant against the top of the bowl in *é ẻ ê*, then compare *kể chuyện*, *tiếng Việt*, *trở về* and *nét vẽ* at reading sizes. Preserve the hint masks of the base glyph. A bottom ghost hint aligns the lower edge of each compound circumflex. Share that alignment across the four tones. Check the vertical stem of the hook in *ẻ* separately from the sides of the bowl. Recheck pair spacing on both sides whenever a mark changes its reach.
 
 ## Hints and alignment
 

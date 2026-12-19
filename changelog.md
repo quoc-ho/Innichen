@@ -1,5 +1,14 @@
 # Innichen and Innichen Math
 
+## 1.1.7 · 19 December 2026
+
+### Vietnamese diacritics
+
+- Moved the accents on italic *e* 28 units to the right and those on bold italic *e* 31 units to the right. Adjusted related vowels and the dot below *ỵ* to suit each drawing.
+- Fitted the acute, grave and hook to the right of the circumflex in *â*, *ê* and *ô*. Used a shallower circumflex under the tilde and nested the tones over *ă*. Shared the revised shapes across lowercase letters, capitals and small capitals in each size and weight, and synchronized the upright forms in Innichen Math.
+- Rebalanced kerning around the revised marks, including *Tề*, *Vẫ*, *fề* and *ếh*. Added clearance next to symbols, raised figures and fraction forms. Refitted the CFF hints and added checks for Vietnamese composition, mark placement and active hint masks.
+- Kept all advance widths, base letter drawings and mathematical layout data unchanged.
+
 ## 1.1.6 · 19 December 2026
 
 ### Double-struck capital A

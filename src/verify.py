@@ -74,6 +74,59 @@ def verify_planck(tt, folder):
             )
 
 
+def verify_vietnamese(tt, src, style, glyphs, hints):
+    """Check mark geometry, composition and hint masks in each Vietnamese series."""
+    cmap = tt.getBestCmap()
+    font = hb.Font(hb.Face(src.read_bytes()))
+    gs = tt.getGlyphSet()
+    for case in ("lower", "upper", "small"):
+        if style == "Math" and case == "small":
+            continue
+        for root in "aăâeêioôơuưy":
+            letter = root.upper() if case == "upper" else root
+            for mark in ("", "\u0301", "\u0300", "\u0309", "\u0303", "\u0323"):
+                text = normalize("NFC", letter + mark)
+                assert len(text) == 1
+                name = cmap[ord(text)] + (".sc" if case == "small" else "")
+                options = [(text, {})] if case != "small" else [
+                    (text, {"smcp": True}), (text.upper(), {"c2sc": True})
+                ]
+                for sample, features in options:
+                    expected = shape(font, sample, **features)
+                    assert len(expected) == 1 and expected[0][0] == tt.getGlyphID(name)
+                    assert expected == shape(font, normalize("NFD", sample), **features)
+                hint = hints[name]
+                nh = len(hint["h"])
+                stems = hint["h"] + hint["v"]
+                for _, _, active in hint.get("masks", [(0, "hint", range(len(stems)))]):
+                    for axis in (range(nh), range(nh, len(stems))):
+                        pairs = sorted(stems[j] for j in axis if j in active and stems[j][1] > 0)
+                        assert all(a + w <= b for (a, w), (b, _) in zip(pairs, pairs[1:])), name
+                if root not in "âêôă" or mark not in ("\u0301", "\u0300", "\u0309", "\u0303"):
+                    continue
+                pen = RecordingPen()
+                gs[name].draw(pen)
+                contours = []
+                for op, pts in pen.value:
+                    if op == "moveTo":
+                        contours.append([])
+                    contours[-1].extend(pts)
+                roof, tone = contours[-2:]
+                def center(points):
+                    xs = [x for x, y in points]
+                    return (min(xs) + max(xs)) / 2
+                delta = center(tone) - center(roof)
+                if root == "ă" or mark == "\u0303":
+                    assert abs(delta) <= 65, name
+                else:
+                    assert delta > 70, name
+                assert max(y for x, y in tone) <= {"lower": 790, "upper": 1010, "small": 815}[case]
+    if style in ("Italic", "BoldItalic"):
+        targets = (("ẻ", 192), ("é", 216)) if style == "Italic" else (("ẻ", 203), ("é", 228))
+        for letter, x in targets:
+            assert glyphs[cmap[ord(letter)]][2][-1][1] == x
+
+
 def verify_shared(tt, folder):
     """Compare full-size math letters with text contours, up to translation."""
     from string import ascii_uppercase, ascii_lowercase, digits
@@ -453,9 +506,9 @@ def verify(style, size, folder):
     top = tt["CFF "].cff.topDictIndex[0]
     assert names.getDebugName(1) == ("Innichen Math" if is_math else "Innichen")
     assert names.getDebugName(6) + ".otf" == filename
-    assert names.getDebugName(5) == "Version 1.1.6"
-    assert names.getDebugName(3).startswith("1.1.6;INCH;" + names.getDebugName(6) + ";")
-    assert top.version == "1.1.6" and abs(tt["head"].fontRevision - 1.106) < 0.00001
+    assert names.getDebugName(5) == "Version 1.1.7"
+    assert names.getDebugName(3).startswith("1.1.7;INCH;" + names.getDebugName(6) + ";")
+    assert top.version == "1.1.7" and abs(tt["head"].fontRevision - 1.107) < 0.00001
     assert names.getDebugName(0).startswith("Copyright © 2026 Quoc Ho.")
     assert top.Copyright == "Copyright (c) 2026 Quoc Ho."
     if is_math:
@@ -478,6 +531,7 @@ def verify(style, size, folder):
         assert tt["hmtx"][name] == (width, bearing), name
         if parts:
             assert hints[name]["commands"] == sum(len(cmds[k]) for k, x, y in parts)
+    verify_vietnamese(tt, src, style, glyphs, hints)
     if "Italic" in style:
         verify_x(tt, "x")
         for n in ("a", "q"):
