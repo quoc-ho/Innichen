@@ -6,6 +6,7 @@
     <GlyphClassDef>
       <ClassDef glyph=".notdef" class="1"/>
       <ClassDef glyph="A" class="1"/>
+      <ClassDef glyph="uni0391" class="1"/>
       <ClassDef glyph="A.s" class="1"/>
       <ClassDef glyph="A.ss" class="1"/>
       <ClassDef glyph="AE" class="1"/>
@@ -31,6 +32,7 @@
       <ClassDef glyph="Aring" class="1"/>
       <ClassDef glyph="Atilde" class="1"/>
       <ClassDef glyph="B" class="1"/>
+      <ClassDef glyph="uni0392" class="1"/>
       <ClassDef glyph="B.s" class="1"/>
       <ClassDef glyph="B.ss" class="1"/>
       <ClassDef glyph="C" class="1"/>
@@ -51,6 +53,7 @@
       <ClassDef glyph="Delta.s" class="1"/>
       <ClassDef glyph="Delta.ss" class="1"/>
       <ClassDef glyph="E" class="1"/>
+      <ClassDef glyph="uni0395" class="1"/>
       <ClassDef glyph="E.s" class="1"/>
       <ClassDef glyph="E.ss" class="1"/>
       <ClassDef glyph="Eacute" class="1"/>
@@ -87,6 +90,7 @@
       <ClassDef glyph="Gcommaaccent" class="1"/>
       <ClassDef glyph="Gdotaccent" class="1"/>
       <ClassDef glyph="H" class="1"/>
+      <ClassDef glyph="uni0397" class="1"/>
       <ClassDef glyph="H.s" class="1"/>
       <ClassDef glyph="H.ss" class="1"/>
       <ClassDef glyph="H18533" class="1"/>
@@ -95,6 +99,7 @@
       <ClassDef glyph="Hbar" class="1"/>
       <ClassDef glyph="Hcircumflex" class="1"/>
       <ClassDef glyph="I" class="1"/>
+      <ClassDef glyph="uni0399" class="1"/>
       <ClassDef glyph="I.s" class="1"/>
       <ClassDef glyph="I.ss" class="1"/>
       <ClassDef glyph="I_J" class="1"/>
@@ -115,6 +120,7 @@
       <ClassDef glyph="J.ss" class="1"/>
       <ClassDef glyph="Jcircumflex" class="1"/>
       <ClassDef glyph="K" class="1"/>
+      <ClassDef glyph="uni039A" class="1"/>
       <ClassDef glyph="K.s" class="1"/>
       <ClassDef glyph="K.ss" class="1"/>
       <ClassDef glyph="Kcommaaccent" class="1"/>
@@ -130,9 +136,11 @@
       <ClassDef glyph="Ldot" class="1"/>
       <ClassDef glyph="Lslash" class="1"/>
       <ClassDef glyph="M" class="1"/>
+      <ClassDef glyph="uni039C" class="1"/>
       <ClassDef glyph="M.s" class="1"/>
       <ClassDef glyph="M.ss" class="1"/>
       <ClassDef glyph="N" class="1"/>
+      <ClassDef glyph="uni039D" class="1"/>
       <ClassDef glyph="N.s" class="1"/>
       <ClassDef glyph="N.ss" class="1"/>
       <ClassDef glyph="Nacute" class="1"/>
@@ -140,6 +148,7 @@
       <ClassDef glyph="Ncommaaccent" class="1"/>
       <ClassDef glyph="Ntilde" class="1"/>
       <ClassDef glyph="O" class="1"/>
+      <ClassDef glyph="uni039F" class="1"/>
       <ClassDef glyph="O.s" class="1"/>
       <ClassDef glyph="O.ss" class="1"/>
       <ClassDef glyph="OE" class="1"/>
@@ -169,6 +178,7 @@
       <ClassDef glyph="Oslash" class="1"/>
       <ClassDef glyph="Otilde" class="1"/>
       <ClassDef glyph="P" class="1"/>
+      <ClassDef glyph="uni03A1" class="1"/>
       <ClassDef glyph="P.s" class="1"/>
       <ClassDef glyph="P.ss" class="1"/>
       <ClassDef glyph="Phi" class="1"/>
@@ -201,6 +211,7 @@
       <ClassDef glyph="Sigma.s" class="1"/>
       <ClassDef glyph="Sigma.ss" class="1"/>
       <ClassDef glyph="T" class="1"/>
+      <ClassDef glyph="uni03A4" class="1"/>
       <ClassDef glyph="T.s" class="1"/>
       <ClassDef glyph="T.ss" class="1"/>
       <ClassDef glyph="Tbar" class="1"/>
@@ -242,6 +253,7 @@
       <ClassDef glyph="W.ss" class="1"/>
       <ClassDef glyph="Wcircumflex" class="1"/>
       <ClassDef glyph="X" class="1"/>
+      <ClassDef glyph="uni03A7" class="1"/>
       <ClassDef glyph="X.s" class="1"/>
       <ClassDef glyph="X.ss" class="1"/>
       <ClassDef glyph="Xi" class="1"/>
@@ -258,6 +270,7 @@
       <ClassDef glyph="Yhookabove" class="1"/>
       <ClassDef glyph="Ytilde" class="1"/>
       <ClassDef glyph="Z" class="1"/>
+      <ClassDef glyph="uni0396" class="1"/>
       <ClassDef glyph="Z.s" class="1"/>
       <ClassDef glyph="Z.ss" class="1"/>
       <ClassDef glyph="Zacute" class="1"/>
@@ -364,6 +377,7 @@
       <ClassDef glyph="beta.ss" class="1"/>
       <ClassDef glyph="block" class="1"/>
       <ClassDef glyph="braceleft" class="1"/>
+      <ClassDef glyph="braceleft.altwt" class="1"/>
       <ClassDef glyph="braceleft.ex" class="1"/>
       <ClassDef glyph="braceleft.v1" class="1"/>
       <ClassDef glyph="braceleft.v10" class="1"/>
@@ -408,6 +422,7 @@
       <ClassDef glyph="braceright.v8" class="1"/>
       <ClassDef glyph="braceright.v9" class="1"/>
       <ClassDef glyph="bracketleft" class="1"/>
+      <ClassDef glyph="bracketleft.altwt" class="1"/>
       <ClassDef glyph="bracketleft.v1" class="1"/>
       <ClassDef glyph="bracketleft.v10" class="1"/>
       <ClassDef glyph="bracketleft.v11" class="1"/>
@@ -993,6 +1008,7 @@
       <ClassDef glyph="parallel.v8" class="1"/>
       <ClassDef glyph="parallel.v9" class="1"/>
       <ClassDef glyph="parenleft" class="1"/>
+      <ClassDef glyph="parenleft.altwt" class="1"/>
       <ClassDef glyph="parenleft.v1" class="1"/>
       <ClassDef glyph="parenleft.v10" class="1"/>
       <ClassDef glyph="parenleft.v11" class="1"/>
@@ -1287,11 +1303,13 @@
       <ClassDef glyph="u.s" class="1"/>
       <ClassDef glyph="u.ss" class="1"/>
       <ClassDef glyph="u1D400" class="1"/>
+      <ClassDef glyph="u1D6A8" class="1"/>
       <ClassDef glyph="u1D400.eb" class="1"/>
       <ClassDef glyph="u1D400.s" class="1"/>
       <ClassDef glyph="u1D400.sb" class="1"/>
       <ClassDef glyph="u1D400.ss" class="1"/>
       <ClassDef glyph="u1D401" class="1"/>
+      <ClassDef glyph="u1D6A9" class="1"/>
       <ClassDef glyph="u1D401.eb" class="1"/>
       <ClassDef glyph="u1D401.s" class="1"/>
       <ClassDef glyph="u1D401.sb" class="1"/>
@@ -1307,6 +1325,7 @@
       <ClassDef glyph="u1D403.sb" class="1"/>
       <ClassDef glyph="u1D403.ss" class="1"/>
       <ClassDef glyph="u1D404" class="1"/>
+      <ClassDef glyph="u1D6AC" class="1"/>
       <ClassDef glyph="u1D404.eb" class="1"/>
       <ClassDef glyph="u1D404.s" class="1"/>
       <ClassDef glyph="u1D404.sb" class="1"/>
@@ -1322,11 +1341,13 @@
       <ClassDef glyph="u1D406.sb" class="1"/>
       <ClassDef glyph="u1D406.ss" class="1"/>
       <ClassDef glyph="u1D407" class="1"/>
+      <ClassDef glyph="u1D6AE" class="1"/>
       <ClassDef glyph="u1D407.eb" class="1"/>
       <ClassDef glyph="u1D407.s" class="1"/>
       <ClassDef glyph="u1D407.sb" class="1"/>
       <ClassDef glyph="u1D407.ss" class="1"/>
       <ClassDef glyph="u1D408" class="1"/>
+      <ClassDef glyph="u1D6B0" class="1"/>
       <ClassDef glyph="u1D408.eb" class="1"/>
       <ClassDef glyph="u1D408.s" class="1"/>
       <ClassDef glyph="u1D408.sb" class="1"/>
@@ -1337,6 +1358,7 @@
       <ClassDef glyph="u1D409.sb" class="1"/>
       <ClassDef glyph="u1D409.ss" class="1"/>
       <ClassDef glyph="u1D40A" class="1"/>
+      <ClassDef glyph="u1D6B1" class="1"/>
       <ClassDef glyph="u1D40A.eb" class="1"/>
       <ClassDef glyph="u1D40A.s" class="1"/>
       <ClassDef glyph="u1D40A.sb" class="1"/>
@@ -1347,21 +1369,25 @@
       <ClassDef glyph="u1D40B.sb" class="1"/>
       <ClassDef glyph="u1D40B.ss" class="1"/>
       <ClassDef glyph="u1D40C" class="1"/>
+      <ClassDef glyph="u1D6B3" class="1"/>
       <ClassDef glyph="u1D40C.eb" class="1"/>
       <ClassDef glyph="u1D40C.s" class="1"/>
       <ClassDef glyph="u1D40C.sb" class="1"/>
       <ClassDef glyph="u1D40C.ss" class="1"/>
       <ClassDef glyph="u1D40D" class="1"/>
+      <ClassDef glyph="u1D6B4" class="1"/>
       <ClassDef glyph="u1D40D.eb" class="1"/>
       <ClassDef glyph="u1D40D.s" class="1"/>
       <ClassDef glyph="u1D40D.sb" class="1"/>
       <ClassDef glyph="u1D40D.ss" class="1"/>
       <ClassDef glyph="u1D40E" class="1"/>
+      <ClassDef glyph="u1D6B6" class="1"/>
       <ClassDef glyph="u1D40E.eb" class="1"/>
       <ClassDef glyph="u1D40E.s" class="1"/>
       <ClassDef glyph="u1D40E.sb" class="1"/>
       <ClassDef glyph="u1D40E.ss" class="1"/>
       <ClassDef glyph="u1D40F" class="1"/>
+      <ClassDef glyph="u1D6B8" class="1"/>
       <ClassDef glyph="u1D40F.eb" class="1"/>
       <ClassDef glyph="u1D40F.s" class="1"/>
       <ClassDef glyph="u1D40F.sb" class="1"/>
@@ -1382,6 +1408,7 @@
       <ClassDef glyph="u1D412.sb" class="1"/>
       <ClassDef glyph="u1D412.ss" class="1"/>
       <ClassDef glyph="u1D413" class="1"/>
+      <ClassDef glyph="u1D6BB" class="1"/>
       <ClassDef glyph="u1D413.eb" class="1"/>
       <ClassDef glyph="u1D413.s" class="1"/>
       <ClassDef glyph="u1D413.sb" class="1"/>
@@ -1402,6 +1429,7 @@
       <ClassDef glyph="u1D416.sb" class="1"/>
       <ClassDef glyph="u1D416.ss" class="1"/>
       <ClassDef glyph="u1D417" class="1"/>
+      <ClassDef glyph="u1D6BE" class="1"/>
       <ClassDef glyph="u1D417.eb" class="1"/>
       <ClassDef glyph="u1D417.s" class="1"/>
       <ClassDef glyph="u1D417.sb" class="1"/>
@@ -1412,6 +1440,7 @@
       <ClassDef glyph="u1D418.sb" class="1"/>
       <ClassDef glyph="u1D418.ss" class="1"/>
       <ClassDef glyph="u1D419" class="1"/>
+      <ClassDef glyph="u1D6AD" class="1"/>
       <ClassDef glyph="u1D419.eb" class="1"/>
       <ClassDef glyph="u1D419.s" class="1"/>
       <ClassDef glyph="u1D419.sb" class="1"/>
@@ -1547,9 +1576,11 @@
       <ClassDef glyph="u1D433.sb" class="1"/>
       <ClassDef glyph="u1D433.ss" class="1"/>
       <ClassDef glyph="u1D434" class="1"/>
+      <ClassDef glyph="u1D6E2" class="1"/>
       <ClassDef glyph="u1D434.s" class="1"/>
       <ClassDef glyph="u1D434.ss" class="1"/>
       <ClassDef glyph="u1D435" class="1"/>
+      <ClassDef glyph="u1D6E3" class="1"/>
       <ClassDef glyph="u1D435.s" class="1"/>
       <ClassDef glyph="u1D435.ss" class="1"/>
       <ClassDef glyph="u1D436" class="1"/>
@@ -1559,6 +1590,7 @@
       <ClassDef glyph="u1D437.s" class="1"/>
       <ClassDef glyph="u1D437.ss" class="1"/>
       <ClassDef glyph="u1D438" class="1"/>
+      <ClassDef glyph="u1D6E6" class="1"/>
       <ClassDef glyph="u1D438.s" class="1"/>
       <ClassDef glyph="u1D438.ss" class="1"/>
       <ClassDef glyph="u1D439" class="1"/>
@@ -1568,30 +1600,37 @@
       <ClassDef glyph="u1D43A.s" class="1"/>
       <ClassDef glyph="u1D43A.ss" class="1"/>
       <ClassDef glyph="u1D43B" class="1"/>
+      <ClassDef glyph="u1D6E8" class="1"/>
       <ClassDef glyph="u1D43B.s" class="1"/>
       <ClassDef glyph="u1D43B.ss" class="1"/>
       <ClassDef glyph="u1D43C" class="1"/>
+      <ClassDef glyph="u1D6EA" class="1"/>
       <ClassDef glyph="u1D43C.s" class="1"/>
       <ClassDef glyph="u1D43C.ss" class="1"/>
       <ClassDef glyph="u1D43D" class="1"/>
       <ClassDef glyph="u1D43D.s" class="1"/>
       <ClassDef glyph="u1D43D.ss" class="1"/>
       <ClassDef glyph="u1D43E" class="1"/>
+      <ClassDef glyph="u1D6EB" class="1"/>
       <ClassDef glyph="u1D43E.s" class="1"/>
       <ClassDef glyph="u1D43E.ss" class="1"/>
       <ClassDef glyph="u1D43F" class="1"/>
       <ClassDef glyph="u1D43F.s" class="1"/>
       <ClassDef glyph="u1D43F.ss" class="1"/>
       <ClassDef glyph="u1D440" class="1"/>
+      <ClassDef glyph="u1D6ED" class="1"/>
       <ClassDef glyph="u1D440.s" class="1"/>
       <ClassDef glyph="u1D440.ss" class="1"/>
       <ClassDef glyph="u1D441" class="1"/>
+      <ClassDef glyph="u1D6EE" class="1"/>
       <ClassDef glyph="u1D441.s" class="1"/>
       <ClassDef glyph="u1D441.ss" class="1"/>
       <ClassDef glyph="u1D442" class="1"/>
+      <ClassDef glyph="u1D6F0" class="1"/>
       <ClassDef glyph="u1D442.s" class="1"/>
       <ClassDef glyph="u1D442.ss" class="1"/>
       <ClassDef glyph="u1D443" class="1"/>
+      <ClassDef glyph="u1D6F2" class="1"/>
       <ClassDef glyph="u1D443.s" class="1"/>
       <ClassDef glyph="u1D443.ss" class="1"/>
       <ClassDef glyph="u1D444" class="1"/>
@@ -1604,6 +1643,7 @@
       <ClassDef glyph="u1D446.s" class="1"/>
       <ClassDef glyph="u1D446.ss" class="1"/>
       <ClassDef glyph="u1D447" class="1"/>
+      <ClassDef glyph="u1D6F5" class="1"/>
       <ClassDef glyph="u1D447.s" class="1"/>
       <ClassDef glyph="u1D447.ss" class="1"/>
       <ClassDef glyph="u1D448" class="1"/>
@@ -1616,12 +1656,14 @@
       <ClassDef glyph="u1D44A.s" class="1"/>
       <ClassDef glyph="u1D44A.ss" class="1"/>
       <ClassDef glyph="u1D44B" class="1"/>
+      <ClassDef glyph="u1D6F8" class="1"/>
       <ClassDef glyph="u1D44B.s" class="1"/>
       <ClassDef glyph="u1D44B.ss" class="1"/>
       <ClassDef glyph="u1D44C" class="1"/>
       <ClassDef glyph="u1D44C.s" class="1"/>
       <ClassDef glyph="u1D44C.ss" class="1"/>
       <ClassDef glyph="u1D44D" class="1"/>
+      <ClassDef glyph="u1D6E7" class="1"/>
       <ClassDef glyph="u1D44D.s" class="1"/>
       <ClassDef glyph="u1D44D.ss" class="1"/>
       <ClassDef glyph="u1D44E" class="1"/>
@@ -1700,11 +1742,13 @@
       <ClassDef glyph="u1D467.s" class="1"/>
       <ClassDef glyph="u1D467.ss" class="1"/>
       <ClassDef glyph="u1D468" class="1"/>
+      <ClassDef glyph="u1D71C" class="1"/>
       <ClassDef glyph="u1D468.eb" class="1"/>
       <ClassDef glyph="u1D468.s" class="1"/>
       <ClassDef glyph="u1D468.sb" class="1"/>
       <ClassDef glyph="u1D468.ss" class="1"/>
       <ClassDef glyph="u1D469" class="1"/>
+      <ClassDef glyph="u1D71D" class="1"/>
       <ClassDef glyph="u1D469.eb" class="1"/>
       <ClassDef glyph="u1D469.s" class="1"/>
       <ClassDef glyph="u1D469.sb" class="1"/>
@@ -1720,6 +1764,7 @@
       <ClassDef glyph="u1D46B.sb" class="1"/>
       <ClassDef glyph="u1D46B.ss" class="1"/>
       <ClassDef glyph="u1D46C" class="1"/>
+      <ClassDef glyph="u1D720" class="1"/>
       <ClassDef glyph="u1D46C.eb" class="1"/>
       <ClassDef glyph="u1D46C.s" class="1"/>
       <ClassDef glyph="u1D46C.sb" class="1"/>
@@ -1735,11 +1780,13 @@
       <ClassDef glyph="u1D46E.sb" class="1"/>
       <ClassDef glyph="u1D46E.ss" class="1"/>
       <ClassDef glyph="u1D46F" class="1"/>
+      <ClassDef glyph="u1D722" class="1"/>
       <ClassDef glyph="u1D46F.eb" class="1"/>
       <ClassDef glyph="u1D46F.s" class="1"/>
       <ClassDef glyph="u1D46F.sb" class="1"/>
       <ClassDef glyph="u1D46F.ss" class="1"/>
       <ClassDef glyph="u1D470" class="1"/>
+      <ClassDef glyph="u1D724" class="1"/>
       <ClassDef glyph="u1D470.eb" class="1"/>
       <ClassDef glyph="u1D470.s" class="1"/>
       <ClassDef glyph="u1D470.sb" class="1"/>
@@ -1750,6 +1797,7 @@
       <ClassDef glyph="u1D471.sb" class="1"/>
       <ClassDef glyph="u1D471.ss" class="1"/>
       <ClassDef glyph="u1D472" class="1"/>
+      <ClassDef glyph="u1D725" class="1"/>
       <ClassDef glyph="u1D472.eb" class="1"/>
       <ClassDef glyph="u1D472.s" class="1"/>
       <ClassDef glyph="u1D472.sb" class="1"/>
@@ -1760,21 +1808,25 @@
       <ClassDef glyph="u1D473.sb" class="1"/>
       <ClassDef glyph="u1D473.ss" class="1"/>
       <ClassDef glyph="u1D474" class="1"/>
+      <ClassDef glyph="u1D727" class="1"/>
       <ClassDef glyph="u1D474.eb" class="1"/>
       <ClassDef glyph="u1D474.s" class="1"/>
       <ClassDef glyph="u1D474.sb" class="1"/>
       <ClassDef glyph="u1D474.ss" class="1"/>
       <ClassDef glyph="u1D475" class="1"/>
+      <ClassDef glyph="u1D728" class="1"/>
       <ClassDef glyph="u1D475.eb" class="1"/>
       <ClassDef glyph="u1D475.s" class="1"/>
       <ClassDef glyph="u1D475.sb" class="1"/>
       <ClassDef glyph="u1D475.ss" class="1"/>
       <ClassDef glyph="u1D476" class="1"/>
+      <ClassDef glyph="u1D72A" class="1"/>
       <ClassDef glyph="u1D476.eb" class="1"/>
       <ClassDef glyph="u1D476.s" class="1"/>
       <ClassDef glyph="u1D476.sb" class="1"/>
       <ClassDef glyph="u1D476.ss" class="1"/>
       <ClassDef glyph="u1D477" class="1"/>
+      <ClassDef glyph="u1D72C" class="1"/>
       <ClassDef glyph="u1D477.eb" class="1"/>
       <ClassDef glyph="u1D477.s" class="1"/>
       <ClassDef glyph="u1D477.sb" class="1"/>
@@ -1795,6 +1847,7 @@
       <ClassDef glyph="u1D47A.sb" class="1"/>
       <ClassDef glyph="u1D47A.ss" class="1"/>
       <ClassDef glyph="u1D47B" class="1"/>
+      <ClassDef glyph="u1D72F" class="1"/>
       <ClassDef glyph="u1D47B.eb" class="1"/>
       <ClassDef glyph="u1D47B.s" class="1"/>
       <ClassDef glyph="u1D47B.sb" class="1"/>
@@ -1815,6 +1868,7 @@
       <ClassDef glyph="u1D47E.sb" class="1"/>
       <ClassDef glyph="u1D47E.ss" class="1"/>
       <ClassDef glyph="u1D47F" class="1"/>
+      <ClassDef glyph="u1D732" class="1"/>
       <ClassDef glyph="u1D47F.eb" class="1"/>
       <ClassDef glyph="u1D47F.s" class="1"/>
       <ClassDef glyph="u1D47F.sb" class="1"/>
@@ -1825,6 +1879,7 @@
       <ClassDef glyph="u1D480.sb" class="1"/>
       <ClassDef glyph="u1D480.ss" class="1"/>
       <ClassDef glyph="u1D481" class="1"/>
+      <ClassDef glyph="u1D721" class="1"/>
       <ClassDef glyph="u1D481.eb" class="1"/>
       <ClassDef glyph="u1D481.s" class="1"/>
       <ClassDef glyph="u1D481.sb" class="1"/>
@@ -7784,31 +7839,44 @@
         <!-- SubTableCount=1 -->
         <SingleSubst index="0">
           <Substitution in="u1D400" out="u1D400.sb"/>
+          <Substitution in="u1D6A8" out="u1D400.sb"/>
           <Substitution in="u1D401" out="u1D401.sb"/>
+          <Substitution in="u1D6A9" out="u1D401.sb"/>
           <Substitution in="u1D402" out="u1D402.sb"/>
           <Substitution in="u1D403" out="u1D403.sb"/>
           <Substitution in="u1D404" out="u1D404.sb"/>
+          <Substitution in="u1D6AC" out="u1D404.sb"/>
           <Substitution in="u1D405" out="u1D405.sb"/>
           <Substitution in="u1D406" out="u1D406.sb"/>
           <Substitution in="u1D407" out="u1D407.sb"/>
+          <Substitution in="u1D6AE" out="u1D407.sb"/>
           <Substitution in="u1D408" out="u1D408.sb"/>
+          <Substitution in="u1D6B0" out="u1D408.sb"/>
           <Substitution in="u1D409" out="u1D409.sb"/>
           <Substitution in="u1D40A" out="u1D40A.sb"/>
+          <Substitution in="u1D6B1" out="u1D40A.sb"/>
           <Substitution in="u1D40B" out="u1D40B.sb"/>
           <Substitution in="u1D40C" out="u1D40C.sb"/>
+          <Substitution in="u1D6B3" out="u1D40C.sb"/>
           <Substitution in="u1D40D" out="u1D40D.sb"/>
+          <Substitution in="u1D6B4" out="u1D40D.sb"/>
           <Substitution in="u1D40E" out="u1D40E.sb"/>
+          <Substitution in="u1D6B6" out="u1D40E.sb"/>
           <Substitution in="u1D40F" out="u1D40F.sb"/>
+          <Substitution in="u1D6B8" out="u1D40F.sb"/>
           <Substitution in="u1D410" out="u1D410.sb"/>
           <Substitution in="u1D411" out="u1D411.sb"/>
           <Substitution in="u1D412" out="u1D412.sb"/>
           <Substitution in="u1D413" out="u1D413.sb"/>
+          <Substitution in="u1D6BB" out="u1D413.sb"/>
           <Substitution in="u1D414" out="u1D414.sb"/>
           <Substitution in="u1D415" out="u1D415.sb"/>
           <Substitution in="u1D416" out="u1D416.sb"/>
           <Substitution in="u1D417" out="u1D417.sb"/>
+          <Substitution in="u1D6BE" out="u1D417.sb"/>
           <Substitution in="u1D418" out="u1D418.sb"/>
           <Substitution in="u1D419" out="u1D419.sb"/>
+          <Substitution in="u1D6AD" out="u1D419.sb"/>
           <Substitution in="u1D41A" out="u1D41A.sb"/>
           <Substitution in="u1D41B" out="u1D41B.sb"/>
           <Substitution in="u1D41C" out="u1D41C.sb"/>
@@ -7836,37 +7904,53 @@
           <Substitution in="u1D432" out="u1D432.sb"/>
           <Substitution in="u1D433" out="u1D433.sb"/>
           <Substitution in="u1D468" out="u1D468.sb"/>
+          <Substitution in="u1D71C" out="u1D468.sb"/>
           <Substitution in="u1D469" out="u1D469.sb"/>
+          <Substitution in="u1D71D" out="u1D469.sb"/>
           <Substitution in="u1D46A" out="u1D46A.sb"/>
           <Substitution in="u1D46B" out="u1D46B.sb"/>
           <Substitution in="u1D46C" out="u1D46C.sb"/>
+          <Substitution in="u1D720" out="u1D46C.sb"/>
           <Substitution in="u1D46D" out="u1D46D.sb"/>
           <Substitution in="u1D46E" out="u1D46E.sb"/>
           <Substitution in="u1D46F" out="u1D46F.sb"/>
+          <Substitution in="u1D722" out="u1D46F.sb"/>
           <Substitution in="u1D470" out="u1D470.sb"/>
+          <Substitution in="u1D724" out="u1D470.sb"/>
           <Substitution in="u1D471" out="u1D471.sb"/>
           <Substitution in="u1D472" out="u1D472.sb"/>
+          <Substitution in="u1D725" out="u1D472.sb"/>
           <Substitution in="u1D473" out="u1D473.sb"/>
           <Substitution in="u1D474" out="u1D474.sb"/>
+          <Substitution in="u1D727" out="u1D474.sb"/>
           <Substitution in="u1D475" out="u1D475.sb"/>
+          <Substitution in="u1D728" out="u1D475.sb"/>
           <Substitution in="u1D476" out="u1D476.sb"/>
+          <Substitution in="u1D72A" out="u1D476.sb"/>
           <Substitution in="u1D477" out="u1D477.sb"/>
+          <Substitution in="u1D72C" out="u1D477.sb"/>
           <Substitution in="u1D478" out="u1D478.sb"/>
           <Substitution in="u1D479" out="u1D479.sb"/>
           <Substitution in="u1D47A" out="u1D47A.sb"/>
           <Substitution in="u1D47B" out="u1D47B.sb"/>
+          <Substitution in="u1D72F" out="u1D47B.sb"/>
           <Substitution in="u1D47C" out="u1D47C.sb"/>
           <Substitution in="u1D47D" out="u1D47D.sb"/>
           <Substitution in="u1D47E" out="u1D47E.sb"/>
           <Substitution in="u1D47F" out="u1D47F.sb"/>
+          <Substitution in="u1D732" out="u1D47F.sb"/>
           <Substitution in="u1D480" out="u1D480.sb"/>
           <Substitution in="u1D481" out="u1D481.sb"/>
+          <Substitution in="u1D721" out="u1D481.sb"/>
           <Substitution in="u1D482" out="u1D482.sb"/>
           <Substitution in="u1D483" out="u1D483.sb"/>
           <Substitution in="u1D484" out="u1D484.sb"/>
           <Substitution in="u1D485" out="u1D485.sb"/>
           <Substitution in="u1D486" out="u1D486.sb"/>
           <Substitution in="u1D487" out="u1D487.sb"/>
+          <Substitution in="bracketleft" out="bracketleft.altwt"/>
+          <Substitution in="braceleft" out="braceleft.altwt"/>
+          <Substitution in="parenleft" out="parenleft.altwt"/>
           <Substitution in="u1D488" out="u1D488.sb"/>
           <Substitution in="u1D489" out="u1D489.sb"/>
           <Substitution in="u1D489.var" out="u1D489.var.sb"/>
@@ -7996,31 +8080,44 @@
         <!-- SubTableCount=1 -->
         <SingleSubst index="0">
           <Substitution in="u1D400" out="u1D400.eb"/>
+          <Substitution in="u1D6A8" out="u1D400.eb"/>
           <Substitution in="u1D401" out="u1D401.eb"/>
+          <Substitution in="u1D6A9" out="u1D401.eb"/>
           <Substitution in="u1D402" out="u1D402.eb"/>
           <Substitution in="u1D403" out="u1D403.eb"/>
           <Substitution in="u1D404" out="u1D404.eb"/>
+          <Substitution in="u1D6AC" out="u1D404.eb"/>
           <Substitution in="u1D405" out="u1D405.eb"/>
           <Substitution in="u1D406" out="u1D406.eb"/>
           <Substitution in="u1D407" out="u1D407.eb"/>
+          <Substitution in="u1D6AE" out="u1D407.eb"/>
           <Substitution in="u1D408" out="u1D408.eb"/>
+          <Substitution in="u1D6B0" out="u1D408.eb"/>
           <Substitution in="u1D409" out="u1D409.eb"/>
           <Substitution in="u1D40A" out="u1D40A.eb"/>
+          <Substitution in="u1D6B1" out="u1D40A.eb"/>
           <Substitution in="u1D40B" out="u1D40B.eb"/>
           <Substitution in="u1D40C" out="u1D40C.eb"/>
+          <Substitution in="u1D6B3" out="u1D40C.eb"/>
           <Substitution in="u1D40D" out="u1D40D.eb"/>
+          <Substitution in="u1D6B4" out="u1D40D.eb"/>
           <Substitution in="u1D40E" out="u1D40E.eb"/>
+          <Substitution in="u1D6B6" out="u1D40E.eb"/>
           <Substitution in="u1D40F" out="u1D40F.eb"/>
+          <Substitution in="u1D6B8" out="u1D40F.eb"/>
           <Substitution in="u1D410" out="u1D410.eb"/>
           <Substitution in="u1D411" out="u1D411.eb"/>
           <Substitution in="u1D412" out="u1D412.eb"/>
           <Substitution in="u1D413" out="u1D413.eb"/>
+          <Substitution in="u1D6BB" out="u1D413.eb"/>
           <Substitution in="u1D414" out="u1D414.eb"/>
           <Substitution in="u1D415" out="u1D415.eb"/>
           <Substitution in="u1D416" out="u1D416.eb"/>
           <Substitution in="u1D417" out="u1D417.eb"/>
+          <Substitution in="u1D6BE" out="u1D417.eb"/>
           <Substitution in="u1D418" out="u1D418.eb"/>
           <Substitution in="u1D419" out="u1D419.eb"/>
+          <Substitution in="u1D6AD" out="u1D419.eb"/>
           <Substitution in="u1D41A" out="u1D41A.eb"/>
           <Substitution in="u1D41B" out="u1D41B.eb"/>
           <Substitution in="u1D41C" out="u1D41C.eb"/>
@@ -8048,37 +8145,53 @@
           <Substitution in="u1D432" out="u1D432.eb"/>
           <Substitution in="u1D433" out="u1D433.eb"/>
           <Substitution in="u1D468" out="u1D468.eb"/>
+          <Substitution in="u1D71C" out="u1D468.eb"/>
           <Substitution in="u1D469" out="u1D469.eb"/>
+          <Substitution in="u1D71D" out="u1D469.eb"/>
           <Substitution in="u1D46A" out="u1D46A.eb"/>
           <Substitution in="u1D46B" out="u1D46B.eb"/>
           <Substitution in="u1D46C" out="u1D46C.eb"/>
+          <Substitution in="u1D720" out="u1D46C.eb"/>
           <Substitution in="u1D46D" out="u1D46D.eb"/>
           <Substitution in="u1D46E" out="u1D46E.eb"/>
           <Substitution in="u1D46F" out="u1D46F.eb"/>
+          <Substitution in="u1D722" out="u1D46F.eb"/>
           <Substitution in="u1D470" out="u1D470.eb"/>
+          <Substitution in="u1D724" out="u1D470.eb"/>
           <Substitution in="u1D471" out="u1D471.eb"/>
           <Substitution in="u1D472" out="u1D472.eb"/>
+          <Substitution in="u1D725" out="u1D472.eb"/>
           <Substitution in="u1D473" out="u1D473.eb"/>
           <Substitution in="u1D474" out="u1D474.eb"/>
+          <Substitution in="u1D727" out="u1D474.eb"/>
           <Substitution in="u1D475" out="u1D475.eb"/>
+          <Substitution in="u1D728" out="u1D475.eb"/>
           <Substitution in="u1D476" out="u1D476.eb"/>
+          <Substitution in="u1D72A" out="u1D476.eb"/>
           <Substitution in="u1D477" out="u1D477.eb"/>
+          <Substitution in="u1D72C" out="u1D477.eb"/>
           <Substitution in="u1D478" out="u1D478.eb"/>
           <Substitution in="u1D479" out="u1D479.eb"/>
           <Substitution in="u1D47A" out="u1D47A.eb"/>
           <Substitution in="u1D47B" out="u1D47B.eb"/>
+          <Substitution in="u1D72F" out="u1D47B.eb"/>
           <Substitution in="u1D47C" out="u1D47C.eb"/>
           <Substitution in="u1D47D" out="u1D47D.eb"/>
           <Substitution in="u1D47E" out="u1D47E.eb"/>
           <Substitution in="u1D47F" out="u1D47F.eb"/>
+          <Substitution in="u1D732" out="u1D47F.eb"/>
           <Substitution in="u1D480" out="u1D480.eb"/>
           <Substitution in="u1D481" out="u1D481.eb"/>
+          <Substitution in="u1D721" out="u1D481.eb"/>
           <Substitution in="u1D482" out="u1D482.eb"/>
           <Substitution in="u1D483" out="u1D483.eb"/>
           <Substitution in="u1D484" out="u1D484.eb"/>
           <Substitution in="u1D485" out="u1D485.eb"/>
           <Substitution in="u1D486" out="u1D486.eb"/>
           <Substitution in="u1D487" out="u1D487.eb"/>
+          <Substitution in="bracketleft" out="bracketleft.altwt"/>
+          <Substitution in="braceleft" out="braceleft.altwt"/>
+          <Substitution in="parenleft" out="parenleft.altwt"/>
           <Substitution in="u1D488" out="u1D488.eb"/>
           <Substitution in="u1D489" out="u1D489.eb"/>
           <Substitution in="u1D489.var" out="u1D489.var.eb"/>
@@ -8316,7 +8429,15 @@
             <Alternate glyph="A.s"/>
             <Alternate glyph="A.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="uni0391">
+            <Alternate glyph="A.s"/>
+            <Alternate glyph="A.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="B">
+            <Alternate glyph="B.s"/>
+            <Alternate glyph="B.ss"/>
+          </AlternateSet>
+          <AlternateSet glyph="uni0392">
             <Alternate glyph="B.s"/>
             <Alternate glyph="B.ss"/>
           </AlternateSet>
@@ -8336,6 +8457,10 @@
             <Alternate glyph="E.s"/>
             <Alternate glyph="E.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="uni0395">
+            <Alternate glyph="E.s"/>
+            <Alternate glyph="E.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="F">
             <Alternate glyph="F.s"/>
             <Alternate glyph="F.ss"/>
@@ -8352,7 +8477,15 @@
             <Alternate glyph="H.s"/>
             <Alternate glyph="H.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="uni0397">
+            <Alternate glyph="H.s"/>
+            <Alternate glyph="H.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="I">
+            <Alternate glyph="I.s"/>
+            <Alternate glyph="I.ss"/>
+          </AlternateSet>
+          <AlternateSet glyph="uni0399">
             <Alternate glyph="I.s"/>
             <Alternate glyph="I.ss"/>
           </AlternateSet>
@@ -8361,6 +8494,10 @@
             <Alternate glyph="J.ss"/>
           </AlternateSet>
           <AlternateSet glyph="K">
+            <Alternate glyph="K.s"/>
+            <Alternate glyph="K.ss"/>
+          </AlternateSet>
+          <AlternateSet glyph="uni039A">
             <Alternate glyph="K.s"/>
             <Alternate glyph="K.ss"/>
           </AlternateSet>
@@ -8376,11 +8513,23 @@
             <Alternate glyph="M.s"/>
             <Alternate glyph="M.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="uni039C">
+            <Alternate glyph="M.s"/>
+            <Alternate glyph="M.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="N">
             <Alternate glyph="N.s"/>
             <Alternate glyph="N.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="uni039D">
+            <Alternate glyph="N.s"/>
+            <Alternate glyph="N.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="O">
+            <Alternate glyph="O.s"/>
+            <Alternate glyph="O.ss"/>
+          </AlternateSet>
+          <AlternateSet glyph="uni039F">
             <Alternate glyph="O.s"/>
             <Alternate glyph="O.ss"/>
           </AlternateSet>
@@ -8389,6 +8538,10 @@
             <Alternate glyph="Omega.ss"/>
           </AlternateSet>
           <AlternateSet glyph="P">
+            <Alternate glyph="P.s"/>
+            <Alternate glyph="P.ss"/>
+          </AlternateSet>
+          <AlternateSet glyph="uni03A1">
             <Alternate glyph="P.s"/>
             <Alternate glyph="P.ss"/>
           </AlternateSet>
@@ -8424,6 +8577,10 @@
             <Alternate glyph="T.s"/>
             <Alternate glyph="T.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="uni03A4">
+            <Alternate glyph="T.s"/>
+            <Alternate glyph="T.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="Theta">
             <Alternate glyph="Theta.s"/>
             <Alternate glyph="Theta.ss"/>
@@ -8448,6 +8605,10 @@
             <Alternate glyph="X.s"/>
             <Alternate glyph="X.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="uni03A7">
+            <Alternate glyph="X.s"/>
+            <Alternate glyph="X.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="Xi">
             <Alternate glyph="Xi.s"/>
             <Alternate glyph="Xi.ss"/>
@@ -8457,6 +8618,10 @@
             <Alternate glyph="Y.ss"/>
           </AlternateSet>
           <AlternateSet glyph="Z">
+            <Alternate glyph="Z.s"/>
+            <Alternate glyph="Z.ss"/>
+          </AlternateSet>
+          <AlternateSet glyph="uni0396">
             <Alternate glyph="Z.s"/>
             <Alternate glyph="Z.ss"/>
           </AlternateSet>
@@ -8736,7 +8901,15 @@
             <Alternate glyph="u1D400.s"/>
             <Alternate glyph="u1D400.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="u1D6A8">
+            <Alternate glyph="u1D400.s"/>
+            <Alternate glyph="u1D400.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="u1D401">
+            <Alternate glyph="u1D401.s"/>
+            <Alternate glyph="u1D401.ss"/>
+          </AlternateSet>
+          <AlternateSet glyph="u1D6A9">
             <Alternate glyph="u1D401.s"/>
             <Alternate glyph="u1D401.ss"/>
           </AlternateSet>
@@ -8752,6 +8925,10 @@
             <Alternate glyph="u1D404.s"/>
             <Alternate glyph="u1D404.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="u1D6AC">
+            <Alternate glyph="u1D404.s"/>
+            <Alternate glyph="u1D404.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="u1D405">
             <Alternate glyph="u1D405.s"/>
             <Alternate glyph="u1D405.ss"/>
@@ -8764,7 +8941,15 @@
             <Alternate glyph="u1D407.s"/>
             <Alternate glyph="u1D407.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="u1D6AE">
+            <Alternate glyph="u1D407.s"/>
+            <Alternate glyph="u1D407.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="u1D408">
+            <Alternate glyph="u1D408.s"/>
+            <Alternate glyph="u1D408.ss"/>
+          </AlternateSet>
+          <AlternateSet glyph="u1D6B0">
             <Alternate glyph="u1D408.s"/>
             <Alternate glyph="u1D408.ss"/>
           </AlternateSet>
@@ -8776,6 +8961,10 @@
             <Alternate glyph="u1D40A.s"/>
             <Alternate glyph="u1D40A.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="u1D6B1">
+            <Alternate glyph="u1D40A.s"/>
+            <Alternate glyph="u1D40A.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="u1D40B">
             <Alternate glyph="u1D40B.s"/>
             <Alternate glyph="u1D40B.ss"/>
@@ -8784,7 +8973,15 @@
             <Alternate glyph="u1D40C.s"/>
             <Alternate glyph="u1D40C.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="u1D6B3">
+            <Alternate glyph="u1D40C.s"/>
+            <Alternate glyph="u1D40C.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="u1D40D">
+            <Alternate glyph="u1D40D.s"/>
+            <Alternate glyph="u1D40D.ss"/>
+          </AlternateSet>
+          <AlternateSet glyph="u1D6B4">
             <Alternate glyph="u1D40D.s"/>
             <Alternate glyph="u1D40D.ss"/>
           </AlternateSet>
@@ -8792,7 +8989,15 @@
             <Alternate glyph="u1D40E.s"/>
             <Alternate glyph="u1D40E.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="u1D6B6">
+            <Alternate glyph="u1D40E.s"/>
+            <Alternate glyph="u1D40E.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="u1D40F">
+            <Alternate glyph="u1D40F.s"/>
+            <Alternate glyph="u1D40F.ss"/>
+          </AlternateSet>
+          <AlternateSet glyph="u1D6B8">
             <Alternate glyph="u1D40F.s"/>
             <Alternate glyph="u1D40F.ss"/>
           </AlternateSet>
@@ -8812,6 +9017,10 @@
             <Alternate glyph="u1D413.s"/>
             <Alternate glyph="u1D413.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="u1D6BB">
+            <Alternate glyph="u1D413.s"/>
+            <Alternate glyph="u1D413.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="u1D414">
             <Alternate glyph="u1D414.s"/>
             <Alternate glyph="u1D414.ss"/>
@@ -8828,11 +9037,19 @@
             <Alternate glyph="u1D417.s"/>
             <Alternate glyph="u1D417.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="u1D6BE">
+            <Alternate glyph="u1D417.s"/>
+            <Alternate glyph="u1D417.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="u1D418">
             <Alternate glyph="u1D418.s"/>
             <Alternate glyph="u1D418.ss"/>
           </AlternateSet>
           <AlternateSet glyph="u1D419">
+            <Alternate glyph="u1D419.s"/>
+            <Alternate glyph="u1D419.ss"/>
+          </AlternateSet>
+          <AlternateSet glyph="u1D6AD">
             <Alternate glyph="u1D419.s"/>
             <Alternate glyph="u1D419.ss"/>
           </AlternateSet>
@@ -8944,7 +9161,15 @@
             <Alternate glyph="u1D434.s"/>
             <Alternate glyph="u1D434.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="u1D6E2">
+            <Alternate glyph="u1D434.s"/>
+            <Alternate glyph="u1D434.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="u1D435">
+            <Alternate glyph="u1D435.s"/>
+            <Alternate glyph="u1D435.ss"/>
+          </AlternateSet>
+          <AlternateSet glyph="u1D6E3">
             <Alternate glyph="u1D435.s"/>
             <Alternate glyph="u1D435.ss"/>
           </AlternateSet>
@@ -8960,6 +9185,10 @@
             <Alternate glyph="u1D438.s"/>
             <Alternate glyph="u1D438.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="u1D6E6">
+            <Alternate glyph="u1D438.s"/>
+            <Alternate glyph="u1D438.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="u1D439">
             <Alternate glyph="u1D439.s"/>
             <Alternate glyph="u1D439.ss"/>
@@ -8972,7 +9201,15 @@
             <Alternate glyph="u1D43B.s"/>
             <Alternate glyph="u1D43B.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="u1D6E8">
+            <Alternate glyph="u1D43B.s"/>
+            <Alternate glyph="u1D43B.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="u1D43C">
+            <Alternate glyph="u1D43C.s"/>
+            <Alternate glyph="u1D43C.ss"/>
+          </AlternateSet>
+          <AlternateSet glyph="u1D6EA">
             <Alternate glyph="u1D43C.s"/>
             <Alternate glyph="u1D43C.ss"/>
           </AlternateSet>
@@ -8984,6 +9221,10 @@
             <Alternate glyph="u1D43E.s"/>
             <Alternate glyph="u1D43E.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="u1D6EB">
+            <Alternate glyph="u1D43E.s"/>
+            <Alternate glyph="u1D43E.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="u1D43F">
             <Alternate glyph="u1D43F.s"/>
             <Alternate glyph="u1D43F.ss"/>
@@ -8992,7 +9233,15 @@
             <Alternate glyph="u1D440.s"/>
             <Alternate glyph="u1D440.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="u1D6ED">
+            <Alternate glyph="u1D440.s"/>
+            <Alternate glyph="u1D440.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="u1D441">
+            <Alternate glyph="u1D441.s"/>
+            <Alternate glyph="u1D441.ss"/>
+          </AlternateSet>
+          <AlternateSet glyph="u1D6EE">
             <Alternate glyph="u1D441.s"/>
             <Alternate glyph="u1D441.ss"/>
           </AlternateSet>
@@ -9000,7 +9249,15 @@
             <Alternate glyph="u1D442.s"/>
             <Alternate glyph="u1D442.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="u1D6F0">
+            <Alternate glyph="u1D442.s"/>
+            <Alternate glyph="u1D442.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="u1D443">
+            <Alternate glyph="u1D443.s"/>
+            <Alternate glyph="u1D443.ss"/>
+          </AlternateSet>
+          <AlternateSet glyph="u1D6F2">
             <Alternate glyph="u1D443.s"/>
             <Alternate glyph="u1D443.ss"/>
           </AlternateSet>
@@ -9020,6 +9277,10 @@
             <Alternate glyph="u1D447.s"/>
             <Alternate glyph="u1D447.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="u1D6F5">
+            <Alternate glyph="u1D447.s"/>
+            <Alternate glyph="u1D447.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="u1D448">
             <Alternate glyph="u1D448.s"/>
             <Alternate glyph="u1D448.ss"/>
@@ -9036,11 +9297,19 @@
             <Alternate glyph="u1D44B.s"/>
             <Alternate glyph="u1D44B.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="u1D6F8">
+            <Alternate glyph="u1D44B.s"/>
+            <Alternate glyph="u1D44B.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="u1D44C">
             <Alternate glyph="u1D44C.s"/>
             <Alternate glyph="u1D44C.ss"/>
           </AlternateSet>
           <AlternateSet glyph="u1D44D">
+            <Alternate glyph="u1D44D.s"/>
+            <Alternate glyph="u1D44D.ss"/>
+          </AlternateSet>
+          <AlternateSet glyph="u1D6E7">
             <Alternate glyph="u1D44D.s"/>
             <Alternate glyph="u1D44D.ss"/>
           </AlternateSet>
@@ -9148,7 +9417,15 @@
             <Alternate glyph="u1D468.s"/>
             <Alternate glyph="u1D468.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="u1D71C">
+            <Alternate glyph="u1D468.s"/>
+            <Alternate glyph="u1D468.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="u1D469">
+            <Alternate glyph="u1D469.s"/>
+            <Alternate glyph="u1D469.ss"/>
+          </AlternateSet>
+          <AlternateSet glyph="u1D71D">
             <Alternate glyph="u1D469.s"/>
             <Alternate glyph="u1D469.ss"/>
           </AlternateSet>
@@ -9164,6 +9441,10 @@
             <Alternate glyph="u1D46C.s"/>
             <Alternate glyph="u1D46C.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="u1D720">
+            <Alternate glyph="u1D46C.s"/>
+            <Alternate glyph="u1D46C.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="u1D46D">
             <Alternate glyph="u1D46D.s"/>
             <Alternate glyph="u1D46D.ss"/>
@@ -9176,7 +9457,15 @@
             <Alternate glyph="u1D46F.s"/>
             <Alternate glyph="u1D46F.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="u1D722">
+            <Alternate glyph="u1D46F.s"/>
+            <Alternate glyph="u1D46F.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="u1D470">
+            <Alternate glyph="u1D470.s"/>
+            <Alternate glyph="u1D470.ss"/>
+          </AlternateSet>
+          <AlternateSet glyph="u1D724">
             <Alternate glyph="u1D470.s"/>
             <Alternate glyph="u1D470.ss"/>
           </AlternateSet>
@@ -9188,6 +9477,10 @@
             <Alternate glyph="u1D472.s"/>
             <Alternate glyph="u1D472.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="u1D725">
+            <Alternate glyph="u1D472.s"/>
+            <Alternate glyph="u1D472.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="u1D473">
             <Alternate glyph="u1D473.s"/>
             <Alternate glyph="u1D473.ss"/>
@@ -9196,7 +9489,15 @@
             <Alternate glyph="u1D474.s"/>
             <Alternate glyph="u1D474.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="u1D727">
+            <Alternate glyph="u1D474.s"/>
+            <Alternate glyph="u1D474.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="u1D475">
+            <Alternate glyph="u1D475.s"/>
+            <Alternate glyph="u1D475.ss"/>
+          </AlternateSet>
+          <AlternateSet glyph="u1D728">
             <Alternate glyph="u1D475.s"/>
             <Alternate glyph="u1D475.ss"/>
           </AlternateSet>
@@ -9204,7 +9505,15 @@
             <Alternate glyph="u1D476.s"/>
             <Alternate glyph="u1D476.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="u1D72A">
+            <Alternate glyph="u1D476.s"/>
+            <Alternate glyph="u1D476.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="u1D477">
+            <Alternate glyph="u1D477.s"/>
+            <Alternate glyph="u1D477.ss"/>
+          </AlternateSet>
+          <AlternateSet glyph="u1D72C">
             <Alternate glyph="u1D477.s"/>
             <Alternate glyph="u1D477.ss"/>
           </AlternateSet>
@@ -9224,6 +9533,10 @@
             <Alternate glyph="u1D47B.s"/>
             <Alternate glyph="u1D47B.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="u1D72F">
+            <Alternate glyph="u1D47B.s"/>
+            <Alternate glyph="u1D47B.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="u1D47C">
             <Alternate glyph="u1D47C.s"/>
             <Alternate glyph="u1D47C.ss"/>
@@ -9240,11 +9553,19 @@
             <Alternate glyph="u1D47F.s"/>
             <Alternate glyph="u1D47F.ss"/>
           </AlternateSet>
+          <AlternateSet glyph="u1D732">
+            <Alternate glyph="u1D47F.s"/>
+            <Alternate glyph="u1D47F.ss"/>
+          </AlternateSet>
           <AlternateSet glyph="u1D480">
             <Alternate glyph="u1D480.s"/>
             <Alternate glyph="u1D480.ss"/>
           </AlternateSet>
           <AlternateSet glyph="u1D481">
+            <Alternate glyph="u1D481.s"/>
+            <Alternate glyph="u1D481.ss"/>
+          </AlternateSet>
+          <AlternateSet glyph="u1D721">
             <Alternate glyph="u1D481.s"/>
             <Alternate glyph="u1D481.ss"/>
           </AlternateSet>

@@ -13,7 +13,7 @@ import uharfbuzz as hb
 from compiler import read, path_commands
 
 ROOT = Path(__file__).resolve().parent.parent
-FACES = {"Regular": 909, "Italic": 838, "Bold": 835, "BoldItalic": 832, "Math": 8052}
+FACES = {"Regular": 909, "Italic": 838, "Bold": 835, "BoldItalic": 832, "Math": 8107}
 
 
 def shape(font, text, **features):
@@ -244,6 +244,151 @@ def verify_spacing(tt, master):
     }
 
 
+def verify_differential(tt, source):
+    """Check the differential in math fonts, including optical variants."""
+    font = hb.Font(hb.Face(source.read_bytes()))
+    font.scale = (1000, 1000)
+
+    def adjustment(text, features):
+        b = hb.Buffer()
+        b.add_str(text)
+        b.guess_segment_properties()
+        b.script = "math"
+        hb.shape(font, b, features)
+        assert len(b.glyph_infos) == 2
+        first, second = b.glyph_infos
+        assert first.codepoint and second.codepoint
+        p, q = b.glyph_positions
+        assert q.x_advance == font.get_glyph_h_advance(second.codepoint)
+        assert p.x_offset == q.x_offset == p.y_offset == q.y_offset == 0
+        return p.x_advance - font.get_glyph_h_advance(first.codepoint)
+
+    # The two edges of math italic f need different amounts of optical space.
+    for features, values in [
+        ({}, (-173, -231, -148, -260, -318, -308, -163, -64, -70)),
+        ({"ssty": 1}, (-161, -214, -142, -226, -300, -289, -150, -58, -64)),
+        ({"ssty": 2}, (-154, -200, -133, -219, -284, -273, -143, -54, -59)),
+    ]:
+        for text in ("𝑑𝑓", "d𝑓", "𝒅𝒇", "𝐝𝒇"):
+            assert adjustment(text, features) == values[0]
+        for text in ("𝑑𝑡", "𝑑𝑥", "df", "𝐝𝐟", "𝑓+", "𝑓="):
+            assert adjustment(text, features) == 0
+        for pairs in ("𝑏𝑓 𝑓𝑔 𝑓𝑑 𝑉𝑓 𝑓𝑓 𝑓𝑗 𝑏𝑗 𝑏𝑝 𝑏𝑔", "𝒃𝒇 𝒇𝒈 𝒇𝒅 𝑽𝒇 𝒇𝒇 𝒇𝒋 𝒃𝒋 𝒃𝒑 𝒃𝒈"):
+            for text, goal in zip(pairs.split(), values):
+                assert adjustment(text, features) == goal, (text, features, goal)
+                assert adjustment(text, {**features, "kern": False}) == 0
+    for tag, incoming, outgoing in (("ss04", -115, -120), ("ss05", -111, -116)):
+        for text in ("𝒅𝒇", "𝐝𝒇", "𝒃𝒇"):
+            assert adjustment(text, {tag: True}) == incoming
+        assert adjustment("𝒇𝒈", {tag: True}) == outgoing
+    assert adjustment("(𝒇", {}) == 0
+    assert adjustment("𝑓(", {}) == -140
+    assert adjustment("𝑔𝑓", {}) == -84
+    assert adjustment("𝑞𝑓", {}) == -56
+    for tag in ("ss04", "ss05"):
+        for text, k in (("(𝒇", 78), ("[𝒇", 96), ("{𝒇", 98)):
+            assert adjustment(text, {tag: True}) == k
+    cmap = tt.getBestCmap()
+    for pair, equivalent in (("Α𝑓", "A𝑓"), ("𝛢𝑓", "𝐴𝑓"), ("𝒇𝜜", "𝒇𝑨")):
+        assert [cmap[ord(c)] for c in pair] != [cmap[ord(c)] for c in equivalent]
+        assert adjustment(pair, {}) == adjustment(equivalent, {})
+
+
+def verify_endings(masters, shared):
+    """Check shared terminal references and the actual placement of every head."""
+    from collections import Counter
+
+    fragments = read(ROOT / "src", "Endings")
+    used = Counter()
+    local = {}
+    for master in masters:
+        filename = "contours.json" if master.name == "master" else "outlines.json"
+        raw = json.loads((master / filename).read_text(encoding="utf-8"))
+        used.update(t[1:] for v in raw.values() for t in v.split() if t.startswith("&"))
+        local[master] = {k: shared[v[1:]] if v.startswith("@") else v for k, v in raw.items()}
+    used.update(t[1:] for v in shared.values() for t in v.split() if t.startswith("&"))
+    assert used.keys() == fragments.keys(), "Unreferenced or undefined ending"
+    assert min(used.values()) >= 2, "Unique curves belong in the local path"
+
+    def locations(master, glyph, key):
+        hits = []
+        for part, x, y in records[master][glyph][2]:
+            words = local[master][part].split()
+            for i, token in enumerate(words):
+                if token == "&" + key:
+                    hits.append((x + int(words[i + 1]), y + int(words[i + 2])))
+        assert len(hits) == 1, (master.name, glyph, key)
+        return hits[0]
+
+    records = {m: read(m, "glyphs") for m in masters}
+    for master in masters[:-1]:
+        style = master.name
+        for suffix, head, end in (("", ".ascender", ".exit"),
+                                  (".sup", ".superiorHead", ".superiorExit")):
+            tops = [locations(master, c + suffix, style + head)[1] for c in "lbhdk"]
+            assert len(set(tops)) == 1, (style, suffix, tops)
+            for letter in "aect":
+                locations(master, letter + suffix, style + end)
+        for letter in ("ae", "oe", "f_t", "f_f_t"):
+            locations(master, letter, style + ".exit")
+        if "Italic" in style:
+            for letter in "ijmnpruvw":
+                locations(master, letter, style + ".start")
+        else:
+            for letter in "ijmnpr":
+                locations(master, letter, style + ".entry")
+            for letter in ("u", "d", "dcroat", "uni01B0", "uogonek"):
+                locations(master, letter, style + ".toe")
+
+    math_master = masters[-1]
+    for style, first in (("Regular", "a"), ("Italic", "u1D44E"),
+                         ("Bold", "u1D41A"), ("BoldItalic", "u1D482")):
+        def name(letter):
+            if style == "Regular":
+                return letter
+            if style == "Italic" and letter == "h":
+                return "uni210E"
+            return "u%05X" % (int(first[1:], 16) + ord(letter) - ord("a"))
+
+        sizes = [(".s", ".script"), (".ss", ".tiny")]
+        if style.startswith("Bold"):
+            sizes.extend([(".sb", ".sb"), (".eb", ".eb")])
+        for suffix, label in sizes:
+            prefix = style + label
+            tops = [locations(math_master, name(c) + suffix, prefix + ".ascender")[1]
+                    for c in "lbhdk"]
+            assert len(set(tops)) == 1, (prefix, tops)
+            for letter in "aect":
+                locations(math_master, name(letter) + suffix, prefix + ".exit")
+
+
+def verify_x(tt, name):
+    """Inspect the compiled outline at the right leg of italic x."""
+    pen = RecordingPen()
+    tt.getGlyphSet()[name].draw(pen)
+    path = pen.value
+    assert len(path) == 27 and path[16][0] == "lineTo", name
+
+    def vector(a, b):
+        return (b[0] - a[0], b[1] - a[1])
+
+    def cross(a, b):
+        return a[0] * b[1] - a[1] * b[0]
+
+    for i in (11, 12, 14, 15):
+        assert path[i][0] == "curveTo", name
+        a, b, c, d = (path[i-1][1][-1], *path[i][1])
+        u, v, w = vector(a, b), vector(b, c), vector(c, d)
+        sign = 1 if i < 14 else -1
+        assert all(sign * t >= 0 for t in (cross(u, v), cross(u, w), cross(v, w))), name
+        if i in (11, 14):
+            assert w[1] == 0 and sign * w[0] > 0, name
+        else:
+            assert u[1] == 0 and sign * u[0] > 0, name
+    diagonal = vector(d, path[16][1][0])
+    assert cross(w, diagonal) == 0 and w[0] < 0 and w[1] > 0 and diagonal[1] > 0, name
+
+
 def verify(style, size, folder):
     is_math = style == "Math"
     if is_math:
@@ -265,9 +410,9 @@ def verify(style, size, folder):
     top = tt["CFF "].cff.topDictIndex[0]
     assert names.getDebugName(1) == ("Innichen Math" if is_math else "Innichen")
     assert names.getDebugName(6) + ".otf" == filename
-    assert names.getDebugName(5) == "Version 1.1.1"
-    assert names.getDebugName(3).startswith("1.1.1;INCH;" + names.getDebugName(6) + ";")
-    assert top.version == "1.1.1" and abs(tt["head"].fontRevision - 1.101) < 0.00001
+    assert names.getDebugName(5) == "Version 1.1.5"
+    assert names.getDebugName(3).startswith("1.1.5;INCH;" + names.getDebugName(6) + ";")
+    assert top.version == "1.1.5" and abs(tt["head"].fontRevision - 1.105) < 0.00001
     assert names.getDebugName(0).startswith("Copyright © 2026 Quoc Ho.")
     assert top.Copyright == "Copyright (c) 2026 Quoc Ho."
     if is_math:
@@ -291,9 +436,13 @@ def verify(style, size, folder):
         if parts:
             assert hints[name]["commands"] == sum(len(cmds[k]) for k, x, y in parts)
     if "Italic" in style:
+        verify_x(tt, "x")
         for n in ("a", "q"):
             verify_counter(tt, n)
     if is_math:
+        for root in ("u1D465", "u1D499"):
+            for suffix in ("", ".s", ".ss"):
+                verify_x(tt, root + suffix)
         for n in ("u1D44E", "u1D45E", "u1D482", "u1D492"):
             verify_counter(tt, n)
     if not is_math:
@@ -355,6 +504,8 @@ def verify(style, size, folder):
             assert all(g[0] for g in a) and a == shape(font, normalize("NFD", text))
     else:
         verify_coverage(tt, master)
+        verify_spacing(tt, master)
+        verify_differential(tt, src)
         verify_planck(tt, folder)
         verify_shared(tt, folder)
         verify_indices(tt, master)
@@ -390,6 +541,7 @@ if __name__ == "__main__":
         for entry in json.loads(source.read_text(encoding="utf-8")).values():
             if entry.startswith("@"):
                 owners.setdefault(entry[1:], set()).add(master)
+    verify_endings(masters, read(srcdir, "Shared"))
     assert owners.keys() == read(srcdir, "Shared").keys()
     assert all(len(group) > 1 for group in owners.values())
     folder = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "build/otf"

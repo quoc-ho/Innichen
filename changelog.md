@@ -1,5 +1,48 @@
 # Innichen and Innichen Math
 
+## 1.1.5 · 19 December 2026
+
+### Math kerning
+
+- Tightened both sides of italic and bold italic *f* in runs such as *bfghkxyz*. Fitted the head and tail separately in *ff*, *fj*, *gf*, *qf* and before opening delimiters. Kept the established *df* spacing.
+- Adjusted the space before italic *j*, *g*, *p* and *J*. Checked neighboring Latin and Greek letters, digits, punctuation, script sizes and alternate weights. Added clearance where returning strokes could touch.
+- Gave thirteen Greek capitals in each of four alphabets separate glyph IDs so their kerning works in LuaLaTeX. Three opening delimiters also have alternate IDs for the semibold and extra-bold settings. All 55 reuse existing drawings, widths and hints.
+- Kept the text faces, existing glyph advances, math accent positions and script corner values unchanged. Added regression checks for the leading and trailing pairs on specimen page 35.
+
+## 1.1.4 · 19 December 2026
+
+### Curves and stroke weight
+
+- Redrew the lower-right turn of italic *x* in both weights. The diagonal and curve now meet on the same tangent. Balanced the weight through the turn and smoothed the upper stroke. Updated the shared text and math drawings and the four smaller math forms.
+- Smoothed the transitions into the diagonals of Greek lambda and chi. Removed small reversals in the branches of bold *k*, the joins of bold *N*, the waist of the italic oldstyle three and related forms.
+- Rounded the return of the Regular *f* and long *ſ*. Refined short curves in small capitals, figures and symbols, and eased the tips of the twenty larger pairs of math parentheses into their arcs.
+
+### Spacing and verification
+
+- Adjusted Regular kerning after *f* and long *ſ*, including clearance before standalone accents. Preserved glyph advances, math spacing and script positions.
+- Added a build check for the lower turn of italic *x* in both text weights and all six math forms. Rechecked hinting at small sizes and retained the existing CFF hints.
+
+## 1.1.3 · 19 December 2026
+
+### Letterforms
+
+- Gave *l b h d k* the same ascender head within each style and optical size. Matched the head of *b* to the weight of its stem and strengthened the Regular stem to 79 units. Applied the same cuts to related accented and barred letters.
+- Redrew the right terminals of *a e c t* with a shared cut. The exit from *a* stays low, while *e* and *c* turn higher to leave the apertures open. Extended the treatment to *æ*, *œ* and the corresponding ligatures.
+- Matched the entry strokes and feet of related lowercase letters, the lower-right turns of upright *d* and *u*, the dots of *i* and *j*, and the heads of joined *f* forms. Rebuilt italic *ĳ* from the letters it joins.
+- Aligned related serifs in capitals, small capitals, superior letters and the math alphabets. Reused translated pieces from `src/Endings.json` and removed redundant outline points.
+
+### Spacing, hinting and mathematics
+
+- Rebalanced the spacing of adjacent stems and diagonal letters. Revised pairs involving accents, punctuation, figures, raised letters and small capitals. Added contextual spacing for combining marks next to accented letters.
+- Updated CFF stem positions, masks and alignment zones. Retained the existing advances, character coverage and glyph order.
+- Adjusted selected math corners for superscripts and subscripts, including nested indices on italic *Z*. Kept the differential spacing introduced in 1.1.2.
+- Added build checks for shared endings and regenerated the desktop fonts, web fonts, specimen and glyph sheet.
+
+## 1.1.2 · 19 December 2026
+
+- Tightened *d* before mathematical italic *f* in expressions such as $df_x$. The pair follows the spacing of $dt$, with separate values for scripts, nested scripts and alternate weights. The correction applies to italic and upright *d* of the same weight as *f*. It leaves the position of the subscript relative to *f* unchanged.
+- Updated both occurrences on page 14 of the specimen and added tests for the differential. The original 1.1.2 download carried the 1.1.1 label.
+
 ## 1.1.1 · 19 December 2026
 
 ### Letterforms and hinting

@@ -15,12 +15,35 @@ from fontTools.ttLib.tables.O_S_2f_2 import Panose
 
 def read(master, stem):
     data = json.loads((master / (stem + ".json")).read_text(encoding="utf-8"))
-    if stem in {"outlines", "contours"} and any(
-        v.startswith("@") for v in data.values()
-    ):
-        shared = read(Path(__file__).resolve().parent, "Shared")
-        return {k: shared[v[1:]] if v.startswith("@") else v for k, v in data.items()}
+    if stem in {"outlines", "contours"}:
+        source = Path(__file__).resolve().parent
+        shared = read(source, "Shared")
+        endings = read(source, "Endings")
+        return {
+            k: expand_path(shared[v[1:]] if v.startswith("@") else v, endings)
+            for k, v in data.items()
+        }
     return data
+
+
+def expand_path(path, endings):
+    """Expand each &name x y as a translation of an open sequence of commands."""
+    if "&" not in path:
+        return path
+    words = iter(path.split())
+    result = []
+    for token in words:
+        if not token.startswith("&"):
+            result.append(token)
+            continue
+        x = int(next(words))
+        y = int(next(words))
+        fragment = iter(endings[token[1:]].split())
+        for op in fragment:
+            result.append(op)
+            for _ in range({"M": 1, "L": 1, "C": 3}[op]):
+                result.extend((str(int(next(fragment)) + x), str(int(next(fragment)) + y)))
+    return " ".join(result)
 
 
 def path_commands(path):
@@ -272,10 +295,16 @@ def layout(font, master):
             row = tuple(sorted((n, x) for n, x in values.items() if x))
             if row:
                 grouped.setdefault(row, []).append(left)
+        # Keep the broad right-hand coverage of math f out of sparse matrices.
+        # Left-side coverage is disjoint, so exactly one subtable can match.
+        math_master = (master / "corners.json").is_file()
         blocks = list(grouped.items())
+        dense = [b for b in blocks if math_master and len(b[0]) > 80]
+        sparse = [b for b in blocks if not math_master or len(b[0]) <= 80]
+        batches = [dense[i:i + 8] for i in range(0, len(dense), 8)]
+        batches += [sparse[i:i + 56] for i in range(0, len(sparse), 56)]
         subtables = []
-        for offset in range(0, len(blocks), 56):
-            block = blocks[offset : offset + 56]
+        for block in batches:
             rows = [(dict(row), tuple(names)) for row, names in block]
             cols = {}
             for name in sorted({k for row, _ in rows for k in row}):

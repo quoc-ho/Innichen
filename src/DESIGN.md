@@ -1,4 +1,4 @@
-# Editing Innichen and Innichen Math 1.1.1
+# Editing Innichen and Innichen Math 1.1.5
 
 Copyright © 2026 Quoc Ho.
 
@@ -12,15 +12,22 @@ The four independent text masters are in [Innichen/masters](Innichen/masters/). 
 |---|---|
 | `glyphs.json` | Order is glyph ID order. Each record holds advance, left bearing and a list of `[part, dx, dy]` placements. |
 | `outlines.json` or `contours.json` | Each part is a closed path in local absolute coordinates. Use `M x y`, `L x y`, `C x1 y1 x2 y2 x y` and `Z`. The second filename belongs to Math. |
+| [Endings.json](Endings.json) | Reusable sequences of open path commands. Insert `&name dx dy` in a contour to translate the named drawing. |
 | [Shared.json](Shared.json) | An entry beginning with `@` in a master refers to a path here. Each key is a stable identifier. |
 | `cmap.json` or `unicode.json` | Hexadecimal Unicode value to glyph name. Math also has `variation_sequences.json`. |
 | `settings.json` | Naming, metrics, CFF private values, vertical alignment zones and embedding permissions. |
 | `hints.json` | Horizontal and vertical CFF stems, optional masks and a command count. Mask indexes refer to the horizontal stems first. |
 | `layout.ttx` | Script, language, feature, lookup and mark attachment structure. |
 | `classes.json`, `exceptions.json` | Class and individual positioning data for the lookups in the layout file. |
-| `spacing.json` | Final text pair adjustments in design units. The compiler groups identical rows and columns into kerning classes. |
+| `spacing.json` | Final text and math pair adjustments in design units. The compiler groups identical rows and columns into kerning classes. |
 | `mark-kerning.json` | Each starting glyph maps to rows of `[second, third, extra advance]`. These rules keep a separately attached mark clear of the neighboring letter. |
 | `swash.json` | Following glyphs that select the short form of Q when the optional swash would interfere. |
+
+### Reusing endings
+
+The compiler expands `&name dx dy` before placing the complete contour. The translation is relative to the local contour origin. For example, `&Regular.exit 422 59` expands to a line ending at (406, 75) because the fragment contains `L -16 16`. The point immediately before this command determines the start of the cut. Use distinct translations for each terminal height. Place a shared head at its crest and keep the underside tangent to its stem.
+
+Fragments contain absolute `M`, `L` and `C` coordinates in their own local frame. Only the enclosing path supplies `Z`. A fragment may serve shared paths and face-specific paths. The hint masks and command counts refer to the expanded drawing. Run `python3 src/verify.py` after building to check the placement of the common heads and the use of the terminal cuts.
 
 When editing the text spacing, check the words *minimum*, *morning*, *honneur*, *những*, *hôm* and *thường*. Check the two arches of *m* at small sizes. Test both the bare *h* and the exits of *Th*, *fh* and *ffh*. Compare precomposed and decomposed accents with common ligatures enabled.
 
@@ -48,7 +55,15 @@ The full-size text and math alphabets share contours. Optical variants such as `
 | `accents.json` | Top attachment points measured from the glyph origin. Check the head of italic *f* and the hat together. |
 | `construction.json` | Horizontal and vertical variants and extensible assemblies. Keep variant advances increasing and preserve connector overlap. |
 
+For adjacent letters such as $df_x$, edit the math master’s [spacing.json](InnichenMath/master/spacing.json). It feeds the GPOS `kern` feature. The `BottomRight` corner of *f* controls the placement of the subscript *x*. Keep that setting independent of the gap between *d* and *f*.
+
+For a script glyph such as `u1D451.s`, keep both `u1D453.s` and `u1D453` in its row. HarfBuzz uses the substituted right glyph in a shaped run. LuaLaTeX can look up the right character by its original code after selecting a script glyph. The two entries cover those paths and only one applies to a given pair. Check $df_x$, $a_{df}$ and $a_{b_{df}}$.
+
 When changing script spacing, set the upper and lower indices alone, together and again in a nested index. Include `\hbar_i^2`, `f_{i_j}^{T^2}`, `\hat{f}_i`, `\symbf{A}^{j}_{i}` and `\sum_{r=0}^{n}a_r`. Check the next full-size letter as well. Both forms of the reduced Planck constant share their base stroke and corner settings with italic *h*.
+
+For italic *f*, measure the head and tail separately. For example, *fg* can close much farther than *gf*. Store the full adjustment in one lookup. Overlapping class and optical adjustments can add in HarfBuzz while LuaLaTeX uses the first value. The original capital classes still handle pairs such as *VA*.
+
+Thirteen Greek capitals in each of the four Latin-derived math alphabets have independent glyph IDs. They reuse the corresponding Latin contours and hint programs. This lets LuaLaTeX find pairs by the Greek character. The opening delimiters use the same principle for the optional `ss04` and `ss05` weights. Their `.altwt` forms share the original outlines, widths and extensible parts. Keeping these three left glyphs separate makes room for the low terminals of the heavier alternates without widening the default setting.
 
 In LuaLaTeX a wide accent on a single letter can share a box with that letter’s scripts. The MATH corner values describe the letter, so they cannot by themselves account for the accent above it. The optional [LuaLaTeX setup](../samples/InnichenMath-Setup.tex) compares the opposing contour edges in five-unit strips when boxes come close. It adds horizontal clearance to a crowded upper index or to a lower limit beside the loop of a contour integral. Check the examples on page 27. The adjustments are local to LuaLaTeX documents that load this file.
 
