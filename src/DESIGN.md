@@ -1,4 +1,4 @@
-# Editing Innichen and Innichen Math 1.1.5
+# Editing Innichen and Innichen Math 1.1.6
 
 Copyright © 2026 Quoc Ho.
 

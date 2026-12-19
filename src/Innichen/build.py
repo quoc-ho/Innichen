@@ -27,7 +27,7 @@ def render(style, out, web):
         with TTFont(target) as font:
             version = font["name"].getDebugName(5).removeprefix("Version ")
         major, minor, patch = map(int, version.split("."))
-        minor = 100 * minor + patch  # 1.1.1 uses the numeric revision 1.101.
+        minor = 100 * minor + patch  # 1.1.6 uses the numeric revision 1.106.
         with output.open("r+b") as stream:
             if stream.read(4) != b"wOF2":
                 raise ValueError("Expected a WOFF2 header")

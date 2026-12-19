@@ -1,4 +1,4 @@
-# Innichen & Innichen Math 1.1.1
+# Innichen & Innichen Math 1.1.6
 
 Copyright © 2026 Quoc Ho.
 
@@ -20,7 +20,7 @@ Install the five OTF files in [build/otf](build/otf/). Select **Innichen** for t
 | Italic | [Innichen-Italic.otf](build/otf/Innichen-Italic.otf) | 838 |
 | Bold | [Innichen-Bold.otf](build/otf/Innichen-Bold.otf) | 835 |
 | Bold Italic | [Innichen-BoldItalic.otf](build/otf/Innichen-BoldItalic.otf) | 832 |
-| Math | [InnichenMath-Regular.otf](build/otf/InnichenMath-Regular.otf) | 8,052 |
+| Math | [InnichenMath-Regular.otf](build/otf/InnichenMath-Regular.otf) | 8,107 |
 
 For a website, keep [Innichen.css](build/web/Innichen.css) beside the four text WOFF2 files. Load the stylesheet and set `font-family: Innichen, serif`. Use the supplied 400 and 700 weights with normal or italic style.
 
@@ -39,7 +39,7 @@ Start with kerning and common ligatures enabled. For Vietnamese paragraphs with 
 
 ## LuaLaTeX
 
-For a quick test without installing the fonts, open [the Hecke algebra example](samples/Innichen-1.1.1.tex). The following preamble works from the `samples` directory.
+For a quick test without installing the fonts, open [the Hecke algebra example](samples/Innichen-1.1.6.tex). The following preamble works from the `samples` directory.
 
 ```tex
 \documentclass[11pt]{article}
@@ -63,14 +63,14 @@ Use a LuaLaTeX installation with `fontspec`, `unicode-math`, `amsmath`, `luacode
 
 ```sh
 cd samples
-lualatex -halt-on-error Innichen-1.1.1.tex
+lualatex -halt-on-error Innichen-1.1.6.tex
 lualatex -halt-on-error Innichen-Specimen.tex
 lualatex -halt-on-error Innichen-Specimen.tex
 lualatex -halt-on-error Innichen-Glyphs.tex
 lualatex -halt-on-error Innichen-Glyphs.tex
 ```
 
-The [glyph sheet source](samples/Innichen-Glyphs.tex) uses all 11,466 glyph IDs, including alternates and unencoded mathematical parts. The other [samples](samples/) cover text, mathematical alphabets, symbols, scripts, indexed radicals and large delimiters.
+The [glyph sheet source](samples/Innichen-Glyphs.tex) uses all 11,521 glyph IDs, including alternates and unencoded mathematical parts. The other [samples](samples/) cover text, mathematical alphabets, symbols, scripts, indexed radicals and large delimiters.
 
 ## Build from source
 
