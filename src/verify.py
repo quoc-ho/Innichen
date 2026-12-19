@@ -362,6 +362,49 @@ def verify_endings(masters, shared):
                 locations(math_master, name(letter) + suffix, prefix + ".exit")
 
 
+def verify_double_struck_a(tt, hints):
+    """Check the weight on both sides of the bar against the corresponding V."""
+    glyphs = tt.getGlyphSet()
+
+    def contours(name):
+        pen = RecordingPen()
+        glyphs[name].draw(pen)
+        parts = []
+        for cmd, args in pen.value:
+            if cmd == "moveTo":
+                parts.append([])
+            if cmd != "closePath":
+                assert cmd in ("moveTo", "lineTo")
+                parts[-1].append(args[0])
+        return parts
+
+    def left_edge(points):
+        low, high = min(y for x, y in points), max(y for x, y in points)
+        x0, x1 = (min(x for x, y in points if y == level) for level in (low, high))
+        return lambda y: x0 + (x1 - x0) * (y - low) / (high - low)
+
+    for suffix in ("", ".s", ".ss"):
+        a, v = "u1D538" + suffix, "u1D54D" + suffix
+        body, channel, counter = contours(a)
+        vbody, vchannel = contours(v)
+        assert list(map(len, (body, channel, counter))) == [8, 4, 4]
+        # Project the edge of the white channel across the foot and bar.
+        inner = left_edge(channel)
+        ys = sorted(set(y for x, y in body))
+        foot = sorted(x for x, y in body if y == ys[0])[-2]
+        below = max(x for x, y in body if y == ys[1])
+        points = [(foot, ys[0]), (below, ys[1])]
+        for level in sorted(set(y for x, y in counter)):
+            points.append((max(x for x, y in counter if y == level), level))
+        widths = [inner(y) - x for x, y in points]
+        outside, inside = left_edge(vbody), left_edge(vchannel)
+        ref = sum(inside(y) - outside(y) for x, y in vchannel) / len(vchannel)
+        assert max(widths) - min(widths) < 1, (a, widths)
+        assert all(abs(x - ref) < 1 for x in widths), (a, widths, ref)
+        assert hints[a]["h"] == hints[v]["h"]
+        assert len(hints[a]["v"]) == 1
+
+
 def verify_x(tt, name):
     """Inspect the compiled outline at the right leg of italic x."""
     pen = RecordingPen()
@@ -410,9 +453,9 @@ def verify(style, size, folder):
     top = tt["CFF "].cff.topDictIndex[0]
     assert names.getDebugName(1) == ("Innichen Math" if is_math else "Innichen")
     assert names.getDebugName(6) + ".otf" == filename
-    assert names.getDebugName(5) == "Version 1.1.5"
-    assert names.getDebugName(3).startswith("1.1.5;INCH;" + names.getDebugName(6) + ";")
-    assert top.version == "1.1.5" and abs(tt["head"].fontRevision - 1.105) < 0.00001
+    assert names.getDebugName(5) == "Version 1.1.6"
+    assert names.getDebugName(3).startswith("1.1.6;INCH;" + names.getDebugName(6) + ";")
+    assert top.version == "1.1.6" and abs(tt["head"].fontRevision - 1.106) < 0.00001
     assert names.getDebugName(0).startswith("Copyright © 2026 Quoc Ho.")
     assert top.Copyright == "Copyright (c) 2026 Quoc Ho."
     if is_math:
@@ -506,6 +549,7 @@ def verify(style, size, folder):
         verify_coverage(tt, master)
         verify_spacing(tt, master)
         verify_differential(tt, src)
+        verify_double_struck_a(tt, hints)
         verify_planck(tt, folder)
         verify_shared(tt, folder)
         verify_indices(tt, master)

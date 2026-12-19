@@ -1,5 +1,12 @@
 # Innichen and Innichen Math
 
+## 1.1.6 · 19 December 2026
+
+### Double-struck capital A
+
+- Redrew the inner stroke of the right leg of 𝔸 so it carries the heavier weight from the foot to the apex. Matched the diagonal of double-struck V at text, script and scriptscript sizes.
+- Aligned the CFF hints with those of double-struck V. The crossbar now follows the diagonal when the glyph is fitted to the pixel grid. Kept the white channel, advance widths and math positioning unchanged.
+
 ## 1.1.5 · 19 December 2026
 
 ### Math kerning
