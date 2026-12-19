@@ -1,5 +1,22 @@
 # Innichen and Innichen Math
 
+## 1.1.1 · 19 December 2026
+
+### Letterforms and hinting
+
+- Added a little weight to downstrokes across the four text styles. In Regular, the main stems of *n* and *m* increase from 77 to 79 units on a 1,000-unit em. The stems of *h* increase from 78 to 80.
+- Carried the adjustment through related curves, figures, small capitals, accented letters and ligatures. Kept the existing control-point count, curve tangents and vertical coordinates.
+- Realigned the vertical CFF hints and stem widths. The horizontal hints and alignment zones are unchanged.
+
+### Spacing and mathematics
+
+- Opened selected pairs by one or two units, including *gg*, *oo* and several combinations beginning with *r*. Individual advance widths are unchanged. A line close to its measure can wrap differently.
+- Kept shared text and math drawings in sync and adjusted the corresponding script and nested script forms. The OpenType MATH table is unchanged.
+
+### Release files
+
+- Set all five OTFs and four WOFF2s to version 1.1.1. Updated the masters, build checks, examples, specimen and glyph sheet.
+
 ## 1.1 · 19 December 2026
 
 The changes below are relative to the original 1.0 release. If you already use the refined 1.0 build, only the version metadata has changed in the fonts.

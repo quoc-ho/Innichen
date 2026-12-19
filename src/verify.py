@@ -265,9 +265,9 @@ def verify(style, size, folder):
     top = tt["CFF "].cff.topDictIndex[0]
     assert names.getDebugName(1) == ("Innichen Math" if is_math else "Innichen")
     assert names.getDebugName(6) + ".otf" == filename
-    assert names.getDebugName(5) == "Version 1.1"
-    assert names.getDebugName(3).startswith("1.1;INCH;" + names.getDebugName(6) + ";")
-    assert top.version == "1.1" and abs(tt["head"].fontRevision - 1.1) < 0.00001
+    assert names.getDebugName(5) == "Version 1.1.1"
+    assert names.getDebugName(3).startswith("1.1.1;INCH;" + names.getDebugName(6) + ";")
+    assert top.version == "1.1.1" and abs(tt["head"].fontRevision - 1.101) < 0.00001
     assert names.getDebugName(0).startswith("Copyright © 2026 Quoc Ho.")
     assert top.Copyright == "Copyright (c) 2026 Quoc Ho."
     if is_math:

@@ -3,9 +3,9 @@
     "0": "Copyright © 2026 Quoc Ho.\nETBembo designed for Edward Tufte / Graphics Press Copyright (c) 2002 Dmitry Krasny / Deka Design\nETBook Copyright (c) 2015 Dmitry Krasny, Bonnie Scranton, Edward Tufte.\nCardo Italic Copyright (c) 2002-2011 David J. Perry\nXETBook Copyright (c) 2019 Daniel Benjamin Miller\nETbb Copyright (c) 2020-2023 Michael Sharpe",
     "1": "Innichen",
     "2": "Bold",
-    "3": "1.1;INCH;Innichen-Bold;20261218-02",
+    "3": "1.1.1;INCH;Innichen-Bold;20261219-01",
     "4": "Innichen Bold",
-    "5": "Version 1.1",
+    "5": "Version 1.1.1",
     "6": "Innichen-Bold",
     "13": "SIL Open Font License 1.1. Includes ETbb under its MIT permission notice. See OFL.txt for credits and terms.",
     "14": "https://openfontlicense.org",
@@ -15,7 +15,7 @@
   },
   "head": {
     "tableVersion": 1.0,
-    "fontRevision": 1.1,
+    "fontRevision": 1.101,
     "magicNumber": 1594834165,
     "flags": 11,
     "unitsPerEm": 1000,
@@ -108,7 +108,7 @@
     "usMaxContext": 3
   },
   "cff": {
-    "version": "1.1",
+    "version": "1.1.1",
     "FullName": "Innichen Bold",
     "FamilyName": "Innichen",
     "Weight": "Bold",
@@ -136,7 +136,7 @@
     "BlueScale": 0.036,
     "BlueShift": 7,
     "StdHW": 43,
-    "StdVW": 115,
+    "StdVW": 117,
     "StemSnapH": [
       43,
       50,
@@ -144,10 +144,10 @@
       73
     ],
     "StemSnapV": [
-      108,
-      115,
-      126,
-      136
+      110,
+      117,
+      128,
+      138
     ],
     "defaultWidthX": 551,
     "nominalWidthX": 439,

@@ -1,4 +1,4 @@
-# Innichen & Innichen Math 1.1
+# Innichen & Innichen Math 1.1.1
 
 Copyright © 2026 Quoc Ho.
 
@@ -39,7 +39,7 @@ Start with kerning and common ligatures enabled. For Vietnamese paragraphs with 
 
 ## LuaLaTeX
 
-For a quick test without installing the fonts, open [the Hecke algebra example](samples/Innichen-1.1.tex). The following preamble works from the `samples` directory.
+For a quick test without installing the fonts, open [the Hecke algebra example](samples/Innichen-1.1.1.tex). The following preamble works from the `samples` directory.
 
 ```tex
 \documentclass[11pt]{article}
@@ -63,7 +63,7 @@ Use a LuaLaTeX installation with `fontspec`, `unicode-math`, `amsmath`, `luacode
 
 ```sh
 cd samples
-lualatex -halt-on-error Innichen-1.1.tex
+lualatex -halt-on-error Innichen-1.1.1.tex
 lualatex -halt-on-error Innichen-Specimen.tex
 lualatex -halt-on-error Innichen-Specimen.tex
 lualatex -halt-on-error Innichen-Glyphs.tex
