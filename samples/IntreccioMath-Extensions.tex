@@ -1,0 +1,111 @@
+% Run lualatex IntreccioMath-Extensions.tex from samples/.
+\documentclass[11pt]{article}
+\usepackage[paperwidth=177mm,paperheight=239mm,left=18mm,right=18mm,top=15mm,bottom=15mm]{geometry}
+\usepackage{xcolor,amsmath,unicode-math}
+\setmainfont{Intreccio}[Path=../build/otf/,Extension=.otf,UprightFont=*-Regular,
+  ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,Renderer=HarfBuzz]
+\input{IntreccioMath-Setup.tex}
+\setmathfont[Path=../build/otf/]{IntreccioMath-Regular.otf}
+\tracinglostchars=3
+\definecolor{ink}{HTML}{000000}
+\definecolor{green}{HTML}{7A324C}
+\definecolor{bronze}{HTML}{915029}
+\definecolor{hair}{HTML}{CEB8BF}
+\pagestyle{empty}\parindent=0pt
+\tracinglostchars=3
+\setlength{\parskip}{0pt}
+\newcommand{\captext}[1]{{\addfontfeatures{LetterSpace=7}\scshape #1}}
+\newcommand{\tinyhead}[1]{{\color{green}\fontsize{10}{12}\selectfont\captext{#1}}}
+\newcommand{\tagline}[1]{{\color{bronze}\fontsize{10}{12}\selectfont\captext{#1}}\par\nobreak\vspace{4pt}}
+\newcommand{\pagehead}[2]{\noindent\tinyhead{intreccio math}\hfill\tinyhead{#1}\par\vspace{4pt}
+  {\color{hair}\hrule height .48pt}\vspace{14pt}
+  {\fontsize{25}{27}\selectfont #2\par}\vspace{14pt}}
+\newcommand{\foot}[1]{\vfill{\color{hair}\hrule height .48pt}\vspace{5pt}
+  {\color{green}\fontsize{9.5}{11}\selectfont #1\hfill\textit{Intreccio Math}\enspace /\enspace \thepage\par}}
+\newcommand{\newpart}[1]{\vfill\tagline{#1}}
+\newcommand{\showline}[1]{\par\noindent\hbox to\linewidth{\hfil$\displaystyle #1$\hfil}\par}
+\newcommand{\row}[2]{\noindent\makebox[24mm][l]{\textit{#1}}$#2$\par}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Sh}{Sh}
+\DeclareMathOperator{\tr}{tr}
+
+\newfontface\Cyrillic[Path=../build/otf/,Renderer=HarfBuzz]{IntreccioMath-Regular.otf}
+\begin{document}\color{ink}
+
+\pagehead{01\enspace /\enspace symbols}{Suits, arrows and operators}
+\tagline{four suits}
+The first row uses the familiar commands
+\texttt{\string\spadesuit}, \texttt{\string\heartsuit}, \texttt{\string\diamondsuit} and
+\texttt{\string\clubsuit}. Prefix each name with \textit{var} for its companion.\par
+\vspace{8pt}
+{\fontsize{26}{32}\selectfont
+\showline{\spadesuit\qquad \heartsuit\qquad \diamondsuit\qquad\clubsuit}
+\vspace{4pt}
+\showline{\varspadesuit\qquad \varheartsuit\qquad \vardiamondsuit\qquad\varclubsuit}}
+\newpart{arrows and relations}
+{\fontsize{15}{19}\selectfont
+\showline{A\twoheadmapsto B\quad C\rightdotarrow D\quad
+ E\twoheadrightarrowtail F\quad G\diamondleftarrow H}
+\vspace{7pt}
+\showline{\nvtwoheadrightarrow\quad \nVtwoheadrightarrow\quad
+ \nvLeftarrow\quad \nvRightarrow\quad \nvLeftrightarrow\quad
+ \rightbkarrow\quad \leftbkarrow\quad \dbkarrow\quad \Uuparrow\quad\Ddownarrow}}
+\newpart{integral forms}
+The text and display sizes share Intreccio’s integral stroke.\par
+\vspace{6pt}
+{\fontsize{13}{18}\selectfont
+\showline{\textstyle\int\quad \intbar\quad \intBar\quad \fint\quad \cirfnint\quad
+\pointint\quad \sqint\quad \intx\quad \intcap\quad \intcup\quad \upint\quad \lowint}
+\vspace{8pt}
+\showline{\int\quad \intbar\quad \intBar\quad \fint\quad \cirfnint\quad
+\pointint\quad \sqint\quad \intx\quad \intcap\quad \intcup\quad \upint\quad \lowint}}
+\newpart{alphabets}
+{\fontsize{15}{19}\selectfont
+{\centering\Cyrillic\fontsize{13}{15}\selectfont АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ\par}
+\vspace{5pt}
+{\centering\Cyrillic\fontsize{13}{15}\selectfont абвгдежзийклмнопрстуфхцчшщъыьэюя\par}
+\vspace{5pt}
+\showline{\mbfsansGamma\,\mbfsansDelta\,\mbfsansTheta\,\mbfsansSigma\,\mbfsansOmega\quad
+ \mbfitsansGamma\,\mbfitsansDelta\,\mbfitsansTheta\,\mbfitsansSigma\,\mbfitsansOmega
+ \qquad \mbfitsansalpha\,\mbfitsansbeta\,\mbfitsansgamma\,\mbfitsansdelta\,\mbfitsansomega}}
+\foot{Intreccio 1.3 \enspace · \enspace Extended repertoire}
+\newpage
+\pagehead{02\enspace /\enspace placement}{Indices at three sizes}
+\tagline{upper and lower corners}
+At each size, compare the gap after the last stroke of the base with the space
+at the leading edge of the index.\par
+\vspace{9pt}
+\newcommand{\indexline}{\hbar_{i_j}^{n^2}\quad f_{p_q}^{j_k}\quad
+ \hat{\jmath}_{\ell_1}^{r+1}\quad \symbfit{V}_{i_k}^{A^j}\quad
+ \mathcal{F}_{\alpha_i}^{p+q}\quad
+ \symbb{W}_{n-1}^{p^2}\quad \heartsuit_{\clubsuit}^{\spadesuit}}
+{\fontsize{17}{23}\selectfont\showline{\indexline}}
+\vspace{9pt}
+\showline{\indexline\qquad M_{\indexline}}
+\newpart{successive filtrations}
+{\fontsize{14}{19}\selectfont
+\showline{E_2^{p,q}=H^p\!\left(Y,R^q f_*\mathcal{F}\right)
+\quad\Longrightarrow\quad H^{p+q}\!\left(X,\mathcal{F}\right)}
+\vspace{9pt}
+\showline{d_r^{p,q}\colon E_r^{p,q}\longrightarrow E_r^{p+r,q-r+1}
+ \qquad E_\infty^{p,q}\simeq\Gr_F^p H^{p+q}}}
+\newpart{radicals, limits and floors}
+{\fontsize{14}{20}\selectfont
+\showline{\left\lfloor
+ \sqrt[3]{\frac{\displaystyle\sum_{i=1}^{m} |a_{i_j}^{n+1}|^2}
+ {\displaystyle\sum_{i=1}^{m} |b_{i_j}^{n-1}|^2}}
+ \right\rfloor\qquad
+ \left\lmoustache\begin{matrix} x_{i_1}^{j^2}\\ y_{i_2}^{j^3}\\ z_{i_3}^{j^4}\end{matrix}\right\rmoustache
+ \qquad \int_{t_0}^{t_1}\!\sqrt{1+\left(f'(t)\right)^2}\,dt}}
+\newpart{bold symbols and variable widths}
+{\fontsize{14}{20}\selectfont
+\showline{\mathbf{fj}\qquad \mathbf{T}_{\mathbf{ij}}^{\mathbf{kl}}
+\qquad a_{\annuity{n}}\qquad a_{\annuity{m+n}}\qquad
+ \annuity{t_1+\cdots+t_n}}}
+\foot{Intreccio 1.3 \enspace · \enspace Compound scripts}
+\end{document}

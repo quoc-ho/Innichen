@@ -1,4 +1,4 @@
-# Editing Innichen and Innichen Math 1.2
+# Editing Intreccio and Intreccio Math 1.3
 
 Copyright © 2026 Quoc Ho.
 
@@ -6,7 +6,7 @@ All five faces use 1,000 units per em. The italic text faces have a 10° inclina
 
 ## Files and coordinates
 
-The four independent text masters are in [Innichen/masters](Innichen/masters/). The math master is in [InnichenMath/master](InnichenMath/master/). The compiler builds OpenType CFF fonts directly from these sources.
+The four independent text masters are in [Intreccio/masters](Intreccio/masters/). The math master is in [IntreccioMath/master](IntreccioMath/master/). The compiler builds OpenType CFF fonts directly from these sources.
 
 | File | Editing convention |
 |---|---|
@@ -68,7 +68,7 @@ The full-size text and math alphabets share contours. Optical variants such as `
 | `accents.json` | Top attachment points measured from the glyph origin. Check the head of italic *f* and the hat together. |
 | `construction.json` | Horizontal and vertical variants and extensible assemblies. Keep variant advances increasing and preserve connector overlap. |
 
-For adjacent letters such as $df_x$, edit the math master’s [spacing.json](InnichenMath/master/spacing.json). It feeds the GPOS `kern` feature. The `BottomRight` corner of *f* controls the placement of the subscript *x*. Keep that setting independent of the gap between *d* and *f*.
+For adjacent letters such as $df_x$, edit the math master’s [spacing.json](IntreccioMath/master/spacing.json). It feeds the GPOS `kern` feature. The `BottomRight` corner of *f* controls the placement of the subscript *x*. Keep that setting independent of the gap between *d* and *f*.
 
 For a script glyph such as `u1D451.s`, keep both `u1D453.s` and `u1D453` in its row. HarfBuzz uses the substituted right glyph in a shaped run. LuaLaTeX can look up the right character by its original code after selecting a script glyph. The two entries cover those paths and only one applies to a given pair. Check $df_x$, $a_{df}$ and $a_{b_{df}}$.
 
@@ -78,7 +78,7 @@ For italic *f*, measure the head and tail separately. For example, *fg* can clos
 
 Thirteen Greek capitals in each of the four Latin-derived math alphabets have independent glyph IDs. They reuse the corresponding Latin contours and hint programs. This lets LuaLaTeX find pairs by the Greek character. The opening delimiters use the same principle for the optional `ss04` and `ss05` weights. Their `.altwt` forms share the original outlines, widths and extensible parts. Keeping these three left glyphs separate makes room for the low terminals of the heavier alternates without widening the default setting.
 
-In LuaLaTeX a wide accent on a single letter can share a box with that letter’s scripts. The MATH corner values describe the letter, so they cannot by themselves account for the accent above it. The optional [LuaLaTeX setup](../samples/InnichenMath-Setup.tex) compares the opposing contour edges in five-unit strips when boxes come close. It adds horizontal clearance to a crowded upper index or to a lower limit beside the loop of a contour integral. Check the examples on page 27. The adjustments are local to LuaLaTeX documents that load this file.
+In LuaLaTeX a wide accent on a single letter can share a box with that letter’s scripts. The MATH corner values describe the letter, so they cannot by themselves account for the accent above it. The optional [LuaLaTeX setup](../samples/IntreccioMath-Setup.tex) compares the opposing contour edges in five-unit strips when boxes come close. It adds horizontal clearance to a crowded upper index or to a lower limit beside the loop of a contour integral. Check the examples on page 27. The adjustments are local to LuaLaTeX documents that load this file.
 
 ## Building the fonts
 

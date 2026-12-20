@@ -1,28 +1,28 @@
-# Innichen & Innichen Math 1.2
+# Intreccio & Intreccio Math 1.3
 
 Copyright © 2026 Quoc Ho.
 
-Innichen is a serif family based on ETbb and ET Bembo. It includes four text styles and a companion OpenType math font.
+Intreccio is a serif family based on ETbb and ET Bembo. It includes four text styles and a companion OpenType math font.
 
-[Read the specimen](Innichen-Specimen.pdf) · [Browse every glyph](Innichen-Glyphs.pdf) · [Open the fonts](build/otf/) · [Edit the masters](src/DESIGN.md) · [Changelog](changelog.md)
+[Read the specimen](Intreccio-Specimen.pdf) · [Browse every glyph](Intreccio-Glyphs.pdf) · [Open the fonts](build/otf/) · [Edit the masters](src/DESIGN.md) · [Changelog](changelog.md)
 
-Open the [interactive specimen](samples/Innichen.html) in a browser after unpacking the full package. Edit the text, change its size and switch OpenType features on and off using the bundled web fonts.
+Open the [interactive specimen](samples/Intreccio.html) in a browser after unpacking the full package. Edit the text, change its size and switch OpenType features on and off using the bundled web fonts.
 
 ## Installation
 
-Replace earlier copies of Innichen before installing these files. Restart applications that cached a previous copy. For a website, update the font URLs or refresh the web cache.
+Replace earlier copies of Intreccio before installing these files. Restart applications that cached a previous copy. For a website, update the font URLs or refresh the web cache.
 
-Install the five OTF files in [build/otf](build/otf/). Select **Innichen** for text and **Innichen Math** for equations. All five files allow installable embedding (`fsType = 0`).
+Install the five OTF files in [build/otf](build/otf/). Select **Intreccio** for text and **Intreccio Math** for equations. All five files allow installable embedding (`fsType = 0`).
 
 | Face | File | Glyphs |
 |---|---|---:|
-| Regular | [Innichen-Regular.otf](build/otf/Innichen-Regular.otf) | 909 |
-| Italic | [Innichen-Italic.otf](build/otf/Innichen-Italic.otf) | 838 |
-| Bold | [Innichen-Bold.otf](build/otf/Innichen-Bold.otf) | 835 |
-| Bold Italic | [Innichen-BoldItalic.otf](build/otf/Innichen-BoldItalic.otf) | 832 |
-| Math | [InnichenMath-Regular.otf](build/otf/InnichenMath-Regular.otf) | 8,107 |
+| Regular | [Intreccio-Regular.otf](build/otf/Intreccio-Regular.otf) | 909 |
+| Italic | [Intreccio-Italic.otf](build/otf/Intreccio-Italic.otf) | 838 |
+| Bold | [Intreccio-Bold.otf](build/otf/Intreccio-Bold.otf) | 835 |
+| Bold Italic | [Intreccio-BoldItalic.otf](build/otf/Intreccio-BoldItalic.otf) | 832 |
+| Math | [IntreccioMath-Regular.otf](build/otf/IntreccioMath-Regular.otf) | 8,107 |
 
-For a website, keep [Innichen.css](build/web/Innichen.css) beside the four text WOFF2 files. Load the stylesheet and set `font-family: Innichen, serif`. Use the supplied 400 and 700 weights with normal or italic style.
+For a website, keep [Intreccio.css](build/web/Intreccio.css) beside the four text WOFF2 files. Load the stylesheet and set `font-family: Intreccio, serif`. Use the supplied 400 and 700 weights with normal or italic style.
 
 ## Setting text
 
@@ -39,38 +39,38 @@ Start with kerning and common ligatures enabled. For Vietnamese paragraphs with 
 
 ## LuaLaTeX
 
-For a quick test without installing the fonts, open [the Hecke algebra example](samples/Innichen-Hecke.tex). The following preamble works from the `samples` directory.
+For a quick test without installing the fonts, open [the Hecke algebra example](samples/Intreccio-Hecke.tex). The following preamble works from the `samples` directory.
 
 ```tex
 \documentclass[11pt]{article}
 \usepackage{amsmath,unicode-math}
-\setmainfont{Innichen}[
+\setmainfont{Intreccio}[
   Path=../build/otf/, Extension=.otf, UprightFont=*-Regular,
   ItalicFont=*-Italic, BoldFont=*-Bold, BoldItalicFont=*-BoldItalic,
   Renderer=HarfBuzz]
-\input{InnichenMath-Setup.tex}
-\setmathfont[Path=../build/otf/]{InnichenMath-Regular.otf}
+\input{IntreccioMath-Setup.tex}
+\setmathfont[Path=../build/otf/]{IntreccioMath-Regular.otf}
 \begin{document}
 \textit{Quốc ngữ} \quad $\hbar_i^2,\; \hat f,\; H^{p,q}(X,\mathcal F)$
 \end{document}
 ```
 
-The optional [setup file](samples/InnichenMath-Setup.tex) selects mathematical bold for `\mathbf`, preserves the requested bold sans Greek symbols and provides an annuity mark. It also checks horizontal clearance beside accents and contour integrals in LuaLaTeX. Use it for expressions such as $\widehat{f}_k^W$ and $\oint\nolimits_{V}^{i_j}$. It assumes Innichen Math is family 0. To disable the extra clearance checks, put `\def\InnichenSkipAccentSpacing{}` before the input line. The font itself contains the script sizes, corner kerns, accent coordinates, variants and assemblies.
+The optional [setup file](samples/IntreccioMath-Setup.tex) selects mathematical bold for `\mathbf`, preserves the requested bold sans Greek symbols and provides an annuity mark. It also checks horizontal clearance beside accents and contour integrals in LuaLaTeX. Use it for expressions such as $\widehat{f}_k^W$ and $\oint\nolimits_{V}^{i_j}$. It assumes Intreccio Math is family 0. To disable the extra clearance checks, put `\def\IntreccioSkipAccentSpacing{}` before the input line. The font itself contains the script sizes, corner kerns, accent coordinates, variants and assemblies.
 
-Some PDF viewers clip individual glyphs many times taller than the em. The setup file draws radicals and bars at least six em tall as vector paths from the same font when writing a PDF. TeX keeps the original measurements and places the index as usual. To keep those signs as font glyphs instead, put `\def\InnichenSkipTallSigns{}` before the input line.
+Some PDF viewers clip individual glyphs many times taller than the em. The setup file draws radicals and bars at least six em tall as vector paths from the same font when writing a PDF. TeX keeps the original measurements and places the index as usual. To keep those signs as font glyphs instead, put `\def\IntreccioSkipTallSigns{}` before the input line.
 
 Use a LuaLaTeX installation with `fontspec`, `unicode-math`, `amsmath`, `luacode`, `geometry`, `xcolor`, `graphicx`, `hyperref` and `bookmark`. Run these commands from the root of the unzipped package. A second pass refreshes the PDF destinations after changes.
 
 ```sh
 cd samples
-lualatex -halt-on-error Innichen-Hecke.tex
-lualatex -halt-on-error Innichen-Specimen.tex
-lualatex -halt-on-error Innichen-Specimen.tex
-lualatex -halt-on-error Innichen-Glyphs.tex
-lualatex -halt-on-error Innichen-Glyphs.tex
+lualatex -halt-on-error Intreccio-Hecke.tex
+lualatex -halt-on-error Intreccio-Specimen.tex
+lualatex -halt-on-error Intreccio-Specimen.tex
+lualatex -halt-on-error Intreccio-Glyphs.tex
+lualatex -halt-on-error Intreccio-Glyphs.tex
 ```
 
-The [glyph sheet source](samples/Innichen-Glyphs.tex) uses all 11,521 glyph IDs, including alternates and unencoded mathematical parts. The other [samples](samples/) cover text, mathematical alphabets, symbols, scripts, indexed radicals and large delimiters.
+The [glyph sheet source](samples/Intreccio-Glyphs.tex) uses all 11,521 glyph IDs, including alternates and unencoded mathematical parts. The other [samples](samples/) cover text, mathematical alphabets, symbols, scripts, indexed radicals and large delimiters.
 
 ## Build from source
 
@@ -88,8 +88,8 @@ Use `python build.py` for the desktop fonts alone. To write both formats to a di
 
 ## Origins and license
 
-Innichen and Innichen Math trace their text designs to Michael Sharpe’s ETbb and to ET Bembo, designed by Dmitry Krasny for Edward Tufte. The family also draws on Daniel Benjamin Miller’s XETBook and on ETBook by Dmitry Krasny, Bonnie Scranton and Edward Tufte. The italics incorporate forms from David J. Perry’s Cardo.
+Intreccio and Intreccio Math trace their text designs to Michael Sharpe’s ETbb and to ET Bembo, designed by Dmitry Krasny for Edward Tufte. The family also draws on Daniel Benjamin Miller’s XETBook and on ETBook by Dmitry Krasny, Bonnie Scranton and Edward Tufte. The italics incorporate forms from David J. Perry’s Cardo.
 
-EB Garamond Math inspired many mathematical forms. The [Garamond-Math project](https://ctan.org/pkg/garamond-math) by Yuansheng Zhao and Xiangdong Zeng supplied drawings and layout data for Innichen Math. The script alphabet draws on Euler. STIX Two Math contributed symbols, variants and the double-struck forms.
+EB Garamond Math inspired many mathematical forms. The [Garamond-Math project](https://ctan.org/pkg/garamond-math) by Yuansheng Zhao and Xiangdong Zeng supplied drawings and layout data for Intreccio Math. The script alphabet draws on Euler. STIX Two Math contributed symbols, variants and the double-struck forms.
 
 The families are distributed under the SIL Open Font License 1.1. Retain the [license, copyright notices and ETbb permission notice](OFL.txt) with redistributed copies.

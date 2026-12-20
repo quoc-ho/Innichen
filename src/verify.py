@@ -52,7 +52,7 @@ def verify_planck(tt, folder):
         font.getGlyphSet()[glyph].draw(pen)
         return pen.value
 
-    italic = TTFont(folder / "Innichen-Italic.otf")
+    italic = TTFont(folder / "Intreccio-Italic.otf")
     assert tt.getBestCmap()[0x210F] == "uni210F"
     assert draw(tt, "uni210E") == draw(italic, "h")
     for suffix in ("", ".s", ".ss"):
@@ -203,7 +203,7 @@ def verify_shared(tt, folder):
     special = set("()+/<=>[\\]{|}±×÷̦̄̇̈̊̋̌‖←↑→↓−∗√⋅⟦⟧⟨⟩")
     for style, first in (("Regular", 0), ("Italic", 0x1D434),
                          ("Bold", 0x1D400), ("BoldItalic", 0x1D468)):
-        text = TTFont(folder / f"Innichen-{style}.otf")
+        text = TTFont(folder / f"Intreccio-{style}.otf")
         tc, gs = text.getBestCmap(), text.getGlyphSet()
         if first:
             pairs = [(ord(c), first+i) for i, c in enumerate(letters)]
@@ -576,11 +576,11 @@ def verify_x(tt, name):
 def verify(style, size, folder):
     is_math = style == "Math"
     if is_math:
-        master = ROOT / "src/InnichenMath/master"
-        filename = "InnichenMath-Regular.otf"
+        master = ROOT / "src/IntreccioMath/master"
+        filename = "IntreccioMath-Regular.otf"
     else:
-        master = ROOT / "src/Innichen/masters" / style
-        filename = f"Innichen-{style}.otf"
+        master = ROOT / "src/Intreccio/masters" / style
+        filename = f"Intreccio-{style}.otf"
     src = folder / filename
     tt = TTFont(src, checkChecksums=2)
     for tag in tt.reader.keys():
@@ -592,11 +592,11 @@ def verify(style, size, folder):
     assert len(glyphs) == size and tt.getGlyphOrder() == list(glyphs)
     names = tt["name"]
     top = tt["CFF "].cff.topDictIndex[0]
-    assert names.getDebugName(1) == ("Innichen Math" if is_math else "Innichen")
+    assert names.getDebugName(1) == ("Intreccio Math" if is_math else "Intreccio")
     assert names.getDebugName(6) + ".otf" == filename
-    assert names.getDebugName(5) == "Version 1.2"
-    assert names.getDebugName(3).startswith("1.2;INCH;" + names.getDebugName(6) + ";")
-    assert top.version == "1.2" and abs(tt["head"].fontRevision - 1.200) < 0.00001
+    assert names.getDebugName(5) == "Version 1.3"
+    assert names.getDebugName(3).startswith("1.3;INCH;" + names.getDebugName(6) + ";")
+    assert top.version == "1.3" and abs(tt["head"].fontRevision - 1.300) < 0.00001
     assert names.getDebugName(0).startswith("Copyright © 2026 Quoc Ho.")
     assert top.Copyright == "Copyright (c) 2026 Quoc Ho."
     if is_math:
@@ -722,8 +722,8 @@ if __name__ == "__main__":
         raise RuntimeError("Run without -O to enable the checks")
     owners = {}
     srcdir = ROOT / "src"
-    masters = [srcdir / "Innichen/masters" / style for style in FACES if style != "Math"]
-    masters.append(srcdir / "InnichenMath/master")
+    masters = [srcdir / "Intreccio/masters" / style for style in FACES if style != "Math"]
+    masters.append(srcdir / "IntreccioMath/master")
     for master in masters:
         source = master / ("contours.json" if master.name == "master" else "outlines.json")
         for entry in json.loads(source.read_text(encoding="utf-8")).values():

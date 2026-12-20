@@ -1,7 +1,7 @@
-Innichen and Innichen Math 1.2
+Intreccio and Intreccio Math 1.3
 Copyright © 2026 Quoc Ho.
 
-Quoc Ho based Innichen and Innichen Math on ETbb and ET Bembo.
+Quoc Ho based Intreccio and Intreccio Math on ETbb and ET Bembo.
 The following notices cover the earlier contributions.
 
 ETBembo designed for Edward Tufte / Graphics Press Copyright (c) 2002 Dmitry Krasny / Deka Design
@@ -31,7 +31,7 @@ Copyright (c) 2022-2026, Daniel Flipo (daniel.flipo@free.fr)
 
 Quoc Ho adapted the double-struck forms from STIX Two Math,
 giving the downstrokes slightly more weight. Additional letters,
-symbols, operators, variants and assembly parts in Innichen Math
+symbols, operators, variants and assembly parts in Intreccio Math
 incorporate material from STIX Two Math 2.12 (build 168).
 Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts)
 
@@ -51,7 +51,7 @@ Portions copyright © 1990 by Elsevier, Inc.
 
 Portions copyright © 2010, 2012, 2014 Adobe Systems Incorporated.
 
-Innichen and Innichen Math are distributed under the following license.
+Intreccio and Intreccio Math are distributed under the following license.
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 https://openfontlicense.org

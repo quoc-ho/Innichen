@@ -1,4 +1,11 @@
-# Innichen and Innichen Math
+# Intreccio and Intreccio Math
+
+## 1.3 · 20 December 2026
+
+### Family name
+
+- Renamed the text family to Intreccio and its mathematical companion to Intreccio Math. Updated the desktop and web font names, build sources, examples and specimens.
+- Preserved the outlines, hints, metrics, kerning, mark positioning and mathematical layout of version 1.2.
 
 ## 1.2 · 20 December 2026
 
@@ -20,7 +27,7 @@
 
 - Shifted the accents of capital and small-cap E toward the center of the upper arm, giving the projecting left serif less weight. Centered the dot below separately against the foot in *Ẹ* and *Ệ*.
 - Kept the circumflex on one axis through *Ê Ế Ề Ể Ễ Ệ* and the corresponding A and O families, including lowercase, italics and small capitals. Moved each tone with its circumflex to retain the gap between them.
-- Aligned the shared Vietnamese letters in Innichen Math with Regular. Updated text mark anchors and CFF hint masks for the moved accents. Retuned spacing beside tall letters, punctuation and raised signs.
+- Aligned the shared Vietnamese letters in Intreccio Math with Regular. Updated text mark anchors and CFF hint masks for the moved accents. Retuned spacing beside tall letters, punctuation and raised signs.
 - Added checks for the apex of each circumflex relative to its base letter. Preserved the component drawings, advance widths, vertical metrics and mathematical layout.
 
 ## 1.1.8 · 19 December 2026
@@ -37,7 +44,7 @@
 ### Vietnamese diacritics
 
 - Moved the accents on italic *e* 28 units to the right and those on bold italic *e* 31 units to the right. Adjusted related vowels and the dot below *ỵ* to suit each drawing.
-- Fitted the acute, grave and hook to the right of the circumflex in *â*, *ê* and *ô*. Used a shallower circumflex under the tilde and nested the tones over *ă*. Shared the revised shapes across lowercase letters, capitals and small capitals in each size and weight, and synchronized the upright forms in Innichen Math.
+- Fitted the acute, grave and hook to the right of the circumflex in *â*, *ê* and *ô*. Used a shallower circumflex under the tilde and nested the tones over *ă*. Shared the revised shapes across lowercase letters, capitals and small capitals in each size and weight, and synchronized the upright forms in Intreccio Math.
 - Rebalanced kerning around the revised marks, including *Tề*, *Vẫ*, *fề* and *ếh*. Added clearance next to symbols, raised figures and fraction forms. Refitted the CFF hints and added checks for Vietnamese composition, mark placement and active hint masks.
 - Kept all advance widths, base letter drawings and mathematical layout data unchanged.
 
@@ -116,7 +123,7 @@ The changes below are relative to the original 1.0 release. If you already use t
 
 - Strengthened the rising strokes of *n*, *m* and *h* in all four text styles. Both arches of *m* now carry a more even weight, and the main stems retain their widths.
 - Refined thin joins and curves in related letters, accented forms, ligatures such as *Th*, *fh* and *ffh*, and selected figures. Updated CFF hints for the revised shapes at small sizes.
-- Kept shared outlines consistent between the text and math fonts. Across all five faces, the drawing and accent adjustments affect 396 glyphs, including 162 in Innichen Math.
+- Kept shared outlines consistent between the text and math fonts. Across all five faces, the drawing and accent adjustments affect 396 glyphs, including 162 in Intreccio Math.
 
 ### Kerning and accents
 

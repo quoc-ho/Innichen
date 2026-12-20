@@ -1,4 +1,4 @@
-"""Compile Innichen and Innichen Math in a clean staging directory."""
+"""Compile Intreccio and Intreccio Math in a clean staging directory."""
 
 import argparse
 import os
@@ -14,19 +14,19 @@ STYLES = ("Regular", "Italic", "Bold", "BoldItalic")
 
 def install_file(source, destination):
     """Keep readers of an older memory-mapped font on the complete old file."""
-    with TemporaryDirectory(prefix=".innichen-", dir=destination.parent) as tmp:
+    with TemporaryDirectory(prefix=".intreccio-", dir=destination.parent) as tmp:
         candidate = Path(tmp) / destination.name
         shutil.copyfile(source, candidate)
         os.replace(candidate, destination)
 
 
 def build(destination, jobs=2, web=False):
-    with TemporaryDirectory(prefix="innichen-") as work:
+    with TemporaryDirectory(prefix="intreccio-") as work:
         stage = Path(work)
         desktop = stage / "Desktop"
         text = [
             sys.executable,
-            ROOT / "src/Innichen/build.py",
+            ROOT / "src/Intreccio/build.py",
             "--out",
             stage,
             "--jobs",
@@ -38,13 +38,13 @@ def build(destination, jobs=2, web=False):
         subprocess.run(
             [
                 sys.executable,
-                ROOT / "src/InnichenMath/build.py",
+                ROOT / "src/IntreccioMath/build.py",
                 "--out",
-                desktop / "InnichenMath-Regular.otf",
+                desktop / "IntreccioMath-Regular.otf",
             ],
             check=True,
         )
-        names = [f"Innichen-{s}.otf" for s in STYLES] + ["InnichenMath-Regular.otf"]
+        names = [f"Intreccio-{s}.otf" for s in STYLES] + ["IntreccioMath-Regular.otf"]
         if not all((desktop / n).is_file() for n in names):
             raise RuntimeError("The staged font set is incomplete")
         target = destination / "otf"

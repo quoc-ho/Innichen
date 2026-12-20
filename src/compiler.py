@@ -1,4 +1,4 @@
-"""Compile one static Innichen master using only its editable sources."""
+"""Compile one static Intreccio master using only its editable sources."""
 
 from pathlib import Path
 import json

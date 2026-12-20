@@ -1,0 +1,301 @@
+% Intreccio 1.3 | Complete glyph sheet
+% Run lualatex -halt-on-error Intreccio-Glyphs.tex from samples/.
+% The five OTFs may also be placed beside this file. No generated lists,
+% installed Intreccio fonts, shell escape, or external scripts are needed.
+\documentclass[11pt]{article}
+\usepackage[a4paper,textwidth=518bp,textheight=782bp,centering]{geometry}
+\usepackage{fontspec,graphicx,xcolor,luacode}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Intreccio and Intreccio Math 1.3 | Glyph sheet},
+  pdfauthor={Quoc Ho},pdfsubject={Complete OpenType glyph inventory by glyph ID}}
+\IfFileExists{../build/otf/Intreccio-Regular.otf}{\def\FontDir{../build/otf/}}{%
+  \IfFileExists{build/otf/Intreccio-Regular.otf}{\def\FontDir{build/otf/}}{%
+  \def\FontDir{./}}}
+\setmainfont{Intreccio}[Path=\FontDir,Extension=.otf,UprightFont=*-Regular,
+  ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,Renderer=HarfBuzz]
+\newfontfamily\labels{Intreccio-Regular.otf}[Path=\FontDir,Renderer=HarfBuzz,
+  Ligatures={NoCommon,NoDiscretionary,NoContextual},Numbers={Lining,Monospaced}]
+\definecolor{forest}{HTML}{392033}
+\definecolor{green}{HTML}{7A324C}
+\definecolor{bronze}{HTML}{915029}
+\definecolor{hair}{HTML}{CEB8BF}
+\definecolor{mist}{HTML}{E6D9DA}
+\definecolor{quiet}{HTML}{52444B}
+\definecolor{ink}{HTML}{171416}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\unitlength}{1bp}
+\tracinglostchars=3
+\newcommand\sz[1]{\fontsize{#1bp}{#1bp}\selectfont}
+\newcommand\caps[1]{{\addfontfeatures{LetterSpace=6}\scshape #1}}
+\newcommand\startpage{\noindent\begin{picture}(518,780)(0,-780)}
+\newcommand\finishpage{\end{picture}\par\newpage}
+\newcommand\lineat[3]{\put(0,-#1){\color{#2}\rule{518bp}{#3bp}}}
+\newcommand\rightat[2]{\put(518,-#1){\makebox(0,0)[r]{#2}}}
+\newcommand\fits[2]{\begingroup
+  \setbox0=\hbox{\begingroup#2\endgroup}%
+  \ifdim\wd0>#1bp\resizebox{#1bp}{!}{\box0}\else\box0\fi\endgroup}
+\newcommand\indexrow[6]{%
+  \put(0,-#1){\hyperlink{page.#5}{\hbox to518bp{%
+    \hbox to241bp{\sz{12.2}#2\hfil}%
+    \hbox to110bp{\color{quiet}\labels\sz{10.5}#3\hfil}%
+    \hbox to60bp{\color{quiet}\labels\sz{10.5}\hfil#4}%
+    \hfil\color{green}\labels\sz{11}#5\ifnum#5=#6\relax\else\kern1bp–\kern1bp#6\fi}}}}
+\newcommand\indexhead[2]{%
+  \put(0,-#1){\color{bronze}\sz{11}\hbox to518bp{%
+    \hbox to241bp{\caps{#2}\hfil}\hbox to110bp{\caps{glyph ids}\hfil}%
+    \hbox to60bp{\hfil\caps{glyphs}}\hfil\caps{pages}}}}
+\newcommand\sheethead[4]{%
+  \startpage
+  \put(0,-20){\color{forest}\sz{22}#1}%
+  \rightat{15.5}{\color{green}\sz{11.5}\caps{gid}\enspace{\labels #2\kern1bp–\kern1bp#3}}%
+  \lineat{34}{green}{0.6}%
+  \lineat{756}{green}{0.6}%
+  \put(0,-775){\sz{10.5}\color{green}\hyperlink{page.1}{\caps{index}}%
+     \quad{\color{quiet}\textit{#4}}}%
+  \rightat{772}{\sz{10}\color{quiet}\textit{Intreccio}\enspace / \enspace
+      {\labels\color{green}\thepage}}}
+% The sample's origin is determined from the ink bounds in the OTF.
+\newcommand\sample[5]{%
+  \put(#1,-#2){\scalebox{#3}{\hbox{\color{black}\directlua{sheet.glyph(#4,#5)}}}}}
+\newcommand\emptyoutline[2]{%
+  \put(#1,-#2){\makebox(0,0){\sz{9}\itshape\color{quiet}no ink}}}
+\newcommand\captionpair[6]{%
+  \put(#1,-#2){\makebox(0,0){\raisebox{0bp}[6bp][2bp]{\fits{#4}{\labels\sz{8.5}\color{ink}#5}}}}%
+  \put(#1,-#3){\makebox(0,0){\raisebox{0bp}[6bp][2bp]{\fits{#4}{\labels\sz{7.5}\color{green}#6}}}}}
+\newcommand\uc[1]{\enspace{\color{quiet}#1}}
+\newcommand\reduced{{\color{bronze}\kern1.6bp*}}
+\begin{luacode*}
+sheet = {}
+local hb = require("luaharfbuzz")
+local fmt, emit = string.format, tex.sprint
+local function put(s,...) emit(fmt(s,...)) end
+local faces = {
+  {file="Intreccio-Regular",    title="Regular",     style="Regular"},
+  {file="Intreccio-Italic",     title="Italic",      style="\\textit{Italic}"},
+  {file="Intreccio-Bold",       title="Bold",        style="\\textbf{Bold}"},
+  {file="Intreccio-BoldItalic", title="Bold Italic", style="\\textbf{\\textit{Bold Italic}}"},
+  {file="IntreccioMath-Regular",title="Intreccio Math"}
+}
+local base = 27  -- nominal sample size, in PDF points
+local slot = 0xF0000  -- internal node numbers only, never written to the OTF
+local function utf16(u)
+  if not u then return "200B" end
+  if u < 65536 then return fmt("%04X",u) end
+  u = u - 65536
+  return fmt("%04X%04X",0xD800+u//1024,0xDC00+u%1024)
+end
+local function readface(t)
+  local path = token.get_macro("FontDir") .. t.file .. ".otf"
+  local face = assert(hb.Face.new(path))
+  t.path=path
+  local f = hb.Font.new(face)
+  t.count, t.em, t.map, t.hb = face:get_glyph_count(), face:get_upem(), {}, f
+  assert(t.count>0 and face:get_name(6)==t.file, "Unexpected font: "..path)
+  for _,u in ipairs(face:collect_unicodes()) do
+    local gid = assert(f:get_nominal_glyph(u))
+    local a = t.map[gid] or {}
+    a[#a+1] = u
+    t.map[gid] = a
+  end
+  -- Explicit index fields bypass shaping, fallback and Unicode substitution.
+  -- Each entry retains the original advance and its first Unicode mapping.
+  local size,chars = tex.sp(base.."bp"),{}
+  for gid=0,t.count-1 do
+    local codes = t.map[gid] or {}
+    table.sort(codes)
+    chars[slot+gid] = {
+      index=gid, width=math.floor(f:get_glyph_h_advance(gid)*size/t.em+0.5),
+      tounicode=utf16(codes[1])
+    }
+  end
+  t.id=font.define{
+    name="Sheet-"..t.file, fullname=t.file, psname=t.file, filename=path,
+    format="opentype",type="real",embedding="subset",subfont=1,encodingbytes=2,
+    tounicode=1,size=size,designsize=size,units_per_em=t.em,characters=chars,
+    parameters={quad=size,space=size//4}
+  }
+end
+-- Some PDF readers discard glyphs that extend many em beyond the baseline.
+-- Paint these math outlines as PDF paths, directly from the OTF's CFF data.
+local function outline(t,gid)
+  if not t.shapes then
+    t.shapes=assert(fonts.handlers.otf.readers.loadshapes(t.path)).glyphs
+  end
+  local g=t.shapes[gid]
+  assert(g.name==t.hb:get_glyph_name(gid) and #g.segments>0)
+  local path={fmt("q %.8f 0 0 %.8f 0 0 cm",base/t.em,base/t.em)}
+  for _,seg in ipairs(g.segments) do
+    local op=seg[#seg]
+    assert(op=="m" or op=="l" or op=="c")
+    path[#path+1]=table.concat(seg," ")
+  end
+  path[#path+1]="f Q"  -- PDF fill closes all open contours
+  local n=node.new("whatsit","pdf_literal")
+  n.mode,n.data=0,table.concat(path," ")
+  node.write(n)
+end
+function sheet.glyph(face,gid)
+  local t=faces[face]
+  if face==5 and ((gid>=5708 and gid<=6187) or -t.hb:get_glyph_extents(gid).height>6.5*t.em) then
+    return outline(t,gid)
+  end
+  local n=node.new("glyph")
+  n.font,n.char,n.subtype=faces[face].id,slot+gid,256
+  node.write(n)
+end
+local sections, nextpage = {}, 2
+local function add(face,title,last,columns,rows,points,kind)
+  local t=faces[face]
+  local first=t.next or 0
+  last=last or (t.count-1)
+  assert(first<=last and last<t.count)
+  local count=last-first+1
+  local np=math.ceil(count/(columns*rows))
+  sections[#sections+1]={
+    face=face,title=title,first=first,last=last,count=count,cols=columns,
+    rows=rows,size=points,kind=kind,start=nextpage,finish=nextpage+np-1
+  }
+  t.next=last+1
+  nextpage=nextpage+np
+end
+function sheet.setup()
+  for i,t in ipairs(faces) do
+    readface(t)
+    if i<5 then add(i,t.title,nil,7,12,base) end
+  end
+  -- Continuous GID ranges in the 1.3 math master. The wide and tall
+  -- families use common scales so that successive sizes remain comparable.
+  add(5,"Letters, figures and marks",       533,7,11,base)
+  add(5,"Punctuation and symbols",         1598,7,12,base)
+  add(5,"Mathematical alphabets and signs",2548,7,12,base)
+  add(5,"Vertical variants and parts",     3034,9,6,14,"vertical")
+  add(5,"Display operators",               3061,3,9,25,"center")
+  add(5,"Wide accents and parts",          3457,4,11,18,"center")
+  add(5,"Script and scriptscript forms",   4295,7,12,base)
+  add(5,"Alternates and large operators",  5242,7,12,base)
+  add(5,"Additional letters and scripts",  5707,7,12,base)
+  add(5,"Extended radicals and bars",      6187,10,2,11,"vertical")
+  add(5,"Latin, Greek and Cyrillic additions",6663,7,12,base)
+  add(5,"Signs, operators and technical symbols",6955,7,12,base)
+  add(5,"Geometric forms, suits and symbols",7327,7,12,base)
+  add(5,"Arrows and additional operators",7805,7,12,base)
+  add(5,"Further signs and alphabets",7921,7,12,base)
+  add(5,"Root and delimiter variants",8005,7,7,20,"vertical")
+  add(5,"Display sizes, parts and variants",nil,6,8,22,"center")
+  for _,t in ipairs(faces) do
+    assert(t.next==t.count)
+    texio.write_nl("Glyph sheet: "..t.file.." / "..t.count.." glyphs")
+  end
+end
+local function digits(n) return fmt("%04d",n) end
+local function number(n) return (tostring(n):gsub("^(%d+)(%d%d%d)$","%1,%2")) end
+function sheet.index()
+  local total=0
+  for i,s in ipairs(sections) do
+    local istext=s.face<5
+    if i==5 then put("\\bookmark[page=%d,level=0]{Intreccio Math}",s.start) end
+    put("\\bookmark[page=%d,level=%d]{%s}",s.start,istext and 0 or 1,
+        istext and "Intreccio "..s.title or s.title)
+    local y=istext and (153+19*(i-1)) or (263+17*(i-5))
+    put("\\indexrow{%d}{%s}{%s–%s}{%s}{%d}{%d}",y,
+        istext and faces[s.face].style or s.title,
+        digits(s.first),digits(s.last),number(s.count),s.start,s.finish)
+    total=total+s.count
+  end
+  put("\\put(0,-99){\\sz{14}\\color{quiet}%s glyphs across five fonts. Select a row to open that section.}",number(total))
+end
+local function cell(s,gid,col,row,w,h)
+  local f=faces[s.face]
+  local name=assert(f.hb:get_glyph_name(gid))
+  local b=assert(f.hb:get_glyph_extents(gid))
+  local width,height=b.width/f.em,-b.height/f.em
+  local left,top=b.x_bearing/f.em,b.y_bearing/f.em
+  local cx,y=(col+0.5)*w,36+row*h
+  local size=math.min(s.size,(w-7)/math.max(width,0.001),(h-28)/math.max(height,0.001))
+  local x=cx-(left+width/2)*size
+  local by=(h-21)/2+(top-height/2)*size
+  if not s.kind then
+    -- Shared baseline for ordinary letters. Isolated combining marks
+    -- and exceptional ascenders stay inside the same clear area.
+    by=math.max(3+top*size, math.min((h-21)/2+0.30*size,h-24+(top-height)*size))
+  end
+  put("\\sample{%.5f}{%.5f}{%.7f}{%d}{%d}",x,y+by,size/base,s.face,gid)
+  if width==0 and height==0 then put("\\emptyoutline{%.4f}{%.4f}",cx,y+(h-21)/2) end
+  local codes={}
+  for _,u in ipairs(f.map[gid] or {}) do codes[#codes+1]=fmt("U+%04X",u) end
+  -- Variation forms have a sequence but no single Unicode assignment.
+  local vs={ ["uni2A3C.var"]="2A3C",["uni2A3D.var"]="2A3D",
+             ["uni2A9D.var"]="2A9D",["uni2A9E.var"]="2A9E",
+             ["uni2AAC.var"]="2AAC",["uni2AAD.var"]="2AAD" }
+  if s.face==5 and vs[name] then
+    codes[1]="U+"..vs[name].."\\,+\\,FE00"
+  end
+  local meta=digits(gid)
+  if #codes>0 then meta=meta.."\\uc{"..table.concat(codes,"\\, ").."}" end
+  if size<s.size-0.001 then meta=meta.."\\reduced{}" end
+  assert(name:match("^[%w%._]+$"),"Check the glyph name "..name)
+  put("\\captionpair{%.5f}{%.5f}{%.5f}{%.5f}{%s}{%s}",
+      cx,y+h-15.5,y+h-6.2,w-5,name:gsub("_","\\char95{}"),meta)
+end
+function sheet.pages()
+  for _,s in ipairs(sections) do
+    local t=faces[s.face]
+    local title=s.face<5 and ("Intreccio\\enspace "..t.style) or "Intreccio Math"
+    local foot=s.face<5 and "Text faces" or s.title
+    local w=518/s.cols
+    local a=s.first
+    for p=s.start,s.finish do
+      -- Balance partial rows over the section so the final page is useful.
+      local rows=math.ceil((s.last-a+1)/(s.cols*(s.finish-p+1)))
+      local h=720/rows
+      local last=math.min(s.last,a+rows*s.cols-1)
+      put("\\sheethead{%s}{%s}{%s}{%s\\enspace /\\enspace %g\\,bp}",
+          title,digits(a),digits(last),foot,s.size)
+      for r=1,rows-1 do put("\\lineat{%.5f}{mist}{0.32}",36+r*h) end
+      for gid=a,last do
+        cell(s,gid,(gid-a)%s.cols,(gid-a)//s.cols,w,h)
+      end
+      emit("\\finishpage")
+      a=last+1
+    end
+    assert(a==s.last+1)
+  end
+end
+\end{luacode*}
+\begin{document}
+\color{ink}
+\directlua{sheet.setup()}
+\bookmark[page=1,level=0]{Glyph index}
+\startpage
+\put(0,-12){\sz{12}\color{green}\caps{glyph index}}
+\rightat{8}{\sz{12}\color{green}\caps{edition} \enspace 1.3}
+\lineat{25}{green}{0.65}
+\put(0,-71){\sz{44}\color{forest}Intreccio \textit{\color{bronze}\&} Intreccio Math}
+\indexhead{130}{intreccio}
+\lineat{137}{hair}{0.45}
+\indexhead{238}{intreccio math}
+\lineat{244}{hair}{0.45}
+\directlua{sheet.index()}
+\lineat{550}{hair}{0.45}
+\put(0,-587){\color{forest}\sz{22}Reading the sheet}
+\put(0,-615){\begin{minipage}[t]{518bp}
+  \fontsize{12bp}{16bp}\selectfont
+  Each font starts at glyph ID 0000. Beneath each drawing, the first line gives the
+  OpenType glyph name. The second gives the \textcolor{green}{glyph ID} and any Unicode
+  values assigned to it. A lone ID means the glyph has no direct Unicode mapping. A code followed by + FE00 denotes a variation sequence.\par
+  \vspace{6bp}
+  \textit{No ink} marks an empty outline, such as a space. The footer gives the sample size
+  in PDF points (1\,bp = 1/72 inch). A bronze \textcolor{bronze}{*} marks a glyph reduced to fit its cell.
+  The tallest radicals and bars share one scale so their heights can be compared.\par
+  \vspace{6bp}
+  Select \textcolor{green}{\caps{index}} at the foot of any sheet to return to this page.
+\end{minipage}}
+\lineat{756}{green}{0.6}
+\put(0,-775){\color{quiet}\sz{10.5}© 2026 Quoc Ho}
+\rightat{772}{\color{green}\sz{10.5}\textit{Intreccio}\enspace / \enspace 1}
+\finishpage
+\directlua{sheet.pages()}
+\end{document}
