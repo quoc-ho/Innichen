@@ -35,7 +35,7 @@
 
 \usepackage[hidelinks,unicode,pdfdisplaydoctitle=true]{hyperref}
 \usepackage{bookmark}
-\hypersetup{pdftitle={Intreccio and Intreccio Math 1.3},pdfauthor={Quoc Ho},pdfproducer={LuaLaTeX},
+\hypersetup{pdftitle={Intreccio and Intreccio Math 1.3.1},pdfauthor={Quoc Ho},pdfproducer={LuaLaTeX},
   pdfsubject={A specimen of the text family and its mathematical companion}}
 \definecolor{cover}{HTML}{392033}
 \definecolor{gold}{HTML}{F3C88F}
@@ -66,8 +66,9 @@ The nearest is almost level with the water. At high tide only a fringe of grass
 remains, and the white birds that gather there seem to be standing on the sea.}
 \newcommand{\eqsize}[2]{{\fontsize{#1}{#1}\selectfont\showline{#2}}}
 
+\DeclareMathOperator{\len}{\ell}
 \begin{document}
-\bookmark[page=1,level=0]{Intreccio and Intreccio Math 1.3}
+\bookmark[page=1,level=0]{Intreccio and Intreccio Math 1.3.1}
 \bookmark[page=2,level=0]{Contents}
 \bookmark[page=3,level=0]{The text family}
 \bookmark[page=3,level=1]{Four voices}
@@ -107,9 +108,10 @@ remains, and the white birds that gather there seem to be standing on the sea.}
 \bookmark[page=33,level=1]{A filtration on an exterior power}
 \bookmark[page=34,level=1]{From fractions to tall arrays}
 \bookmark[page=35,level=1]{The text and the mathematics}
+\bookmark[page=36,level=1]{Script ell in text and mathematics}
 \pagecolor{cover}\color{paper}
 \fontsize{11}{15}\selectfont
-{\addfontfeatures{LetterSpace=9}\scshape a type specimen\hfill edition 1.3\par}
+{\addfontfeatures{LetterSpace=9}\scshape a type specimen\hfill edition 1.3.1\par}
 \vspace{9pt}{\color{sea}\hrule height .6pt}
 \vspace{52pt}
 {\fontsize{89}{104}\selectfont Intreccio\par}
@@ -151,7 +153,8 @@ remains, and the white birds that gather there seem to be standing on the sea.}
 \guide{18}{Alphabets}{Latin, Greek, script and more}
 \guide{22}{Mathematical setting}{Indices, accents and operators}
 \guide{28}{Extended examples}{Geometry, analysis and algebra}
-\guide{35}{Side by side}{The two families together}}
+\guide{35}{Side by side}{The two families together}
+\guide{36}{Script ell}{Text styles and operators}}
 \vfill
 {\fontsize{9.5}{12.5}\selectfont\color{quiet}\raggedright Quoc Ho based Intreccio on ETbb and ET Bembo. Intreccio Math shares the text family’s letterforms\\
 and draws on Garamond-Math, Euler Math and STIX Two Math.\par}
@@ -410,7 +413,7 @@ The substitution $x=rt$, $y=r(1-t)$ separates the radial integral from the one o
 \textit{At a fixed point $x$ of a smooth self-map $f$, the differential $d f_x$ acts on the tangent space $T_xM$.} Its eigenvalues $\lambda_1,\ldots,\lambda_n$ determine the characteristic polynomial
 \par\vspace{6pt}
 \showline{\det(tI-d f_x)=\prod_{i=1}^{n}(t-\lambda_i).}
-\foot{Intreccio 1.3\enspace ·\enspace LuaLaTeX with unicode-math}
+\foot{Intreccio 1.3.1\enspace ·\enspace LuaLaTeX with unicode-math}
 \newpage
 \pagehead{geometry}{Flags and convolution}
 Let $V$ be a vector space of dimension $n$ over $\symbf C$, let $G=\GL(V)$, and write $\mathcal B$ for its variety of complete flags. A point of $\mathcal B$ is a filtration
@@ -563,7 +566,7 @@ Take $G=\symbf Z/n\symbf Z$ and put $\zeta=e^{2\pi i/n}$. The characters $\chi_j
 {\fontsize{15}{21}\selectfont
 \showline{0\longrightarrow\mathcal I_Z\longrightarrow\mathcal O_X
 \longrightarrow i_*\mathcal O_Z\longrightarrow 0}}
-\foot{Euler Script\enspace ·\enspace Regular and bold\enspace ·\enspace Intreccio Math 1.3}
+\foot{Euler Script\enspace ·\enspace Regular and bold\enspace ·\enspace Intreccio Math 1.3.1}
 \newpage
 \pagehead{mathematical alphabets}{Fraktur}
 \tagline{regular}
@@ -596,7 +599,7 @@ Let $\symfrak p$ be a prime ideal of a commutative ring $A$.
 The residue field at $\symfrak p$ is
 $\kappa(\symfrak p)=A_{\symfrak p}/\symfrak p A_{\symfrak p}$.
 If $\symfrak m$ is maximal, then $\kappa(\symfrak m)\cong A/\symfrak m$.
-\foot{Fraktur\enspace ·\enspace Regular and bold\enspace ·\enspace Intreccio Math 1.3}
+\foot{Fraktur\enspace ·\enspace Regular and bold\enspace ·\enspace Intreccio Math 1.3.1}
 \newpage
 \pagehead{mathematical alphabets}{Double-struck}
 \tagline{capitals and lowercase}
@@ -746,7 +749,7 @@ Let $V_1,\dots,V_n$ be finite-dimensional vector spaces over $k$. There is a nat
 {\fontsize{15}{19}\selectfont
 \showline{(V\otimes W)_n=\bigoplus_{p+q=n}V_p\otimes W_q\qquad
 \Lambda^\bullet V=\bigoplus_{r\geq0}\Lambda^r V}}
-\foot{Intreccio Math 1.3\enspace ·\enspace Operators at text and display sizes}
+\foot{Intreccio Math 1.3.1\enspace ·\enspace Operators at text and display sizes}
 \newpage
 \pagehead{reading sizes}{The same passage at four sizes}
 \newcommand{\trial}[2]{{\fontsize{#1}{#2}\selectfont
@@ -764,7 +767,7 @@ Let $k$ be a field of characteristic zero and let $V$ be a finite-dimensional $k
 \trial{12}{15.5}
 \newpart{fourteen point}
 \trial{14}{17.5}
-\foot{Intreccio 1.3 with Intreccio Math 1.3\enspace ·\enspace LuaLaTeX}
+\foot{Intreccio 1.3.1 with Intreccio Math 1.3.1\enspace ·\enspace LuaLaTeX}
 \newpage
 \pagehead{diacritics}{Marks and indices}
 \tagline{accented text and mathematics}
@@ -1013,4 +1016,28 @@ Let $G$ be a finite abelian group. For complex representations $V$ and $W$ of $G
 the characters determine the dimension of the intertwining space by
 \showline{\dim\Hom_G(V,W)=\frac1{|G|}\sum_{g\in G}\overline{\chi_V(g)}\,\chi_W(g).}
 \foot{Intreccio\enspace ·\enspace Text, display and two levels of indices}
+\clearpage
+\textpage{letters in mathematics}{Script ell in text and mathematics}
+\tagline{Regular, italic, bold and bold italic}
+{\fontsize{42}{47}\selectfont
+\hbox to\linewidth{lℓ1\hfil\textit{lℓ1}\hfil\textbf{lℓ1}\hfil\textbf{\textit{lℓ1}}}}
+\newpart{Letters and accents}
+\newcommand{\ellrow}{\hbox to\linewidth{ℓ-adic sheaves\hfil ℓ(ω)\hfil αβγ\hfil ℓ̂\enspace ℓ́\enspace ℓ̣\hfil ℂ ℚ ℝ ℤ}}
+{\fontsize{16}{26}\selectfont
+\ellrow{\itshape\ellrow}{\bfseries\ellrow}{\bfseries\itshape\ellrow}}
+\newpart{The length function}
+Let $W$ be a finite Weyl group with a choice of positive roots $\Phi^+$.
+The length of $w\in W$ counts the positive roots that $w$ sends to negative roots.
+\vspace{9pt}
+\eqsize{15}{\len(w)=\#\{\alpha\in\Phi^+\mid w(\alpha)\in-\Phi^+\}.}
+\vspace{9pt}
+For the longest element $w_0$, we have $\len(w_0w)=\len(w_0)-\len(w)$.
+\newpart{Operators, indices and mathematical accents}
+\eqsize{19}{\ell\quad\len(w)\quad\mathrm{GL}_{\ell}\quad
+  \overline{\mathbb{Q}}_{\ell}\quad \ell_i^2\quad
+  \hat{\ell}\quad\widetilde{\ell}\quad X_{Y_\ell}}
+\newpart{Three forms of the letter l}
+{\fontsize{13}{19}\selectfont
+\hbox to\linewidth{Italic $l$\hfil Script ell $\ell$\hfil Calligraphic $\symscr{l}$}}
+\textfoot{Intreccio 1.3.1\enspace ·\enspace The length function and the letter ℓ}
 \end{document}

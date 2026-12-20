@@ -13,7 +13,7 @@ import uharfbuzz as hb
 from compiler import read, path_commands
 
 ROOT = Path(__file__).resolve().parent.parent
-FACES = {"Regular": 909, "Italic": 838, "Bold": 835, "BoldItalic": 832, "Math": 8107}
+FACES = {"Regular": 2113, "Italic": 2071, "Bold": 2068, "BoldItalic": 2058, "Math": 8107}
 
 
 def shape(font, text, **features):
@@ -208,7 +208,7 @@ def verify_shared(tt, folder):
         if first:
             pairs = [(ord(c), first+i) for i, c in enumerate(letters)]
         else:
-            pairs = [(k, k) for k in tc if chr(k) not in special]
+            pairs = [(k, k) for k in tc if text.getGlyphID(tc[k]) < 909 and chr(k) not in special]
             assert len(pairs) == 572
             pairs += [(ord("K"), 0x212A), (ord("Å"), 0x212B)]
         if style == "Bold":
@@ -573,6 +573,63 @@ def verify_x(tt, name):
     assert cross(w, diagonal) == 0 and w[0] < 0 and w[1] > 0 and diagonal[1] > 0, name
 
 
+def verify_math_text(tt, master, folder):
+    """Validate text-alphabet coverage, imported shapes and all four ell designs."""
+    from fontTools.pens.transformPen import TransformPen
+
+    contract = read(ROOT / "src", "MathText")
+    cmap = tt.getBestCmap()
+    expected = {int(k, 16): v for k, v in read(master, "cmap").items()}
+    assert cmap == expected
+    assert all(u in cmap for u in contract["symbols"])
+    assert all(u in cmap for u in contract["alpha"])
+    assert len(contract["alpha"]) == 1043
+    for sub in tt["cmap"].tables:
+        if sub.isUnicode():
+            assert sub.cmap == {u: n for u, n in cmap.items() if sub.format == 12 or u < 65535}
+    assert {(s.platformID, s.platEncID) for s in tt["cmap"].tables if s.format == 12} == {(0, 4), (3, 10)}
+    cls = tt["GDEF"].table.GlyphClassDef.classDefs
+    alphabet = read(master, "math-bases")
+    marks = read(master, "math-marks")
+    from unicodedata import combining
+    for n, (kind, _, _) in marks.items():
+        cp = int(n[3:], 16)
+        expected_kind = 4 if cp == 0x20E7 else {230: 0, 220: 1, 1: 2, 232: 3}[combining(chr(cp))]
+        assert kind == expected_kind, n
+    assert all(cls[k] == 1 for k in alphabet)
+    assert all(cls[k] == 3 and tt["hmtx"][k][0] == 0 for k in marks)
+    assert tt.getGlyphID(cmap[0x2113]) != tt.getGlyphID(cmap[0x1D4C1])
+    assert tt.getGlyphID(cmap[0x2113]) != tt.getGlyphID(cmap[0x6C])
+
+    def path(gs, name):
+        p = RecordingPen()
+        gs[name].draw(p)
+        x, y = p.value[0][1][0]
+        p = RecordingPen()
+        gs[name].draw(TransformPen(p, (1, 0, 0, 1, -x, -y)))
+        return p.value
+
+    math = TTFont(folder / "IntreccioMath-Regular.otf")
+    mc = math.getBestCmap()
+    gs, mg = tt.getGlyphSet(), math.getGlyphSet()
+    for u in contract["symbols"]:
+        if u >= 0x1D400 or u == 0x2113 and master.name == "Regular":
+            assert path(gs, cmap[u]) == path(mg, mc[u]), hex(u)
+    for i, c in enumerate(contract["greek"]):
+        start = {"Regular": 0, "Bold": 0x1D6A8, "Italic": 0x1D6E2, "BoldItalic": 0x1D71C}[master.name]
+        assert path(gs, cmap[ord(c)]) == path(mg, mc[start+i if start else ord(c)]), c
+    f = hb.Font(hb.Face((folder / ("Intreccio-" + master.name + ".otf")).read_bytes()))
+    for u in contract["symbols"]:
+        a = shape(f, chr(u))
+        assert a and all(g[0] for g in a), hex(u)
+    for c in "ℓℏ∂℘∇ℂℚαΩ":
+        for m in "\u0302\u0307\u0323\u20d7\u0332":
+            a = shape(f, c+m)
+            assert len(a) == 2 and a[1][1] == 0 and a[1][3] != 0, (c,m,a)
+    for text in ["ℓ.", "ℓ-", "ℓℓ", "ℓα"]:
+        assert shape(f, text)[0][1] < shape(f, text, kern=False)[0][1]
+
+
 def verify(style, size, folder):
     is_math = style == "Math"
     if is_math:
@@ -594,9 +651,9 @@ def verify(style, size, folder):
     top = tt["CFF "].cff.topDictIndex[0]
     assert names.getDebugName(1) == ("Intreccio Math" if is_math else "Intreccio")
     assert names.getDebugName(6) + ".otf" == filename
-    assert names.getDebugName(5) == "Version 1.3"
-    assert names.getDebugName(3).startswith("1.3;INCH;" + names.getDebugName(6) + ";")
-    assert top.version == "1.3" and abs(tt["head"].fontRevision - 1.300) < 0.00001
+    assert names.getDebugName(5) == "Version 1.3.1"
+    assert names.getDebugName(3).startswith("1.3.1;INCH;" + names.getDebugName(6) + ";")
+    assert top.version == "1.3.1" and abs(tt["head"].fontRevision - 1.301) < 0.00001
     assert names.getDebugName(0).startswith("Copyright © 2026 Quoc Ho.")
     assert top.Copyright == "Copyright (c) 2026 Quoc Ho."
     if is_math:
@@ -635,6 +692,7 @@ def verify(style, size, folder):
         font = hb.Font(hb.Face(src.read_bytes()))
         verify_spacing(tt, master)
         verify_punctuation(tt, font, style)
+        verify_math_text(tt, master, folder)
         verify_contexts(tt, master, font)
         for sample in ("Qua", "Quốc", "Quý", "Quartet"):
             assert shape(font, sample, swsh=True)[0][0] == tt.getGlyphID("Q.swsh")

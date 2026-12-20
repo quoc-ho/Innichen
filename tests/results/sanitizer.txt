@@ -1,0 +1,18 @@
+Intreccio/build/otf/Intreccio-Bold.otf
+File sanitized successfully!
+Intreccio/build/otf/Intreccio-BoldItalic.otf
+File sanitized successfully!
+Intreccio/build/otf/Intreccio-Italic.otf
+File sanitized successfully!
+Intreccio/build/otf/Intreccio-Regular.otf
+File sanitized successfully!
+Intreccio/build/otf/IntreccioMath-Regular.otf
+File sanitized successfully!
+Intreccio/build/web/Intreccio-Bold.woff2
+File sanitized successfully!
+Intreccio/build/web/Intreccio-BoldItalic.woff2
+File sanitized successfully!
+Intreccio/build/web/Intreccio-Italic.woff2
+File sanitized successfully!
+Intreccio/build/web/Intreccio-Regular.woff2
+File sanitized successfully!

@@ -1,0 +1,40 @@
+% Run lualatex -halt-on-error Intreccio-Operators.tex from this directory.
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,fontspec}
+\usepackage[math-style=TeX]{unicode-math}
+\setmainfont{Intreccio}[
+  Path=../build/otf/,Extension=.otf,UprightFont=*-Regular,
+  ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,
+  Numbers={OldStyle,Proportional}]
+\setmathfont[Path=../build/otf/]{IntreccioMath-Regular.otf}
+\setmathfontface\IntreccioBI[Path=../build/otf/]{Intreccio-BoldItalic.otf}
+\DeclareMathOperator{\len}{\ell}
+\newcommand{\Qlbar}{\overline{\mathbb{Q}}_{\ell}}
+\def\QlbarA_#1{\overline{\mathbb{Q}}_{\ell,#1}}
+\tracinglostchars=3
+\errorcontextlines=30
+\begin{document}
+\section{The length function}
+$\ell$
+\[
+ \len(w) = \#\{\alpha \in \Phi^+ \mid w(\alpha)\in-\Phi^+\},
+ \qquad \len(w_0w)=\len(w_0)-\len(w).
+\]
+\[
+ \Qlbar\qquad \QlbarA_x\qquad \mathbb{Q}_\ell\qquad
+ \mathrm{GL_\ell}\qquad \operatorname{GL_\ell}\qquad
+ \ell_i^2\quad\hat{\ell}\quad X_{Y_\ell}
+\]
+\section{Text alphabets in math mode}
+\[
+ \mathrm{\ell}\quad\mathit{\ell}\quad\mathbf{\ell}\quad\IntreccioBI{\ell}
+ \qquad\mathrm{\ell\hbar\wp\aleph\partial\nabla\alpha\Gamma}
+\]
+\section{Literal Unicode}
+\newcommand{\sampleline}{The ℓ-adic sheaf and its stalks. \quad
+  lℓ1I\quad ℓ(ω)\quad ℓ̂\quad ℂ ℚ ℝ ℤ\quad αβγ\par}
+\noindent\sampleline
+{\itshape\noindent\sampleline}
+{\bfseries\noindent\sampleline}
+{\bfseries\itshape\noindent\sampleline}
+\end{document}

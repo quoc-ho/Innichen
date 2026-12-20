@@ -300,6 +300,68 @@ def mark_kerning(font, master):
     add_lookup(font, "GPOS", "kern", buildLookup([table]))
 
 
+def text_symbols(font, master):
+    """Fit mathematical letters to the existing mark system and vice versa."""
+    from fontTools.otlLib.builder import buildAnchor, buildLookup, buildMarkBasePosSubtable
+
+    ids = font.getReverseGlyphMap()
+    extra_bases = read(master, "math-bases")
+    extra_marks = read(master, "math-marks")
+    classes = font["GDEF"].table.GlyphClassDef.classDefs
+    classes.update(dict.fromkeys(extra_bases, 1))
+    classes.update(dict.fromkeys(extra_marks, 3))
+    gpos = font["GPOS"].table
+    default = next(r.Script.DefaultLangSys for r in gpos.ScriptList.ScriptRecord
+                   if r.ScriptTag == "DFLT")
+    for r in gpos.ScriptList.ScriptRecord:
+        if r.ScriptTag in ("grek", "math"):
+            lang = r.Script.DefaultLangSys
+            lang.FeatureIndex = list(default.FeatureIndex)
+            lang.FeatureCount = len(lang.FeatureIndex)
+    original = next(s for lookup in gpos.LookupList.Lookup
+                    for wrapper in lookup.SubTable
+                    for s in [getattr(wrapper, "ExtSubTable", wrapper)]
+                    if isinstance(s, ot.MarkBasePos))
+    # Classes 0 and 1 align above and below. Class 2 here centers an overlay.
+    marks = {n: (c, buildAnchor(x, y)) for n, (c, x, y) in extra_marks.items()}
+    # Above-right accents and the right leg of the annuity mark depend
+    # on the visible edge of the base, including italic overhangs.
+    from fontTools.pens.boundsPen import BoundsPen
+    from math import ceil
+
+    glyphs = font.getGlyphSet()
+
+    def right_anchors(records):
+        for name, anchors in records.items():
+            pen = BoundsPen(None)
+            glyphs[name].draw(pen)
+            if pen.bounds is None:
+                continue
+            x0, _, x1, y1 = pen.bounds
+            y = ceil(y1) + 53
+            anchors[3] = buildAnchor(ceil(x1) - min(42, round((x1 - x0) / 5)), y)
+            anchors[4] = buildAnchor(ceil(x1) + 50, y)
+        return records
+
+    old_bases = {}
+    for name, row in zip(original.BaseCoverage.glyphs, original.BaseArray.BaseRecord):
+        top, bottom = row.BaseAnchor[:2]
+        old_bases[name] = {i: a for i, a in enumerate((top, bottom)) if a is not None}
+        if top and bottom:
+            old_bases[name][2] = buildAnchor(
+                (top.XCoordinate + bottom.XCoordinate) // 2,
+                (top.YCoordinate + bottom.YCoordinate) // 2,
+            )
+    subtables = [buildMarkBasePosSubtable(marks, right_anchors(old_bases), ids)]
+    for name, rec in zip(original.MarkCoverage.glyphs, original.MarkArray.MarkRecord):
+        if rec.Class in (0, 1):
+            marks[name] = (rec.Class, rec.MarkAnchor)
+    new = {n: {i: buildAnchor(row[2*i], row[2*i+1]) for i in range(3)}
+           for n, row in extra_bases.items()}
+    subtables.append(buildMarkBasePosSubtable(marks, right_anchors(new), ids))
+    add_lookup(font, "GPOS", "mark", buildLookup(subtables))
+
+
 def layout(font, master):
     """Populate the pair lookups declared in the layout source."""
     font.importXML(master / "layout.ttx")
@@ -317,6 +379,9 @@ def layout(font, master):
                 individual_pairs(sub, pairs.pop(key), font.getReverseGlyphMap())
     if classes or pairs:
         raise ValueError("Unreferenced kerning subtable")
+
+    if (master / "math-bases.json").is_file():
+        text_symbols(font, master)
 
     if (master / "punctuation.json").is_file():
         punctuation_kerning(font, master)
@@ -344,6 +409,21 @@ def layout(font, master):
         sparse = [b for b in blocks if not math_master or len(b[0]) <= 80]
         batches = [dense[i:i + 8] for i in range(0, len(dense), 8)]
         batches += [sparse[i:i + 56] for i in range(0, len(sparse), 56)]
+        if not math_master:
+            # Bound the class matrix size of each subtable. Group rows of
+            # similar density to avoid large, almost empty right-hand classes.
+            blocks.sort(key=lambda row: -len(row[0]))
+            batches, group, columns = [], [], set()
+            for row in blocks:
+                rhs = {name for name, value in row[0]}
+                if group and (len(group) >= 56 or
+                              (len(group) + 1) * len(columns | rhs) > 17300):
+                    batches.append(group)
+                    group, columns = [], set()
+                group.append(row)
+                columns.update(rhs)
+            if group:
+                batches.append(group)
         subtables = []
         for block in batches:
             rows = [(dict(row), tuple(names)) for row, names in block]
@@ -426,6 +506,8 @@ def compile_face(master: Path, target: Path, *, math=False):
     os2 = cfg["os2"]
     os2["panose"] = Panose(**os2["panose"])
     fb.setupOS2(**os2)
+    if not math:
+        font["OS/2"].recalcUnicodeRanges(font)
     fb.setupPost(**cfg["post"])
     chars = {}
     for name, (width, _, pieces) in glyphs.items():

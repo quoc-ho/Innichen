@@ -1,4 +1,4 @@
-# Editing Intreccio and Intreccio Math 1.3
+# Editing Intreccio and Intreccio Math 1.3.1
 
 Copyright © 2026 Quoc Ho.
 
@@ -24,6 +24,16 @@ The four independent text masters are in [Intreccio/masters](Intreccio/masters/)
 | `mark-kerning.json` | Each starting glyph maps to rows of `[second, third, extra advance]`. These rules keep a separately attached mark clear of the neighboring letter. |
 | `swash.json` | Following glyphs that select the short form of Q when the optional swash would interfere. |
 
+### Mathematical letters in text
+
+[MathText.json](MathText.json) lists the 1,257 code points required in every text face, the subset of 1,043 `mathalpha` entries, and the ordered Greek alphabet used for checks. It describes coverage. The editable drawings remain in the five masters. The release keeps all previous IDs and appends additions to each text master.
+
+For `uni2113`, Regular uses the Intreccio Math paths and a 419-unit advance. The math advance is 410. Edit the italic and bold variants in their own masters. Retain the two contours and check the inner loop at small sizes. The letter has an independent top anchor and a bottom anchor under the descending stroke. Keep it distinct from Latin l and U+1D4C1.
+
+Each text master's `math-bases.json` contains three (x, y) pairs per added base for marks above, marks below and overlays. The `math-marks.json` entries are [class, x, y]. Classes 0, 1 and 2 use those pairs. Classes 3 and 4 use the right ink edge for upper-right marks and the annuity sign. The compiler derives these positions from the Bézier bounds, then registers both existing and new mark coverage in GPOS. Each mark has zero advance.
+
+Use [the operator test](../samples/Intreccio-Operators.tex) for `\len`, `\mathrm`, nested indices and text accents. Run [the release checks](../tests/readme.md) after editing the contour, anchor or spacing data.
+
 ### Reusing endings
 
 The compiler expands `&name dx dy` before placing the complete contour. The translation is relative to the local contour origin. For example, `&Regular.exit 422 59` expands to a line ending at (406, 75) because the fragment contains `L -16 16`. The point immediately before this command determines the start of the cut. Use distinct translations for each terminal height. Place a shared head at its crest and keep the underside tangent to its stem.
@@ -38,7 +48,7 @@ When editing the text spacing, check the words *minimum*, *morning*, *honneur*, 
 
 The short and long versions of *Q* share the same incoming kerning. Keep both glyphs in the same right-hand classes when editing the pair tables. Their tails have different reach, so their outgoing kerning can differ. Test a preceding small capital with both the swash and small capitals enabled.
 
-The 674 shared paths cover 1,349 master references. A path may also serve many glyphs within a face. Before changing it, check every placement. For a local variant, replace the reference with a private path string or point just that glyph at a new part. After any edit, check the left bearing and the positions of accents, ligatures and small capitals.
+The 2,155 shared paths cover 9,505 master references. A path may also serve many glyphs within a face. Before changing it, check every placement. For a local variant, replace the reference with a private path string or point just that glyph at a new part. After any edit, check the left bearing and the positions of accents, ligatures and small capitals.
 
 Exterior contours run counterclockwise and counters run clockwise. Check joins at large size, then reduce the sample. A tangent aligned on the drawing board can still give a dark spot at 12 pixels. Check the derivative direction and the neighboring stroke widths before adding a new point.
 

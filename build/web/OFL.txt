@@ -1,8 +1,8 @@
-Intreccio and Intreccio Math 1.3
+Intreccio and Intreccio Math 1.3.1
 Copyright © 2026 Quoc Ho.
 
 Quoc Ho based Intreccio and Intreccio Math on ETbb and ET Bembo.
-The following notices cover the earlier contributions.
+Text faces include designs from Intreccio Math. The following notices cover the earlier contributions.
 
 ETBembo designed for Edward Tufte / Graphics Press Copyright (c) 2002 Dmitry Krasny / Deka Design
 ETBook Copyright (c) 2015 Dmitry Krasny, Bonnie Scranton, Edward Tufte.

@@ -1,0 +1,86 @@
+% Run lualatex -halt-on-error Intreccio-Audit.tex in samples/.
+\documentclass[11pt]{article}
+\usepackage[paperwidth=177mm,paperheight=239mm,hmargin=18mm,vmargin=15mm]{geometry}
+\usepackage{xcolor,amsmath,unicode-math}
+\setmainfont{Intreccio}[Path=../build/otf/,Extension=.otf,UprightFont=*-Regular,
+ ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,Renderer=HarfBuzz]
+\setmathfont[Path=../build/otf/]{IntreccioMath-Regular.otf}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Intreccio 1.3.1 | Release audit},pdfsubject={Mathematical alphabets, spacing, outlines and hinting}}
+\definecolor{wine}{HTML}{7A324C}
+\definecolor{clay}{HTML}{915029}
+\definecolor{rule}{HTML}{CEB8BF}
+\definecolor{ink}{HTML}{251822}
+\definecolor{soft}{HTML}{5F4B54}
+\pagestyle{empty}
+\parindent=0pt \parskip=0pt
+\tracinglostchars=3
+\DeclareMathOperator{\len}{\ell}
+\newcommand{\caps}[1]{{\addfontfeatures{LetterSpace=7}\scshape #1}}
+\newcommand{\labeltext}[1]{{\color{wine}\fontsize{10}{12}\selectfont\caps{#1}}}
+\newcommand{\linebreakrule}{\par{\color{rule}\hrule height .5pt}}
+\newcommand{\head}[2]{\pdfbookmark[0]{#2}{page#1}%
+\labeltext{intreccio \enspace / \enspace 1.3.1}\hfill\labeltext{release audit \enspace · \enspace #1}\par
+\vspace{5pt}\linebreakrule\vspace{13pt}{\fontsize{25}{27}\selectfont #2\par}\vspace{9pt}}
+\newcommand{\parthead}[1]{\par\vfill{\color{clay}\fontsize{10}{12}\selectfont\caps{#1}\par}\vspace{4pt}}
+\newcommand{\auditfoot}[1]{\par\vfill\linebreakrule\vspace{5pt}{\color{wine}\fontsize{9.5}{11}\selectfont #1\hfill\textit{20 December 2026}\par}}
+\newcommand{\topp}[1]{{\fontsize{13.2}{17.2}\selectfont\color{soft}#1\par}}
+\makeatletter
+\def\verbatim@font{\normalfont\color{wine}\fontsize{10.8}{13}\selectfont}
+\makeatother
+\begin{document}
+\color{ink}\fontsize{11.1}{14.3}\selectfont\raggedright
+\head{01}{Script ell across the family}
+\topp{Four text styles now carry ℓ at U+2113. The same length operator can appear in a formula, an operator name or a line of prose.}
+\parthead{From the mathematical drawing}
+{\fontsize{34}{39}\selectfont
+\hbox to\linewidth{lℓ1\hfil\textit{lℓ1}\hfil\textbf{lℓ1}\hfil\textbf{\textit{lℓ1}}\hfil$\ell$}}
+\vspace{8pt}
+Regular uses the mathematical contours with nine extra units of advance.
+The italics lean further into the line. The bold cuts thicken the downstroke and keep the upper loop open. Lowercase $l$, script ell $\ell$ and calligraphic $\symscr{l}$ have separate glyphs.
+\parthead{Inventory \enspace · \enspace advances in units per 1,000}
+{\renewcommand{\arraystretch}{1.13}\fontsize{10.7}{13.2}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\textit{Face}&\textit{Glyphs}&\textit{Added}&\textit{Code points}&\textit{Ell advance}&\textit{Ell ID}\\[2pt]
+Regular & 2,113 &1,204 &1,812 &419 &1,025\\
+\textit{Italic} & 2,071 &1,233 &1,794 &414 &967\\
+\textbf{Bold} &2,068 &1,233 &1,796 &445 &964\\
+\textbf{\textit{Bold Italic}} &2,058 &1,226 &1,794 &450 &954\\
+Math &8,107 &0 &4,499 &410 &633
+\end{tabular*}\par}
+\parthead{The operator test}
+In the test preamble, plain \verb|$\ell$| selects Intreccio Math. The declaration
+\verb|\DeclareMathOperator{\len}{\ell}| sends the letter to Regular when
+\verb|\len| is used. The same source now renders both paths.
+\vspace{6pt}
+{\fontsize{16}{19}\selectfont\hbox to\linewidth{\hfil$\ell\quad \len(w)\quad\mathrm{\ell}
+\quad\mathit{\ell}\quad\mathbf{\ell}\quad
+\overline{\mathbb Q}_{\ell}\quad\hat{\ell}\quad X_{Y_\ell}$\hfil}}
+\parthead{Coverage in LuaLaTeX}
+All four styles cover the 1,043 distinct math alphabet entries in
+\textit{unicode-math} 0.8r. We tested each letter in six contexts at three
+script levels, for 18,774 placements with missing characters treated as errors.
+Intreccio Math covers all 2,437 distinct code points in the symbol table.
+Use the math font for extensible signs and mathematical layout.
+\auditfoot{Five desktop fonts\enspace ·\enspace Four web fonts\enspace ·\enspace 16,417 glyphs}
+\clearpage
+\head{02}{Spacing, curves and small sizes}
+\topp{The checks cover the five compiled OpenType fonts. The four web fonts were decoded and compared with their desktop counterparts.}
+\parthead{Kerning and attachment}
+HarfBuzz positioned 16,476,982 ordered text pairs, including alternates and ligatures. Bounding boxes selected 2,955,685 for contour measurements.
+No outlines touched. Clearances met the targets of 20 units for existing pairs and 25 for pairs with a new glyph. The scan excluded spaces, combining marks and deliberate overlaps.
+\vspace{6pt}\par
+We adjusted spacing next to ℓ, raised letters and italic overhangs, and expanded the short-tailed Q contexts. Across both formats, 447,522 mark placements matched their anchors. Another 866 sequences changed glyphs in shaping and were excluded from that comparison.
+\vspace{6pt}
+{\fontsize{19}{24}\selectfont\hbox to\linewidth{ℓ-adic\hfil\textit{(ℓ), ℓω}\hfil\textbf{ℓ(ω)}\hfil\textbf{\textit{ℓ̂ ℓ̣}}\hfil ℓ⃗\enspace ℓ⃩}}
+\parthead{Outlines and mathematical spacing}
+The scan covered 30,712 contours and 221,929 cubic segments. It found no remaining contour crossings, stationary cubics or reversed curve joins.
+The review distinguished designed corners from unwanted kinks. Each ell passed the tangent screen.
+\vspace{6pt}\par
+We shortened the feet of monospace m, cleaned up two corners of the black rook and fixed two left bearings. The math layout tables are unchanged. In 2,376 LuaLaTeX expressions with accents and indices, none of the 11,020 measured glyph pairs touched.
+\parthead{Hinting and rasterization}
+The masters contain 80,007 stems and 32,350 masks. All 16,383 inked glyphs rendered at nine sizes in four FreeType modes, producing 589,788 nonblank samples. The extra small-size test covered 35 glyphs per face at eight origins, from 8 to 23.75 pixels per em.
+\parthead{Limit at small sizes}
+Of 10,240 samples of ℓ, none vanished or split at a coverage threshold of 48 out of 255. The loop closed in 1,335 samples. All but three were below 12 pixels per em, and none reached 13. Pixel alignment and the rendering engine can affect this result.
+\auditfoot{HarfBuzz\enspace ·\enspace FreeType\enspace ·\enspace LuaHBTeX 1.18.0}
+\end{document}

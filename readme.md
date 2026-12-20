@@ -1,12 +1,18 @@
-# Intreccio & Intreccio Math 1.3
+# Intreccio & Intreccio Math 1.3.1
 
 Copyright © 2026 Quoc Ho.
 
 Intreccio is a serif family based on ETbb and ET Bembo. It includes four text styles and a companion OpenType math font.
 
-[Read the specimen](Intreccio-Specimen.pdf) · [Browse every glyph](Intreccio-Glyphs.pdf) · [Open the fonts](build/otf/) · [Edit the masters](src/DESIGN.md) · [Changelog](changelog.md)
+[Release audit](Intreccio-Audit.pdf) · [Read the specimen](Intreccio-Specimen.pdf) · [Browse every glyph](Intreccio-Glyphs.pdf) · [Open the fonts](build/otf/) · [Edit the masters](src/DESIGN.md) · [Changelog](changelog.md)
 
 Open the [interactive specimen](samples/Intreccio.html) in a browser after unpacking the full package. Edit the text, change its size and switch OpenType features on and off using the bundled web fonts.
+
+## Script ell in version 1.3.1
+
+All four styles now include ℓ (U+2113). With the new OTFs in place, keep `\DeclareMathOperator{\len}{\ell}` and use `$\len(w)$` as usual. Plain `$\ell$` uses Intreccio Math by default. An operator or `\mathrm` can ask the text face for the same character. If you load local files through `Path=`, replace the copies in that directory. Installing the family elsewhere leaves those copies unchanged.
+
+[Page 36 of the specimen](Intreccio-Specimen.pdf#page=36) shows the four cuts. All four cover the 1,043 mathematical letters in the `unicode-math` 0.8r symbol table. Greek letters follow the selected weight and slant. Explicitly styled Unicode letters retain their specified design. For fully typeset equations use Intreccio Math, which includes the OpenType MATH table.
 
 ## Installation
 
@@ -16,10 +22,10 @@ Install the five OTF files in [build/otf](build/otf/). Select **Intreccio** for 
 
 | Face | File | Glyphs |
 |---|---|---:|
-| Regular | [Intreccio-Regular.otf](build/otf/Intreccio-Regular.otf) | 909 |
-| Italic | [Intreccio-Italic.otf](build/otf/Intreccio-Italic.otf) | 838 |
-| Bold | [Intreccio-Bold.otf](build/otf/Intreccio-Bold.otf) | 835 |
-| Bold Italic | [Intreccio-BoldItalic.otf](build/otf/Intreccio-BoldItalic.otf) | 832 |
+| Regular | [Intreccio-Regular.otf](build/otf/Intreccio-Regular.otf) | 2,113 |
+| Italic | [Intreccio-Italic.otf](build/otf/Intreccio-Italic.otf) | 2,071 |
+| Bold | [Intreccio-Bold.otf](build/otf/Intreccio-Bold.otf) | 2,068 |
+| Bold Italic | [Intreccio-BoldItalic.otf](build/otf/Intreccio-BoldItalic.otf) | 2,058 |
 | Math | [IntreccioMath-Regular.otf](build/otf/IntreccioMath-Regular.otf) | 8,107 |
 
 For a website, keep [Intreccio.css](build/web/Intreccio.css) beside the four text WOFF2 files. Load the stylesheet and set `font-family: Intreccio, serif`. Use the supplied 400 and 700 weights with normal or italic style.
@@ -64,13 +70,17 @@ Use a LuaLaTeX installation with `fontspec`, `unicode-math`, `amsmath`, `luacode
 ```sh
 cd samples
 lualatex -halt-on-error Intreccio-Hecke.tex
+lualatex -halt-on-error Intreccio-Operators.tex
+lualatex -halt-on-error Intreccio-Alphabets.tex
 lualatex -halt-on-error Intreccio-Specimen.tex
 lualatex -halt-on-error Intreccio-Specimen.tex
 lualatex -halt-on-error Intreccio-Glyphs.tex
 lualatex -halt-on-error Intreccio-Glyphs.tex
 ```
 
-The [glyph sheet source](samples/Intreccio-Glyphs.tex) uses all 11,521 glyph IDs, including alternates and unencoded mathematical parts. The other [samples](samples/) cover text, mathematical alphabets, symbols, scripts, indexed radicals and large delimiters.
+The [glyph sheet source](samples/Intreccio-Glyphs.tex) uses all 16,417 glyph IDs, including alternates and unencoded mathematical parts. The other [samples](samples/) cover text, mathematical alphabets, symbols, scripts, indexed radicals and large delimiters.
+
+The [operator example](samples/Intreccio-Operators.tex) uses `amsart` and `math-style=TeX` without the optional setup. The [alphabet test](samples/Intreccio-Alphabets.tex) checks every mathematical letter in six contexts with missing characters treated as errors. Additional [release checks](tests/readme.md) cover mark attachment, outlines, spacing and hinting.
 
 ## Build from source
 

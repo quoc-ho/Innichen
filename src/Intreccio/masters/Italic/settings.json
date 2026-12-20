@@ -1,21 +1,21 @@
 {
   "names": {
-    "0": "Copyright © 2026 Quoc Ho.\nETBembo designed for Edward Tufte / Graphics Press Copyright (c) 2002 Dmitry Krasny / Deka Design\nETBook Copyright (c) 2015 Dmitry Krasny, Bonnie Scranton, Edward Tufte.\nCardo Italic Copyright (c) 2002-2011 David J. Perry\nXETBook Copyright (c) 2019 Daniel Benjamin Miller\nETbb Copyright (c) 2020-2023 Michael Sharpe",
+    "0": "Copyright © 2026 Quoc Ho.\nETBembo designed for Edward Tufte / Graphics Press Copyright (c) 2002 Dmitry Krasny / Deka Design\nETBook Copyright (c) 2015 Dmitry Krasny, Bonnie Scranton, Edward Tufte.\nCardo Italic Copyright (c) 2002-2011 David J. Perry\nXETBook Copyright (c) 2019 Daniel Benjamin Miller\nETbb Copyright (c) 2020-2023 Michael Sharpe\nGaramond-Math: Copyleft (C) 2018-2022 Yuansheng Zhao and Xiangdong Zeng\nCopyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)\nEuler Math 0.77\nCopyright (c) 1997, 2009 American Mathematical Society (http://www.ams.org).\nCopyright (c) 2009, 2021 Khaled Hosny (khaledhosny@eglug.org).\nCopyright (c) 2022-2026, Daniel Flipo (daniel.flipo@free.fr)\n\nQuoc Ho adapted the double-struck forms from STIX Two Math, giving the downstrokes slightly more weight.\nCopyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts)\n\nSTIX Fonts™ is a trademark of The Institute of Electrical and\nElectronics Engineers, Inc.\n\nPortions copyright © 1998–2003 by MicroPress, Inc.\n(www.micropress-inc.com), with Reserved Font Name TM Math.\nTo obtain additional mathematical fonts, please contact\n    MicroPress, Inc.,\n    68-30 Harrow Street,\n    Forest Hills, NY 11375,\n    USA\n    Phone: (718) 575-1816.  \n\nPortions copyright © 1990 by Elsevier, Inc.  \n\nPortions copyright © 2010, 2012, 2014 Adobe Systems Incorporated.",
     "1": "Intreccio",
     "2": "Italic",
-    "3": "1.3;INCH;Intreccio-Italic;20261220-13",
+    "3": "1.3.1;INCH;Intreccio-Italic;20261220-131",
     "4": "Intreccio Italic",
-    "5": "Version 1.3",
+    "5": "Version 1.3.1",
     "6": "Intreccio-Italic",
     "13": "SIL Open Font License 1.1. Includes ETbb under its MIT permission notice. See OFL.txt for credits and terms.",
     "14": "https://openfontlicense.org",
     "8": "Quoc Ho",
     "9": "Quoc Ho",
-    "10": "Quoc Ho based Intreccio on Michael Sharpe’s ETbb and ET Bembo, designed by Dmitry Krasny for Edward Tufte. The family also draws on Daniel Benjamin Miller’s XETBook and ETBook by Dmitry Krasny, Bonnie Scranton and Edward Tufte. The italics incorporate forms from David J. Perry’s Cardo."
+    "10": "Quoc Ho based Intreccio on Michael Sharpe’s ETbb and ET Bembo, designed by Dmitry Krasny for Edward Tufte. The family also draws on Daniel Benjamin Miller’s XETBook and ETBook by Dmitry Krasny, Bonnie Scranton and Edward Tufte. The italics incorporate forms from David J. Perry’s Cardo. EB Garamond Math (Garamond-Math) inspired many mathematical shapes and supplied adapted glyphs and mathematical layout data. The script capitals draw on Euler Math. The partial derivative and the variant forms of theta and kappa draw on STIX Two Math. Quoc Ho adapted the double-struck forms from STIX Two Math, giving the downstrokes slightly more weight. Additional symbols and letters are adapted from STIX Two Math, with Intreccio components and optical adjustments. Text styles include the mathematical alphabets and letterlike symbols from Intreccio Math."
   },
   "head": {
     "tableVersion": 1.0,
-    "fontRevision": 1.300,
+    "fontRevision": 1.301,
     "magicNumber": 1594834165,
     "flags": 11,
     "unitsPerEm": 1000,
@@ -44,7 +44,7 @@
     "reserved2": 0,
     "reserved3": 0,
     "metricDataFormat": 0,
-    "numberOfHMetrics": 838
+    "numberOfHMetrics": 2071
   },
   "post": {
     "formatType": 3.0,
@@ -59,7 +59,7 @@
   },
   "os2": {
     "version": 3,
-    "xAvgCharWidth": 509,
+    "xAvgCharWidth": 570,
     "usWeightClass": 400,
     "usWidthClass": 5,
     "fsType": 0,
@@ -93,7 +93,7 @@
     "achVendID": "INCH",
     "fsSelection": 1,
     "usFirstCharIndex": 32,
-    "usLastCharIndex": 64260,
+    "usLastCharIndex": 65535,
     "sTypoAscender": 965,
     "sTypoDescender": -290,
     "sTypoLineGap": 0,
@@ -108,14 +108,14 @@
     "usMaxContext": 3
   },
   "cff": {
-    "version": "1.3",
+    "version": "1.3.1",
     "FullName": "Intreccio Italic",
     "FamilyName": "Intreccio",
     "Weight": "Book",
     "ItalicAngle": -10,
     "UnderlinePosition": -161,
     "Copyright": "Copyright (c) 2026 Quoc Ho.",
-    "Notice": "Quoc Ho based Intreccio on ETbb and ET Bembo, with contributions from XETBook, ETBook, and David J. Perry's Cardo Italic. See OFL.txt for all notices."
+    "Notice": "Quoc Ho based Intreccio on ETbb and ET Bembo, with contributions from XETBook, ETBook, and David J. Perry's Cardo Italic. Inspired by and adapted from EB Garamond Math (Garamond-Math), with contributions from Euler Math and STIX Two Math. Quoc Ho adapted the double-struck forms from STIX Two Math, giving the downstrokes slightly more weight. See OFL.txt for all notices. Additional symbols and letters adapted from STIX Two Math."
   },
   "private": {
     "BlueValues": [
@@ -157,6 +157,12 @@
       "platform": 0,
       "encoding": 3,
       "format": 4,
+      "language": 0
+    },
+    {
+      "platform": 0,
+      "encoding": 4,
+      "format": 12,
       "language": 0
     },
     {
@@ -379,6 +385,12 @@
       "platform": 3,
       "encoding": 1,
       "format": 4,
+      "language": 0
+    },
+    {
+      "platform": 3,
+      "encoding": 10,
+      "format": 12,
       "language": 0
     }
   ]

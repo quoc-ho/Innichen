@@ -1,5 +1,20 @@
 # Intreccio and Intreccio Math
 
+## 1.3.1 · 20 December 2026
+
+### Mathematical letters in text
+
+- Added ℓ (U+2113) to Regular, Italic, Bold and Bold Italic. Regular shares the mathematical outline and has nine extra units of advance. The other three cuts adapt its loop, return stroke and spacing to their style.
+- Added 4,896 text glyphs across the four styles, including ℓ. Each style covers all 1,043 `\mathalpha` entries in `unicode-math` 0.8r. The additions include Greek alphabet variants, ℏ, ℘, ℵ, ∂, ∇, the Letterlike Symbols block, mathematical alphanumerics, primes and combining signs.
+- Preserved the existing text outlines, glyph IDs and advance widths. Added Unicode maps for supplementary characters and updated the web fonts.
+
+### Spacing, curves and hinting
+
+- Fitted ℓ to nearby letters, digits, dashes and punctuation. Opened tight pairs beside overhangs, raised letters and the tail of Q. Expanded the contexts that select short Q with swashes enabled.
+- Added 25 combining signs per style with zero advance and mark attachment, including dedicated positions for upper-right accents and the annuity mark. Added CFF hints for the new drawings.
+- Shortened the feet of mathematical monospace m while retaining the 544-unit advance. Cleaned up two reversals in the black rook. Corrected one-unit left bearing discrepancies on the left angle bracket and mathematical bold script s. The MATH, GDEF, GSUB and GPOS tables of Intreccio Math are unchanged.
+- Added an operator example, a mathematical alphabet test, a new specimen page, a complete glyph index and repeatable release checks. At very small screen sizes the loop of ℓ can close at some pixel alignments.
+
 ## 1.3 · 20 December 2026
 
 ### Family name
