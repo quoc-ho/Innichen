@@ -26,8 +26,8 @@ def render(style, out, web):
         # The WOFF2 header stores two integers. The OpenType revision is 16.16.
         with TTFont(target) as font:
             version = font["name"].getDebugName(5).removeprefix("Version ")
-        major, minor, patch = map(int, version.split("."))
-        minor = 100 * minor + patch  # 1.1.9 uses the numeric revision 1.109.
+        major, minor, *patch = map(int, version.split("."))
+        minor = 100 * minor + (patch[0] if patch else 0)  # 1.2 is revision 1.200.
         with output.open("r+b") as stream:
             if stream.read(4) != b"wOF2":
                 raise ValueError("Expected a WOFF2 header")

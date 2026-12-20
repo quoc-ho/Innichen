@@ -1,5 +1,19 @@
 # Innichen and Innichen Math
 
+## 1.2 · 20 December 2026
+
+### Terminals and curves
+
+- Softened the upper right points of upright *C* and *G*. Lowered the tips by four and seven units in Regular and by nine units in Bold. Kept the open lower cut of *C* and the bar of *G*.
+- Eased the turn into the upper point of *S* in all four styles and refined the lower returns in upright forms. Shared the revised cuts with the corresponding accented letters, small capitals, raised letters and mathematical alphabets.
+- Smoothed short reversals in the italic right brace and several bold italic cuts, including the raised opening parenthesis, the horn of *Ư*, and the ends of diagonal strokes. Refined the tips of both forms of Greek zeta and cleaned up joins in six enlarged relation signs.
+
+### Spacing and hinting
+
+- Adjusted 367 text pairs involving raised letters, signs, alternates and other close combinations. Preserved advance widths, mark anchors, vertical metrics and the math layout tables.
+- Updated the affected CFF hints and masks. Aligned the tip and shoulder of Regular small-cap *G* together.
+- Added checks for terminal angles, tangents and curvature to the source verifier. Removed version numbers from filenames throughout the package.
+
 ## 1.1.9 · 19 December 2026
 
 ### Vietnamese diacritics

@@ -74,6 +74,39 @@ def verify_planck(tt, folder):
             )
 
 
+def verify_terminals(cmds, glyphs, style):
+    """Check point angle and the two curvatures at each shared upper turn."""
+    from math import atan2, degrees
+
+    def examine(name, oblique=False):
+        contour = cmds[glyphs[name][2][0][0]]
+        idx = 0 if oblique else 8 if name.startswith(("C", "G", "c", "g", "u1D402", "u1D406")) else 7 if (
+            style == "Bold" or name.startswith("u1D412")
+        ) else 6
+        prev = complex(*contour[idx - 1][1][-2:])
+        tip = complex(*contour[idx][1][-2:])
+        a, b = (contour[idx + j][1] for j in (1, 2))
+        v = (prev - tip).conjugate() * (complex(*a[:2]) - tip)
+        angle = abs(degrees(atan2(v.imag, v.real)))
+        low, high = (55, 63) if oblique else (64, 74)
+        assert low < angle < high, (name, angle)
+        assert a[3] == a[5] == b[1] and a[2] > a[4] > b[0]
+        k1 = (a[1] - a[5]) / (a[2] - a[4]) ** 2
+        k2 = (b[3] - a[5]) / (b[0] - a[4]) ** 2
+        assert k1 > 0 and 0.88 < k1 / k2 < 1.12, (name, k1, k2)
+
+    if style == "Math":
+        for stem in ("C", "G", "S", "u1D402", "u1D406", "u1D412", "u1D446", "u1D47A"):
+            for suffix in ("", ".s", ".ss"):
+                examine(stem + suffix, stem in ("u1D446", "u1D47A"))
+    elif "Italic" in style:
+        for name in ("S", "s.sc", "S.superior"):
+            examine(name, True)
+    else:
+        for name in ("C", "G", "S", "c.sc", "g.sc", "s.sc", "C.sup", "G.sup", "S.superior"):
+            examine(name)
+
+
 def verify_vietnamese(tt, src, style, glyphs, hints):
     """Check mark geometry, composition and hint masks in each Vietnamese series."""
     cmap = tt.getBestCmap()
@@ -561,9 +594,9 @@ def verify(style, size, folder):
     top = tt["CFF "].cff.topDictIndex[0]
     assert names.getDebugName(1) == ("Innichen Math" if is_math else "Innichen")
     assert names.getDebugName(6) + ".otf" == filename
-    assert names.getDebugName(5) == "Version 1.1.9"
-    assert names.getDebugName(3).startswith("1.1.9;INCH;" + names.getDebugName(6) + ";")
-    assert top.version == "1.1.9" and abs(tt["head"].fontRevision - 1.109) < 0.00001
+    assert names.getDebugName(5) == "Version 1.2"
+    assert names.getDebugName(3).startswith("1.2;INCH;" + names.getDebugName(6) + ";")
+    assert top.version == "1.2" and abs(tt["head"].fontRevision - 1.200) < 0.00001
     assert names.getDebugName(0).startswith("Copyright © 2026 Quoc Ho.")
     assert top.Copyright == "Copyright (c) 2026 Quoc Ho."
     if is_math:
@@ -586,6 +619,7 @@ def verify(style, size, folder):
         assert tt["hmtx"][name] == (width, bearing), name
         if parts:
             assert hints[name]["commands"] == sum(len(cmds[k]) for k, x, y in parts)
+    verify_terminals(cmds, glyphs, style)
     verify_vietnamese(tt, src, style, glyphs, hints)
     if "Italic" in style:
         verify_x(tt, "x")

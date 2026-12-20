@@ -1,4 +1,4 @@
-# Editing Innichen and Innichen Math 1.1.9
+# Editing Innichen and Innichen Math 1.2
 
 Copyright © 2026 Quoc Ho.
 
@@ -29,6 +29,10 @@ The four independent text masters are in [Innichen/masters](Innichen/masters/). 
 The compiler expands `&name dx dy` before placing the complete contour. The translation is relative to the local contour origin. For example, `&Regular.exit 422 59` expands to a line ending at (406, 75) because the fragment contains `L -16 16`. The point immediately before this command determines the start of the cut. Use distinct translations for each terminal height. Place a shared head at its crest and keep the underside tangent to its stem.
 
 Fragments contain absolute `M`, `L` and `C` coordinates in their own local frame. Only the enclosing path supplies `Z`. A fragment may serve shared paths and face-specific paths. The hint masks and command counts refer to the expanded drawing. Run `python3 src/verify.py` after building to check the placement of the common heads and the use of the terminal cuts.
+
+The upper returns of upright *C* and *S* use the style’s `CHead` and `SHead` fragments. The corresponding `smallCHead` and `smallSHead` fragments serve the small capitals. The same cut continues into forms with a joined cedilla. Use `SFoot` and `smallSFoot` for the lower turns. The bowl of *G* has its own curvature. Keep its angle close to that of *C* in the same style without forcing the two bowls to the same width.
+
+Check the point where the nearly vertical cut meets the short rising curve. At the neighboring hollow, the two curves must share a horizontal tangent. Compare their curvatures on either side of that tangent. The verifier checks the main forms and the two script sizes separately. On Regular small-cap *G*, a single upper horizontal stem aligns the tip and shoulder in the rasterizer. Retain the separate accent hints when editing this area.
 
 When editing the text spacing, check the words *minimum*, *morning*, *honneur*, *những*, *hôm* and *thường*. Check the two arches of *m* at small sizes. Test both the bare *h* and the exits of *Th*, *fh* and *ffh*. Compare precomposed and decomposed accents with common ligatures enabled.
 
