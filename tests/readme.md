@@ -24,12 +24,12 @@ python tests/integrands.py . --points 14.4
 python tests/integrands.py . --points 20.74 --quick
 python tests/operators.py .
 python tests/operators.py . --points 8 --all-indices
-cd samples
-lualatex -halt-on-error Intreccio-Operators.tex
-lualatex -halt-on-error Intreccio-Alphabets.tex
+cd tests
+lualatex -halt-on-error math-operators.tex
+lualatex -halt-on-error math-alphabets.tex
 ~~~
 
-The shell script creates a separate working directory for each run. It writes raw data and intermediate files there. The standard build never invokes the additional tests. The math spacing test uses the supplied optional setup. The operator and alphabet sample documents omit it.
+The shell script creates a separate working directory for each run. It writes raw data and intermediate files there. The standard build never invokes the additional tests. The math spacing test uses the supplied optional setup. The operator and alphabet tests omit it.
 
 ## What the tests cover
 

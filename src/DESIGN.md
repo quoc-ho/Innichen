@@ -300,7 +300,7 @@ Read a Greek word between Latin words, then a Greek paragraph, then the same let
 
 ### The lesson of ℓ
 
-A warning naming `Intreccio-Regular.otf` identifies the face asked to draw ℓ. It does not by itself identify the macro that selected it. Plain `$\ell$` can use Math while an operator or a text-backed alphabet asks a text face for U+2113. Compare these with [the amsart example](../samples/Intreccio-Operators.tex) and check the log with `\tracinglostchars=3`.
+A warning naming `Intreccio-Regular.otf` identifies the face asked to draw ℓ. It does not by itself identify the macro that selected it. Plain `$\ell$` can use Math while an operator or a text-backed alphabet asks a text face for U+2113. Compare these with [the amsart test](../tests/math-operators.tex) and check the log with `\tracinglostchars=3`.
 
 ```tex
 % Preamble, after amsmath and unicode-math
@@ -314,7 +314,7 @@ Regular `uni2113` shares the two math contours, fitted at 419 units in text and 
 
 **When adding coverage**, inspect [MathText.json](MathText.json) and the actual installed `unicode-math-table.tex`. In table 0.8r, Math covers 2,437 distinct code points. All four text faces cover the 1,043 mathematical alphabet targets within the project’s 1,257-character text list. If the table changes, review the new character classes and where they are typeset. Add intentional mappings, append IDs, draw or reuse appropriate forms, fit them, hint them and verify desktop and web. A nonzero glyph ID alone does not prove the intended character appeared.
 
-For the added text bases, `math-bases.json` stores three anchor pairs for above, below and overlay. In `math-marks.json`, `[class, x, y]` uses those anchors for classes 0–2. Classes 3 and 4 use the right ink edge for upper-right marks and the annuity sign. Preserve zero mark advances. Check actual mark attachment with a noncomposing sequence. Test ordinary, roman, italic, bold, bold italic and operator contexts with two nested index levels in [the alphabet sample](../samples/Intreccio-Alphabets.tex).
+For the added text bases, `math-bases.json` stores three anchor pairs for above, below and overlay. In `math-marks.json`, `[class, x, y]` uses those anchors for classes 0–2. Classes 3 and 4 use the right ink edge for upper-right marks and the annuity sign. Preserve zero mark advances. Check actual mark attachment with a noncomposing sequence. Test ordinary, roman, italic, bold, bold italic and operator contexts with two nested index levels in [the alphabet test](../tests/math-alphabets.tex).
 
 ### Maintaining the alphabets
 
