@@ -651,9 +651,9 @@ def verify(style, size, folder):
     top = tt["CFF "].cff.topDictIndex[0]
     assert names.getDebugName(1) == ("Intreccio Math" if is_math else "Intreccio")
     assert names.getDebugName(6) + ".otf" == filename
-    assert names.getDebugName(5) == "Version 1.4"
-    assert names.getDebugName(3).startswith("1.4;INCH;" + names.getDebugName(6) + ";")
-    assert top.version == "1.4" and abs(tt["head"].fontRevision - 1.400) < 0.00001
+    assert names.getDebugName(5) == "Version 1.5"
+    assert names.getDebugName(3).startswith("1.5;INCH;" + names.getDebugName(6) + ";")
+    assert top.version == "1.5" and abs(tt["head"].fontRevision - 1.500) < 0.00001
     assert names.getDebugName(0).startswith("Copyright © 2026 Quoc Ho.")
     assert top.Copyright == "Copyright (c) 2026 Quoc Ho."
     if is_math:

@@ -1,6 +1,6 @@
 # Designing and maintaining Intreccio
 
-**Working guide for Intreccio and Intreccio Math 1.4** · 22 December 2026  
+**Working guide for Intreccio and Intreccio Math 1.5** · 22 December 2026
 Copyright © 2026 Quoc Ho.
 
 Intreccio is a humanist book face for sustained reading, especially on pages where English, Vietnamese, Greek and mathematics alternate. A reader should be able to move from a paragraph to a displayed formula and back without feeling a change of hand. The main strokes carry the line at small sizes. Variation belongs in the way strokes swell, turn and leave the paper. Preserve enough space at the joins for those movements to remain legible.
@@ -402,16 +402,18 @@ The 48/255 threshold in the raster checks makes a useful distinction between los
 
 ### Establish a trustworthy baseline
 
-Work in a clean copy or separate worktree. Preserve local work and an untouched control. Check which files are already modified. Compare using explicit file paths so an installed font with the same family name cannot mask the change. For a first run on a full 1.4 release, use a fresh output directory outside the package.
+Work in a clean copy or separate worktree. Preserve local work and an untouched control. Check which files are already modified. Compare using explicit file paths so an installed font with the same family name cannot mask the change. For a first run on a source checkout, use a fresh output directory outside the package.
 
 ```sh
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
+python build.py --web
 sha256sum -c tests/SHA256SUMS.txt
 python build.py --web --out ../baseline --jobs 2
 python src/verify.py ../baseline/otf
-diff -qr build ../baseline
+diff -qr build/otf ../baseline/otf
+diff -qr build/web ../baseline/web
 ```
 
 The checksums cover the five OTFs and four WOFF2s. On macOS, `shasum -a 256 -c tests/SHA256SUMS.txt` is an alternative. A clean rebuild with the pinned tools should match the release. Investigate unexpected differences before relying on a comparison. If the checkout lacks generated files, build first. The source build is self-contained once dependencies are installed.
@@ -446,9 +448,9 @@ Use the [test guide](../tests/readme.md) for the additional dependencies, scope 
 ### Hand off a change or cut a release
 
 - For a working change, report the affected source keys and owners, measured before and after values, proof words or formulas, tests run, limitations and the next useful visual check. Keep the design reason here when it will affect later decisions. Put the dated change in [changelog.md](../changelog.md). Reserve the readme for installation and use.
-- For a release, reconcile `settings.json`, version checks, OpenType name IDs 3 and 5, CFF version and `head.fontRevision` across all nine files. The 1.4 reference is CFF 1.4 and revision 1.400. Preserve the family and style names, installable embedding setting `fsType=0`, Quoc Ho’s copyright and all upstream notices. Check that every copy of `OFL.txt` in both archives starts with `Intreccio and Intreccio Math 1.4` for this release. Update the project heading for each new release and preserve the SIL OFL 1.1 license text.
+- For a release, reconcile `settings.json`, version checks, OpenType name IDs 3 and 5, CFF version and `head.fontRevision` across all nine files. Version 1.5 uses CFF 1.5 and revision 1.500. Preserve the family and style names, installable embedding setting `fsType=0`, Quoc Ho’s copyright and all upstream notices. Check that every copy of `OFL.txt` in the font ZIP starts with `Intreccio and Intreccio Math 1.5` for this release. Update the project heading for each new release and preserve the SIL OFL 1.1 license text.
 - Retain the documented ETbb, ET Bembo, XETBook, ETBook, Cardo, Garamond-Math, Euler and STIX Two provenance. Distinguish incorporated material from visual studies. Avoid reintroducing retired family names into distribution files.
-- Rebuild from clean sources. Refresh font checksums after reviewing all intended differences. Compare the installed and bundled fonts, update sample sources and root PDFs together and test a fresh extraction. Keep version numbers on archive names and leave filenames inside unversioned. Include the matching optional setup beside the OTFs in the fonts-only package.
-- **Keep every audit, its sources, comparison proofs and generated results outside both ZIPs.** The full release includes the maintained tests and checksums. Its only PDFs are the specimen and glyph index. Exclude virtual environments, caches, measurements and TeX intermediates. For the 1.4 names, run `python tests/check_release.py ../Intreccio-1.4.zip ../Intreccio-Fonts-1.4.zip`. Check the member list as well as the test result. A documentation-only edit should leave all nine font files byte-identical.
+- Rebuild from clean sources. Refresh font checksums after reviewing all intended differences. Test the examples from a fresh extraction. Include `intreccio.sty` beside the OTFs and the compiled guide at `doc/intreccio.pdf`.
+- Run `python tests/check_release.py dist/Intreccio-Fonts.zip`. Keep reports, comparison proofs, caches and TeX intermediates out of the ZIP. Publish the specimen and glyph sheet separately. A documentation-only edit should leave all nine font files byte-identical.
 
 The last proof is an ordinary page. Read a few lines without looking for the edited letter. Let the eye pass through prose, accents, italic passages, small indices and a displayed formula. If a detail repeatedly draws attention away from the argument, return to that line and identify which relationship has changed.

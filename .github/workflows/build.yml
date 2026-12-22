@@ -52,7 +52,7 @@ jobs:
       - name: Package fonts and PDFs
         run: |
           mkdir dist
-          python -m zipfile -c dist/Intreccio-Fonts.zip build/otf build/web build/samples build/doc readme.md
+          python -m zipfile -c dist/Intreccio-Fonts.zip build/otf build/web build/samples build/doc readme.md OFL.txt
           cp samples/Intreccio-Specimen.pdf samples/Intreccio-Glyphs.pdf dist/
 
       - uses: actions/upload-artifact@v6

@@ -1,4 +1,4 @@
-Intreccio and Intreccio Math 1.4
+Intreccio and Intreccio Math 1.5
 Copyright © 2026 Quoc Ho.
 
 Quoc Ho based Intreccio and Intreccio Math on ETbb and ET Bembo.

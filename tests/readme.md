@@ -1,4 +1,4 @@
-# Repeating the 1.4 checks
+# Repeating the 1.5 checks
 
 The checks use only the current files. For the spacing tests, the original glyph ranges end at 908, 837, 834 and 831 in Regular, Italic, Bold and Bold Italic respectively.
 
@@ -49,10 +49,10 @@ The shell script creates a separate working directory for each run. It writes ra
 
 ## Release packaging
 
-Distribute reports, their sources and generated test results separately. Only the specimen and glyph index belong in the full ZIP as PDFs. Before publishing, run the following check on the two archives from the package root.
+Check the release ZIP from the repository root. The guide belongs at `doc/intreccio.pdf` inside the ZIP. Publish the specimen and glyph sheet separately. Keep test results and temporary files outside the ZIP.
 
 ~~~sh
-python tests/check_release.py ../Intreccio-1.4.zip ../Intreccio-Fonts-1.4.zip
+python tests/check_release.py dist/Intreccio-Fonts.zip
 ~~~
 
 The [font checksums](SHA256SUMS.txt) use paths relative to the package root.

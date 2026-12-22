@@ -11,9 +11,10 @@ def check_archive(path):
             entry = PurePosixPath(name.replace("\\", "/").casefold())
             if "audit" in str(entry) or "results" in entry.parts:
                 raise ValueError(f"Keep reports and generated results outside release ZIPs: {name}")
-            if entry.suffix == ".pdf" and entry.name not in {
-                "intreccio-specimen.pdf", "intreccio-glyphs.pdf"
-            }:
+            if entry.suffix == ".pdf" and not (
+                entry == PurePosixPath("doc/intreccio.pdf")
+                or entry.name in {"intreccio-specimen.pdf", "intreccio-glyphs.pdf"}
+            ):
                 raise ValueError(f"Unexpected release PDF: {name}")
         if len(names) != len(set(names)):
             raise ValueError(f"Duplicate member in {path}")

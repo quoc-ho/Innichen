@@ -1,5 +1,19 @@
 # Intreccio and Intreccio Math
 
+## 1.5 · 22 December 2026
+
+### LuaLaTeX and mathematical spacing
+
+- Added the `intreccio` package. Use `\usepackage{intreccio}` to load the text and math fonts together, or `\usepackage[manual]{intreccio}` to select the fonts yourself.
+- Refined subscript spacing for sloping letters, including `\mathbf{y}_j`, `\mathbb{y}_j` and `v_j`. The package measures the outlines after LuaTeX places the scripts. It uses 70% of the available inward movement, leaving a little more room around the dot of *j*. Already close pairs such as `\mathbf{x}_i` keep their original spacing.
+- Checked nested indices, paired scripts and following letters. Added regression tests for 96 placements across six text sizes. To keep the font’s original subscript spacing, define `\def\IntreccioSkipSubscriptSpacing{}` before loading the package.
+- The spacing adjustment runs in LuaLaTeX. The font outlines, glyph repertoire, metrics and OpenType layout tables are unchanged from 1.4.
+
+### Documentation and downloads
+
+- Added an eight-page illustrated guide at `doc/intreccio.pdf` in the font ZIP. It covers installation, all eleven math stylistic sets and the package’s spacing adjustments, with side-by-side examples.
+- Included the README, `otf/intreccio.sty`, a short mathematics paper in `samples/tex/` and an interactive specimen in `samples/web/`. Both examples use the bundled fonts without installation.
+
 ## 1.4 · 21 December 2026
 
 ### Text and shared drawings
