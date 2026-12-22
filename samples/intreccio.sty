@@ -1,11 +1,20 @@
-% Optional LuaLaTeX settings for the Intreccio examples.
-% Load after unicode-math and before selecting Intreccio Math in your preamble.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{intreccio}[2026/12/22 Intreccio text and mathematics for LuaLaTeX]
+\RequirePackage{iftex}
+\RequireLuaTeX
+\RequirePackage{unicode-math}
+\RequirePackage{luacode}
+
+% The specimen and regression tests select their own font files and features.
+\newif\ifintreccio@manual
+\DeclareOption{manual}{\intreccio@manualtrue}
+\ProcessOptions\relax
+
 % Keep mathematical bold variables in the font that supplies MATH spacing.
 \unimathsetup{mathbf=sym}
 
 % Use literal code points for the explicitly named bold sans Greek symbols.
 % This leaves the general math alphabet and the styling of plain Greek alone.
-\makeatletter
 \newcommand*\IntreccioGreek[2]{\protected\def#1{\Umathchar 0 0 "#2\relax}}
 \AddToHook{begindocument/end}{%
   \IntreccioGreek{\mbfsanspartial}{1D789}%
@@ -85,7 +94,6 @@
   \endgroup}
 \AddToHook{begindocument/end}{%
   \protected\def\annuity#1{\mathord{\mathpalette\IntreccioAnnuity{#1}}}}
-\makeatother
 
 % Preserve accent shapes and vertical script placement. At an unspaced
 % boundary between two finished math atoms, a narrow nucleus may let a
@@ -93,7 +101,6 @@
 % for the accent. Explicit kern and glue nodes break the comparison.
 % The same callback checks scripts next to wide accents and integrals.
 % Define \IntreccioSkipAccentSpacing before this file to omit the callback.
-\usepackage{luacode}
 \begin{luacode*}
 local H, V, G = node.id("hlist"), node.id("vlist"), node.id("glyph")
 local indices = {}
@@ -694,3 +701,18 @@ intreccio.finish = finish
 \ifdefined\IntreccioSkipTallSigns\else
   \AddToHook{shipout/before}{\directlua{intreccio.finish(tex.box[\number\ShipoutBox])}}
 \fi
+
+% Register the font callbacks above before loading Intreccio Math.
+\ifintreccio@manual\else
+  \providecommand{\IntreccioFontPath}{./}
+  \IfFileExists{\IntreccioFontPath Intreccio-Regular.otf}{%
+    \setmainfont{Intreccio}[
+      Path=\IntreccioFontPath, Extension=.otf, UprightFont=*-Regular, ItalicFont=*-Italic,
+      BoldFont=*-Bold, BoldItalicFont=*-BoldItalic, Renderer=HarfBuzz]
+    \setmathfont[Path=\IntreccioFontPath]{IntreccioMath-Regular.otf}
+  }{%
+    \setmainfont{Intreccio}[Renderer=HarfBuzz]
+    \setmathfont{Intreccio Math}
+  }
+\fi
+\endinput

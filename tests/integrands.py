@@ -97,7 +97,7 @@ def run(root, points, alternate, quick):
         subprocess.run([os.environ.get("CXX", "c++"), "-std=c++17", "-O3",
                         f"-DINTRECCIO_EM_SP={em}", str(HERE / "mathdist.cpp"),
                         "-o", str(engine)], check=True)
-        for source in (root / "samples/IntreccioMath-Setup.tex", HERE / "measure.lua",
+        for source in (root / "samples/intreccio.sty", HERE / "measure.lua",
                        root / "build/otf/IntreccioMath-Regular.otf"):
             shutil.copy2(source, d)
         with TTFont(d / "IntreccioMath-Regular.otf") as font:
@@ -108,7 +108,7 @@ def run(root, points, alternate, quick):
             with (d / "batch0.tex").open("w", encoding="utf-8") as f:
                 print(r"\documentclass[10pt]{article}\usepackage{amsmath,unicode-math}", file=f)
                 if with_setup:
-                    print(r"\input{IntreccioMath-Setup.tex}", file=f)
+                    print(r"\usepackage[manual]{intreccio}", file=f)
                 feature = ",RawFeature={+ss01;+ss07}" if alternate else ""
                 print(r"\setmathfont[Path=./" + feature + "]{IntreccioMath-Regular.otf}", file=f)
                 print(r"\tracinglostchars=3\begin{document}", file=f)

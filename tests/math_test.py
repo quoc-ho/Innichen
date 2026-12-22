@@ -465,7 +465,7 @@ def worker(args):
 def check(opts, tmp, engine, font, name):
     preamble = r"""\documentclass[10pt]{article}
 \usepackage{amsmath,unicode-math}
-\input{IntreccioMath-Setup.tex}
+\usepackage[manual]{intreccio}
 \setmathfont[Path=./]{IntreccioMath-Regular.otf}
 \tracinglostchars=3
 \begin{document}
@@ -538,7 +538,7 @@ def main():
             check=True,
         )
         shutil.copy2(HERE / "measure.lua", tmp)
-        shutil.copy2(o.release / "samples/IntreccioMath-Setup.tex", tmp)
+        shutil.copy2(o.release / "samples/intreccio.sty", tmp)
         path = tmp / "IntreccioMath-Regular.otf"
         shutil.copy2(o.release / "build/otf" / path.name, path)
         tt = TTFont(path)

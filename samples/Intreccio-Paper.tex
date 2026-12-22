@@ -1,12 +1,14 @@
-% Run lualatex Intreccio-Paper.tex in the extracted otf/ directory.
+% Run lualatex Intreccio-Paper.tex in the extracted samples/tex/ directory.
 \documentclass[11pt]{article}
-\usepackage{amsmath,amsthm,unicode-math}
-
-\setmainfont{Intreccio}[
-  Path=./, Extension=.otf, UprightFont=*-Regular, ItalicFont=*-Italic,
-  BoldFont=*-Bold, BoldItalicFont=*-BoldItalic, Renderer=HarfBuzz]
-\input{IntreccioMath-Setup.tex}
-\setmathfont[Path=./]{IntreccioMath-Regular.otf}
+\usepackage{amsmath,amsthm}
+% Use the bundled package and fonts when running from the ZIP.
+\makeatletter
+\IfFileExists{../../otf/intreccio.sty}{%
+  \def\input@path{{../../otf/}}%
+  \def\IntreccioFontPath{../../otf/}%
+}{}
+\makeatother
+\usepackage{intreccio}
 
 \newtheorem{theorem}{Theorem}
 \title{The best constant approximation}

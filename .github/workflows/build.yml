@@ -33,13 +33,11 @@ jobs:
       - name: Typeset example paper, specimen and glyph sheet
         run: |
           docker run --rm -i \
-            -v "$GITHUB_WORKSPACE/build/otf:/work/build/otf:ro" \
+            -v "$GITHUB_WORKSPACE/build:/work/build:ro" \
             -v "$GITHUB_WORKSPACE/samples:/work/samples" \
             -w /work/samples --entrypoint /bin/sh \
             phuquocvn/texlive:2026 -es <<'TEX'
-          # Compile beside the packaged fonts without adding TeX output to the ZIP.
-          cp -R /work/build/otf /tmp/paper
-          (cd /tmp/paper && lualatex -interaction=nonstopmode -halt-on-error -file-line-error Intreccio-Paper.tex)
+          (cd /work/build/samples/tex && lualatex -output-directory=/tmp -interaction=nonstopmode -halt-on-error -file-line-error Intreccio-Paper.tex)
 
           for document in Intreccio-Specimen Intreccio-Glyphs; do
             for pass in 1 2; do
@@ -51,7 +49,7 @@ jobs:
       - name: Package fonts and PDFs
         run: |
           mkdir dist
-          python -m zipfile -c dist/Intreccio-Fonts.zip build/otf build/web
+          python -m zipfile -c dist/Intreccio-Fonts.zip build/otf build/web build/samples
           cp samples/Intreccio-Specimen.pdf samples/Intreccio-Glyphs.pdf dist/
 
       - uses: actions/upload-artifact@v6

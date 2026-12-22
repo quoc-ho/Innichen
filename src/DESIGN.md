@@ -363,17 +363,17 @@ Set each sign in a formula, then beside its text relatives. Compare the dark str
 ### Integral spacing has three separate causes
 
 1. **Sign and limits.** In `glyphs.json` check the ink bounds and advance. In `italic.json` check the correction. The ordinary inline values are 626 and 242, display 898 and 432. The alternate display contour integral has correction 392. A larger correction can move a lower limit under a ring or arrow. Inspect both edges of that limit and the following delimiter. Compare `\oint_i\{x\}` and `\varointclockwise_i(x)`, wide and narrow lower limits, upper limits alone, both, `\limits` and `\nolimits`.
-2. **Operator to integrand.** Inspect the completed box and TeX’s automatic thin space. A lone lower limit can set the box width. The optional [LuaLaTeX setup](../samples/IntreccioMath-Setup.tex) considers the fixed automatic 3 mu glue in the outer list. It compares opposing ink in horizontal strips after limits are set. It can tighten a loose gap or open a crowded one. Keep the numerator, rule and denominator in the test. A short lower limit can hide a dangerous upper hook. Test `\int_{\prime}\frac1x` at 14.4 pt and `\int_{\prime}\frac{\mathbf{T}}x` at 20.74 pt with `ss07`. Compare roots and parenthesized terms before generalizing a fix to every box.
+2. **Operator to integrand.** Inspect the completed box and TeX’s automatic thin space. A lone lower limit can set the box width. The optional [LuaLaTeX package](../samples/intreccio.sty) considers the fixed automatic 3 mu glue in the outer list. It compares opposing ink in horizontal strips after limits are set. It can tighten a loose gap or open a crowded one. Keep the numerator, rule and denominator in the test. A short lower limit can hide a dangerous upper hook. Test `\int_{\prime}\frac1x` at 14.4 pt and `\int_{\prime}\frac{\mathbf{T}}x` at 20.74 pt with `ss07`. Compare roots and parenthesized terms before generalizing a fix to every box.
 3. **Integrand to differential.** In `\int_a^b f(t)\,dt` the author supplied `\,`. The more closely spaced example on page 38 uses `\mkern1.5mu` here. Neither the letter pair 𝑑𝑓 nor the integral’s bearing owns this gap. Preserve explicit positive and negative spacing. Test an unrelated operator as a control.
 
 Compare the stock OTF with the version using the setup. From `samples/`, the following lines go after loading `unicode-math`. Remove the `RawFeature` option for the ordinary design. Keep the font and helper from the same build. The helper assumes Intreccio Math is family 0.
 
 ```tex
-\input{IntreccioMath-Setup.tex}
+\usepackage[manual]{intreccio}
 \setmathfont[Path=../build/otf/,RawFeature={+ss07}]{IntreccioMath-Regular.otf}
 ```
 
-To isolate a behavior, define the relevant switch **before** the input line. `\def\IntreccioSkipIntegralSpacing{}` suppresses the integrand adjustment alone. `\def\IntreccioSkipAccentSpacing{}` disables the entire clearance callback, including the integral adjustment. Compare a wide accent with an upper script and a contour integral with a lower limit. The base letter’s corners cannot describe every accent above it.
+To isolate a behavior, define the relevant switch **before** loading the package. `\def\IntreccioSkipIntegralSpacing{}` suppresses the integrand adjustment alone. `\def\IntreccioSkipAccentSpacing{}` disables the entire clearance callback, including the integral adjustment. Compare a wide accent with an upper script and a contour integral with a lower limit. The base letter’s corners cannot describe every accent above it.
 
 ### Delimiters, radicals and long bars
 

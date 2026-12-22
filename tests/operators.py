@@ -107,7 +107,7 @@ def run(tmp, rows, engine, font, points, setup, alternate, alphabet=None):
         print(r"\documentclass[10pt]{article}", file=out)
         print(r"\usepackage{amsmath,unicode-math}", file=out)
         if setup:
-            print(r"\input{IntreccioMath-Setup.tex}", file=out)
+            print(r"\usepackage[manual]{intreccio}", file=out)
         print(r"\setmathfont[Path=./" + features + "]{IntreccioMath-Regular.otf}", file=out)
         print(r"\tracinglostchars=3\begin{document}", file=out)
         print(r'\directlua{outfile="batch0.csv" dofile("measure.lua")}', file=out)
@@ -147,7 +147,7 @@ def main():
                         f"-DINTRECCIO_EM_SP={round(65536 * args.points)}",
                         str(HERE / "mathdist.cpp"), "-o", str(engine)], check=True)
         shutil.copy2(HERE / "measure.lua", tmp)
-        shutil.copy2(args.release / "samples/IntreccioMath-Setup.tex", tmp)
+        shutil.copy2(args.release / "samples/intreccio.sty", tmp)
         source = args.release / "build/otf/IntreccioMath-Regular.otf"
         shutil.copy2(source, tmp)
         with TTFont(source) as font:

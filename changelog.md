@@ -39,7 +39,7 @@
 ### Integrals and mathematical spacing
 
 - Rebalanced the sidebearings of 76 integral and sum-integral forms. The ordinary display integral now advances 898 units, down from 982. The inline integral advances 626 units, down from 690. Adjusted 74 italic corrections to place limits and keep narrow indices clear of the following delimiter.
-- Added an optional LuaLaTeX adjustment for the space before an integrand. Load `IntreccioMath-Setup.tex` after `unicode-math` and before `\setmathfont`. It takes account of the limits and the following term. Explicit spacing remains under the author's control.
+- Added an optional LuaLaTeX adjustment for the space before an integrand. It takes account of the limits and the following term. Explicit spacing remains under the author's control.
 - Set the differentials on page 38 and in related examples with `\mkern1.5mu`. The ordinary `\,` still has its usual width.
 - Opened close pairs of mathematical letters and digits, including Greek capitals, bold italics and mixed alphabets. Included alternate lookup keys for LuaLaTeX at script sizes. Preserved the drawings, character repertoire and glyph order of all five fonts and the spacing of the four text faces.
 - Added `tests/integrands.py` for integral spacing and manual overrides. The fonts-only package includes the optional setup beside the OTFs.

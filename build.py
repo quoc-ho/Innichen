@@ -51,13 +51,22 @@ def build(destination, jobs=2, web=False):
         target.mkdir(parents=True, exist_ok=True)
         for file in [*(desktop / n for n in names), ROOT / "OFL.txt"]:
             install_file(file, target / file.name)
-        for name in ("IntreccioMath-Setup.tex", "Intreccio-Paper.tex"):
-            install_file(ROOT / "samples" / name, target / name)
+        samples = ROOT / "samples"
+        install_file(samples / "intreccio.sty", target / "intreccio.sty")
+        tex_sample = destination / "samples/tex"
+        tex_sample.mkdir(parents=True, exist_ok=True)
+        install_file(samples / "Intreccio-Paper.tex", tex_sample / "Intreccio-Paper.tex")
         if web:
             folder = destination / "web"
             folder.mkdir(parents=True, exist_ok=True)
             for file in [*(stage / "Web").iterdir(), ROOT / "OFL.txt"]:
                 install_file(file, folder / file.name)
+            web_sample = destination / "samples/web"
+            web_sample.mkdir(parents=True, exist_ok=True)
+            html = (samples / "Intreccio.html").read_text(encoding="utf-8")
+            (web_sample / "Intreccio.html").write_text(
+                html.replace("../build/web/", "../../web/"), encoding="utf-8"
+            )
         print("Five OpenType fonts written to", target)
 
 
@@ -67,7 +76,7 @@ if __name__ == "__main__":
         "--out",
         type=Path,
         default=ROOT / "build",
-        help="Parent of otf/ and optional web/",
+        help="Parent of otf/, samples/ and optional web/",
     )
     parser.add_argument(
         "--jobs", type=int, default=2, help="Number of parallel text compiler processes"
@@ -75,7 +84,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--web",
         action="store_true",
-        help="Also build the four text WOFF2 files and CSS",
+        help="Also build the four text WOFF2 files, CSS and web sample",
     )
     args = parser.parse_args()
     if args.jobs < 1:

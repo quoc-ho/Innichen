@@ -9,7 +9,7 @@ Intreccio is a serif typeface for books and scholarly papers. Intreccio Math is 
 - Regular, italic, bold and bold italic in OTF and WOFF2
 - Latin, Vietnamese and Modern Greek, with small caps and ligatures
 - Mathematical alphabets, scalable delimiters and large operators
-- [LuaLaTeX setup](samples/IntreccioMath-Setup.tex) and [example paper](samples/Intreccio-Paper.tex) included in the font ZIP
+- [LuaLaTeX package](samples/intreccio.sty), [example paper](samples/Intreccio-Paper.tex) and [web sample](samples/Intreccio.html) included in the font ZIP
 
 ## OpenType features
 
@@ -32,6 +32,39 @@ Intreccio is a serif typeface for books and scholarly papers. Intreccio Math is 
 | Bold Italic | `Intreccio-BoldItalic.otf` | 2,080 |
 | Math | `IntreccioMath-Regular.otf` | 8,222 |
 | **Total** | | **16,620** |
+
+## LuaLaTeX with TeX Live
+
+After extracting the font ZIP, run `lualatex Intreccio-Paper.tex` in `samples/tex/` or open `samples/web/Intreccio.html` in a browser. Neither example requires installation.
+
+To use Intreccio in any document, install the package and fonts in your personal TeX tree. Run these commands from the extracted `otf/` folder.
+
+```sh
+tree="$(kpsewhich -var-value=TEXMFHOME)"
+mkdir -p "$tree/tex/latex/intreccio" "$tree/fonts/opentype/intreccio"
+cp intreccio.sty "$tree/tex/latex/intreccio/"
+cp Intreccio*.otf "$tree/fonts/opentype/intreccio/"
+luaotfload-tool --update
+```
+
+Add this line to your preamble and compile with LuaLaTeX.
+
+```tex
+\usepackage{intreccio}
+```
+
+### Package options
+
+By default, `intreccio` selects both text and math fonts. Use `\usepackage[manual]{intreccio}` to select them yourself with `\setmainfont` and `\setmathfont` while keeping the math adjustments.
+
+For finer control, place any of these definitions **before** `\usepackage{intreccio}`.
+
+| Definition | Effect |
+|---|---|
+| `\def\IntreccioFontPath{./fonts/}` | Load the OTF files from this folder in automatic mode. Keep the trailing slash. |
+| `\def\IntreccioSkipIntegralSpacing{}` | Keep TeX’s default spacing between integrals and integrands. |
+| `\def\IntreccioSkipAccentSpacing{}` | Disable the extra clearance checks for accents and scripts, including the integral spacing adjustment. |
+| `\def\IntreccioSkipTallSigns{}` | Keep very tall radicals and bars as font glyphs instead of drawing them as PDF paths. |
 
 ## Credits
 
