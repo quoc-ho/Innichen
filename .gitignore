@@ -1,3 +1,8 @@
+# Generated fonts and documents
+*.pdf
+*.otf
+*.woff2
+
 # Created by https://www.toptal.com/developers/gitignore/api/macos,linux,windows,python,jspm
 # Edit at https://www.toptal.com/developers/gitignore?templates=macos,linux,windows,python,jspm
 

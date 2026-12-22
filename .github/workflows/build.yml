@@ -1,0 +1,80 @@
+name: Build and release Intreccio
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            samples
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install font build dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Build and verify desktop and web fonts
+        run: |
+          python build.py --web
+          python src/verify.py
+
+      - name: Typeset specimen and glyph sheet
+        run: |
+          docker run --rm -i \
+            -v "$GITHUB_WORKSPACE/build/otf:/work/build/otf:ro" \
+            -v "$GITHUB_WORKSPACE/samples:/work/samples" \
+            -w /work/samples --entrypoint /bin/sh \
+            phuquocvn/texlive:2026 -es <<'TEX'
+          for document in Intreccio-Specimen Intreccio-Glyphs; do
+            for pass in 1 2; do
+              lualatex -interaction=nonstopmode -halt-on-error -file-line-error "$document.tex"
+            done
+          done
+          TEX
+
+      - name: Package fonts and PDFs
+        run: |
+          mkdir dist
+          python -m zipfile -c dist/Intreccio-Fonts.zip build/otf build/web
+          cp samples/Intreccio-Specimen.pdf samples/Intreccio-Glyphs.pdf dist/
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Intreccio
+          path: dist/
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: Intreccio
+          path: dist
+
+      - name: Publish tagged build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --generate-notes
+          fi

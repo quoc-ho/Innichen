@@ -28,7 +28,7 @@ For a standing instruction, add one line to the project’s existing `AGENTS.md`
 | A defect at small sizes | [Hints and rendering](#hints-and-rendering) | 5, 12, 26 and 41 at their intended sizes |
 | A local build, review or release | [Build and verification](#build-and-verification) | [Test guide](../tests/readme.md) and [release history](../changelog.md) |
 
-Use the [specimen](../Intreccio-Specimen.pdf) to judge a design in use. Use the [glyph book](../Intreccio-Glyphs.pdf) to identify a glyph ID, alternate or component. Use the [interactive specimen](../samples/Intreccio.html) to isolate text features. A glyph chart cannot tell you whether a paragraph reads well. When the guide is downloaded on its own, put it back under `src/` so that these links resolve.
+Use the [specimen](https://github.com/quoc-ho/Intreccio/releases/latest/download/Intreccio-Specimen.pdf) to judge a design in use. Use the [glyph book](https://github.com/quoc-ho/Intreccio/releases/latest/download/Intreccio-Glyphs.pdf) to identify a glyph ID, alternate or component. Use the [interactive specimen](../samples/Intreccio.html) to isolate text features. A glyph chart cannot tell you whether a paragraph reads well. When the guide is downloaded on its own, put it back under `src/` so that these links resolve.
 
 ### What to preserve
 
