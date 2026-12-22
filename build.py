@@ -51,6 +51,8 @@ def build(destination, jobs=2, web=False):
         target.mkdir(parents=True, exist_ok=True)
         for file in [*(desktop / n for n in names), ROOT / "OFL.txt"]:
             install_file(file, target / file.name)
+        for name in ("IntreccioMath-Setup.tex", "Intreccio-Paper.tex"):
+            install_file(ROOT / "samples" / name, target / name)
         if web:
             folder = destination / "web"
             folder.mkdir(parents=True, exist_ok=True)

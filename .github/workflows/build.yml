@@ -30,13 +30,17 @@ jobs:
           python build.py --web
           python src/verify.py
 
-      - name: Typeset specimen and glyph sheet
+      - name: Typeset example paper, specimen and glyph sheet
         run: |
           docker run --rm -i \
             -v "$GITHUB_WORKSPACE/build/otf:/work/build/otf:ro" \
             -v "$GITHUB_WORKSPACE/samples:/work/samples" \
             -w /work/samples --entrypoint /bin/sh \
             phuquocvn/texlive:2026 -es <<'TEX'
+          # Compile beside the packaged fonts without adding TeX output to the ZIP.
+          cp -R /work/build/otf /tmp/paper
+          (cd /tmp/paper && lualatex -interaction=nonstopmode -halt-on-error -file-line-error Intreccio-Paper.tex)
+
           for document in Intreccio-Specimen Intreccio-Glyphs; do
             for pass in 1 2; do
               lualatex -interaction=nonstopmode -halt-on-error -file-line-error "$document.tex"

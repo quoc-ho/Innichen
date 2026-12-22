@@ -53,6 +53,14 @@ For Vietnamese paragraphs with stacked accents, try a line height of 1.4 em (10-
 
 ## LuaLaTeX
 
+The [font ZIP](https://github.com/quoc-ho/Intreccio/releases/latest/download/Intreccio-Fonts.zip) includes a [one-page paper](samples/Intreccio-Paper.tex) with an abstract, a theorem and a proof. Run the following command inside the extracted `otf/` directory or in `build/otf/` after a source build.
+
+```sh
+lualatex Intreccio-Paper.tex
+```
+
+The example loads the fonts and `IntreccioMath-Setup.tex` from the same directory. No system font installation is needed.
+
 Use `\symfrak{p}` for a Fraktur letter in mathematics. In `$A_{\symfrak{p}}$` and `$M_{A_{\symfrak{p}}}$` the math engine selects smaller designs automatically through the `ssty` feature. [Page 41](https://github.com/quoc-ho/Intreccio/releases/latest/download/Intreccio-Specimen.pdf#page=41) shows the three sizes together.
 
 For a quick test without installing the fonts, open [the Hecke algebra example](samples/Intreccio-Hecke.tex). The following preamble works from the `samples` directory.
@@ -114,7 +122,7 @@ python build.py --web
 python src/verify.py
 ```
 
-Use `python build.py` for the desktop fonts alone. To write both formats to a different directory, run `python build.py --web --out dist --jobs 4`. This compiles the four text faces in parallel. See the [editing guide](src/DESIGN.md) for the master formats.
+Use `python build.py` for the desktop fonts, LuaLaTeX setup and example without the web fonts. To write both formats to a different directory, run `python build.py --web --out dist --jobs 4`. This compiles the four text faces in parallel. See the [editing guide](src/DESIGN.md) for the master formats.
 
 ## Origins and license
 

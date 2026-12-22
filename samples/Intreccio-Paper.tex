@@ -1,0 +1,45 @@
+% Run lualatex Intreccio-Paper.tex in the extracted otf/ directory.
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,unicode-math}
+
+\setmainfont{Intreccio}[
+  Path=./, Extension=.otf, UprightFont=*-Regular, ItalicFont=*-Italic,
+  BoldFont=*-Bold, BoldItalicFont=*-BoldItalic, Renderer=HarfBuzz]
+\input{IntreccioMath-Setup.tex}
+\setmathfont[Path=./]{IntreccioMath-Regular.otf}
+
+\newtheorem{theorem}{Theorem}
+\title{The best constant approximation}
+\author{A. Rivera}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the mean gives the best constant fit in the least squares sense.
+\end{abstract}
+
+\section{The error identity}
+Let $f\colon [0,1]\to\mathbb{R}$ be continuous. For a constant
+$c\in\mathbb{R}$, define the squared error by
+\[
+  E(c)=\int_0^1 \bigl(f(x)-c\bigr)^2\,dx.
+\]
+
+\begin{theorem}
+The mean $\mu=\int_0^1 f(x)\,dx$ is the unique minimizer of $E$.
+\end{theorem}
+
+\begin{proof}
+Write $f(x)-c=(f(x)-\mu)+(\mu-c)$. Expanding the square gives
+\begin{align*}
+  E(c) &= E(\mu)+2(\mu-c)\int_0^1 \bigl(f(x)-\mu\bigr)\,dx+(\mu-c)^2 \\
+       &= E(\mu)+(\mu-c)^2,
+\end{align*}
+since the centered function has mean zero. Thus $E(c)\ge E(\mu)$,
+with equality precisely when $c=\mu$.
+\end{proof}
+
+For example, the best constant approximation to $f(x)=x^2$ is
+$1/3$, and the minimum squared error is $1/5-1/9=4/45$.
+\end{document}
