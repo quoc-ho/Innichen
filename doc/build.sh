@@ -7,7 +7,7 @@ trap 'rm -rf "$work"' EXIT
 cp build/otf/*.otf build/otf/intreccio.sty doc/intreccio.tex "$work/"
 (
     cd "$work"
-    for mode in plain nofit default; do
+    for mode in plain nofit nosub default; do
         lualatex -interaction=nonstopmode -halt-on-error -file-line-error \
             -jobname="$mode" "\\def\\panels{}\\def\\mode$mode{}\\input{intreccio.tex}"
     done

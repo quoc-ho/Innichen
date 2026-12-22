@@ -13,6 +13,7 @@ python -m pip install numpy shapely freetype-py
 python tests/coverage.py
 python tests/greek.py .
 python tests/optics.py .
+python tests/subscripts.py .
 python tests/math_test.py . --suite quick --jobs 1
 python tests/math_test.py . --suite quick --jobs 1 --points 14.4
 python tests/math_test.py . --suite quick --jobs 1 --points 17.28

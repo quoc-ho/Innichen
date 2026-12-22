@@ -173,7 +173,9 @@ local function scan(n, x, y, marks, depth)
   for q in node.traverse(n.list) do
     local t = q.id
     if t == G then
+      local count = #marks
       measure(q,x,y,marks,top)
+      if marks.strict and #marks == count then marks.skip = true end
       x = x+q.width
     elseif t == H or t == V then
       if vert then
@@ -185,6 +187,7 @@ local function scan(n, x, y, marks, depth)
         x = x+q.width
       end
     elseif t == node.id("kern") then
+      if marks.strict and q.subtype ~= 0 then marks.skip = true end
       if vert then y=y-q.kern else x=x+q.kern end
     else
       marks.skip = true
@@ -369,6 +372,60 @@ local function integral(n)
   local d = clearance(m,true)
   if d > 0 then return spread(sc,lower,d) end
 end
+-- Fit ordinary variable indices after TeX has chosen their size and shift.
+-- A sloping y has more room beside j than beside b. Use the whole
+-- subscript, including nested scripts, and leave close pairs alone.
+local skip_lower = token.is_defined("IntreccioSkipSubscriptSpacing")
+local function variable(c)
+  return (c >= 48 and c <= 57) or (c >= 65 and c <= 90)
+      or (c >= 97 and c <= 122) or (c >= 0x391 and c <= 0x3ff)
+      or (c >= 0x1D400 and c <= 0x1D7FF) or (c >= 0x2102 and c <= 0x2149)
+end
+local function fit_lower(box)
+  local lower = paired(box) and node.tail(box.list) or box
+  if not (lower and lower.id == H and lower.subtype == 22) then return end
+  local base, kern = box.prev, 0
+  if base and base.id == K and base.subtype == 0 then
+    kern, base = base.kern, base.prev
+  end
+  if not (base and base.id == G and variable(base.char)) then return end
+  local index = lower.list
+  if not (index and index.id == G and variable(index.char)) then return end
+  local glyph = atom(base)[1]
+  if not glyph then return end
+  local em = glyph[5]
+  local x = base.width+kern
+  local origin = x + (lower == box and 0 or lower.shift)
+  -- Probe up to 0.165 em inward. Keep the end of the first letter near
+  -- the base's advance, even in the deep white space under T or V.
+  local budget = min(.165*em,origin+index.width-base.width+.12*em)
+  if budget <= 0 then return end
+  local marks = {strict=true}
+  scan(lower,origin-budget,-box.shift,marks,0)
+  if marks.skip or not marks[1] or marks[1][5]>em then return end
+  -- Keep 0.135 of the index em clear, plus 30% of any extra room.
+  local pad = .135*marks[1][5]
+  local room = budget
+  for _,mark in ipairs(marks) do
+    room = min(room,budget-required(glyph,mark,pad))
+    if room <= 0 then return end
+  end
+  local shift = floor(.70*room)
+  if shift == 0 then return end
+  -- A wide base can overhang the index. Reserve its right edge and a
+  -- script space for the next atom, without widening the original box.
+  local reserve = min(box.width, ceil(max(base.width,glyph[3])+.05*em-x))
+  if lower == box then
+    local k = node.new("kern",0) -- automatic, including in a nested index
+    k.kern = -shift
+    lower.list = node.insert_before(lower.list,index,k)
+    lower.width = max(reserve,lower.width-shift)
+  else
+    local upper = box.list
+    lower.shift = lower.shift-shift
+    box.width = max(reserve,upper.width+upper.shift,lower.width+lower.shift)
+  end
+end
 local function script_space(head,depth)
   if depth > 12 then return 0 end
   local growth = 0
@@ -396,6 +453,7 @@ local function script_space(head,depth)
       elseif n.subtype == 21 or n.subtype == 22 then
         n.width = n.width + script_space(n.list,depth+1)
       end
+      if not skip_lower then fit_lower(n) end
       growth = growth + n.width-was
     end
   end

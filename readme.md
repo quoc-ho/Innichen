@@ -93,7 +93,8 @@ For finer control, place any of these definitions **before** `\usepackage{intrec
 |---|---|
 | `\def\IntreccioFontPath{./fonts/}` | Load the OTF files from this folder in automatic mode. Keep the trailing slash. |
 | `\def\IntreccioSkipIntegralSpacing{}` | Keep TeX’s default spacing between integrals and integrands. |
-| `\def\IntreccioSkipAccentSpacing{}` | Disable the extra clearance checks for accents and scripts, including the integral spacing adjustment. |
+| `\def\IntreccioSkipSubscriptSpacing{}` | Keep the font’s original subscript spacing, including loose pairs such as `\mathbf{y}_j`. |
+| `\def\IntreccioSkipAccentSpacing{}` | Disable the entire spacing pass for accents, scripts and integrals. |
 | `\def\IntreccioSkipTallSigns{}` | Keep very tall radicals and bars as font glyphs instead of drawing them as PDF paths. |
 
 ## Credits

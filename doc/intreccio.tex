@@ -1,5 +1,5 @@
 % From the repository root: python build.py --web && sh doc/build.sh
-% The helper compiles the same comparison plates under three preambles.
+% The helper compiles the same comparison plates under four preambles.
 \documentclass[10pt]{article}
 \usepackage{geometry,graphicx,xcolor,amsmath}
 \ifdefined\modeplain
@@ -8,6 +8,7 @@
     ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,Renderer=HarfBuzz]
   \setmathfont[Path=./]{IntreccioMath-Regular.otf}
 \else
+  \ifdefined\modenosub\def\IntreccioSkipSubscriptSpacing{}\fi
   \ifdefined\modenofit\def\IntreccioSkipIntegralSpacing{}\fi
   \usepackage{intreccio}
 \fi
@@ -25,6 +26,7 @@
   \plate{\widehat f_k^W\quad\widehat f_i^V}
   \plate{\int_a^b f(t)\,dt}
   \plate{\oint_{C_r}f(z)\,dz}
+  \plate{\mathbf{y}_j\quad\mathbb{y}_j\quad\mathbf{x}_i}
   \def\finishpanels{\end{document}}
   \expandafter\finishpanels
 \fi
@@ -216,13 +218,12 @@ Each pair uses identical fonts, input and magnification in separate runs.
 \subhead{Bold variables}
 \verb|\mathbf{x}_i+\mathbf{y}_j|
 \pair{unicode-math alone}{plain}{1}
-The left example uses bold text. With \verb|\unimathsetup{mathbf=sym}|,
-the package draws \verb|\mathbf| from the math font, including its spacing
-beside scripts.
+With \verb|\unimathsetup{mathbf=sym}|, bold variables use the math font.
+The package tucks $j$ closer to $\mathbf y$ while leaving $\mathbf{x}_i$ alone.
+See page 6 for the same fonts with only subscript fitting switched off.
 \par\smallskip
-The package maps named bold sans-serif Greek symbols such as
-\verb|\mbfitsansAlpha| ($\mbfitsansAlpha$) and
-\verb|\mbfitsansvarphi| ($\mbfitsansvarphi$) directly to Unicode in family 0.
+Named Greek symbols such as \verb|\mbfitsansAlpha| ($\mbfitsansAlpha$) and
+\verb|\mbfitsansvarphi| ($\mbfitsansvarphi$) use their Unicode values in family 0.
 Plain $\alpha$ and $\varphi$ keep their usual style.
 \subhead{Clearance beside a wide accent}
 \verb|\widehat f_k^W \quad \widehat f_i^V|
@@ -236,9 +237,9 @@ Unlike the fixed-width sign, \verb|\annuity{n+1}| spans the entire term.
 The rule thickness and gap follow the current math style.\par
 \smallskip\centerline{$\annuity{n}\qquad \annuity{n+1}\qquad
   \annuity{2n+k}\qquad a_{\annuity{n+1}}$}
-\note{To disable the entire spacing pass, define
-\texttt{\string\def\string\IntreccioSkipAccentSpacing\{\}} before loading
-the package. This also disables the integral adjustment on the next page.}
+\note{Before loading the package, use
+\texttt{\string\def\string\IntreccioSkipSubscriptSpacing\{\}} to keep the original
+subscript spacing or \texttt{\string\def\string\IntreccioSkipAccentSpacing\{\}} to skip the entire spacing pass.}
 \newpage
 
 \heading{5}{Integrals and tall signs}
@@ -278,6 +279,145 @@ To retain font glyphs, put
 before the package line. This switch is independent of spacing.
 \end{minipage}
 \note{For a controlled comparison, change one switch at a time and recompile.
-The three switches test whether a command exists, so remove the definition
+The switches test whether a command exists, so remove the definition
 to restore the default. Defining it as \texttt{false} still disables the adjustment.}
+\newpage
+
+\heading{6}{How subscripts are fitted}
+The \tagname{post\_mlist\_to\_hlist\_filter} callback runs after LuaTeX has
+used the font’s MATH table to size and place scripts. The package
+receives a list of positioned glyphs, boxes and spaces. It can now
+measure which part of the $j$ faces the slope of the $\mathbf y$.
+
+\subhead{Same glyphs, different positions}
+\verb|\mathbf{y}_j \quad \mathbb{y}_j \quad \mathbf{x}_i|
+\pair{subscript fitting off}{nosub}{5}
+Both columns use the package. On the left,
+\verb|\IntreccioSkipSubscriptSpacing| is defined. Compare the dot of
+each $j$ with the arm of its $y$. The $i$ beside $\mathbf x$ already
+sits close to the foot of the letter.
+
+\subhead{Measuring the available space}
+The package uses the glyph ID that LuaTeX selected. A script can keep
+the same Unicode value while using a different drawing. The code first
+checks the ink bounds, then compares the outlines where the bounds
+come close. It divides each outline into horizontal strips five design
+units high and saves the left and right edges for reuse.
+\par\medskip
+The test includes nearby strips at different heights. For a desired
+clearance $r$ and a vertical separation $v<r$, the required horizontal
+gap is $\sqrt{r^2-v^2}$. This lets sloping edges approach without
+crowding a nearby dot or serif. If the outline is unavailable, the
+code falls back to the bounding box.
+
+\subhead{A 10-point example}
+For a variable or digit, the package tries moving the index left by at most $0.165$ of
+the base em. It checks the whole index, including nested scripts, with
+a target clearance of $0.135$ of the first index glyph’s em. For a
+7-point index, that target is $0.945$\,pt. The closest constraint wins.
+\par\medskip
+For $\mathbf y_j$ the full trial fits. The package uses 70\% of the
+available move, so the $j$ moves left by $0.70\times1.65=1.155$\,pt.
+The baseline stays fixed. For $\mathbf{x}_i$ there is no spare room,
+so the package leaves the original placement intact.
+\note{The target limits inward movement. An existing smaller gap does not
+trigger an outward move. To check the effect on your own formula, put
+\texttt{\string\def\string\IntreccioSkipSubscriptSpacing\{\}} before loading the package.}
+
+\newpage
+\heading{7}{Spacing around an integral}
+Two distances matter in $\oint_{C_r} f(z)\,dz$. The lower limit needs
+room beside the loop, and the first letter of the integrand needs room
+beside both the sign and its limits. LuaTeX sets the initial positions.
+The package checks these distances in that order.
+
+\subhead{First, protect the lower limit}
+\centerline{\large$\displaystyle
+  \oint\nolimits_V\omega \qquad
+  \oint\nolimits_V^{i_j}\omega \qquad
+  \oint\limits_V^{i_j}\omega$}
+\par\medskip
+A deep upper index can push the lower index down until it faces the
+loop. When side limits share a box after a negative italic correction,
+the package compares the lower script with the integral outline.
+If necessary it moves that script right and widens the shared box.
+The upper limit stays in place. Stacked limits in the third example
+have a different structure and bypass this side-limit check.
+
+\subhead{Then, fit the first term}
+The code recognizes the integral by its glyph ID, following the font’s
+size variants. It looks for the automatic thin space after the operator
+and its limits in the outer formula. This space must be fixed at
+$3$\,mu, or one sixth of the operator em, with no stretch or shrink.
+\par\medskip
+For an ordinary letter, the trial move depends on the height and kind
+of integral and how far its limits extend. The code includes nearby
+scripts on the first term. For a box such as a fraction, the trial
+move is at most $0.092$\,em. The outline check uses different clearance
+targets for each boundary.
+\par\vskip 7pt
+{\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+\caps{boundary} & \caps{operator em}\\
+Integral stroke facing an unboxed term & 0.115\\
+Limit facing an unboxed term & 0.096\\
+Sign or limit facing a boxed term & 0.065\\
+\end{tabular*}\par}
+\par\medskip
+A fraction bar counts as ink. For a boxed term, such as a fraction,
+a gap below $0.042$\,em can cause the package to add space instead. The code rejects
+outward corrections of $0.33$\,em or more. When the next box cannot
+be measured, its near edge provides a conservative boundary.
+
+\note{\texttt{\string\IntreccioSkipIntegralSpacing} disables the integrand adjustment
+only. The side-limit check still runs. An explicit space such as
+\texttt{\string\,} between the operator and the term bypasses the automatic
+adjustment. A separate space before the differential is yours to set.}
+
+\newpage
+\heading{8}{Inside the package}
+\subhead{Scripts, accents and neighboring letters}
+The spacing function works from inner scripts outward. For a single
+lower index it inserts a negative kern at the start of the index box.
+For paired scripts it shifts only the lower box. Under a wide letter
+such as $V$, it limits the move by the first index glyph’s advance.
+It also reserves the base’s right edge plus $0.05$\,em for the next
+symbol, up to the original box width.
+\par\medskip
+For $\widehat f_k^W$, the package compares the hat with the upper
+script and moves the script right if needed. This check and the
+integral side-limit check on page 7 use a clearance of $0.040$ of the
+smaller em. The final pass checks adjacent atoms such as
+$\widehat{f}\widehat{f}$. Where an accent overlaps its neighbor in
+height, the code tests their bounding boxes with a margin of
+$0.018$ of the smaller em. Explicit spacing breaks this comparison.
+
+\subhead{Alphabets and the annuity mark}
+The package asks \texttt{unicode-math} to take \verb|\mathbf| from the
+symbol alphabet. At the start of the document, \verb|\Umathchar| binds
+selected bold sans-serif Greek commands to code points in math family~0.
+This keeps distinct forms such as
+$\mbfitsansphi$ and $\mbfitsansvarphi$.
+\par\medskip
+For \verb|\annuity{n+1}|, \verb|\mathpalette| passes the current math
+style to a helper. The helper measures the argument, takes the overbar
+thickness and vertical gap from the math font, and builds the top and
+right rules around the box. The result behaves as one ordinary math
+atom, even inside a subscript such as $a_{\annuity{n+1}}$.
+
+\subhead{Rendering the finished page}
+The \texttt{luaotfload.patch\_font} callback locates the current file
+when LuaOTFLoad loads Intreccio Math. This lets the outline reader find the correct drawing
+even if the font cache refers to an older directory.
+\par\medskip
+At \texttt{shipout/before}, the PDF hook visits the finished page boxes.
+For an eligible radical, single bar or double bar at least six em tall,
+it converts the font’s contours to PDF paths. A replacement box keeps
+the original width, height and depth. The hook supplies Unicode
+\texttt{ActualText} for complete signs and leaves radical construction
+pieces untagged so they do not contribute extra root symbols.
+\note{The package reads the switches at load time.
+\texttt{\string\IntreccioSkipAccentSpacing} prevents registration of the full math
+spacing callback. The PDF hook has its own switch,
+\texttt{\string\IntreccioSkipTallSigns}. Neither switch changes the font files.}
 \end{document}
