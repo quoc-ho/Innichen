@@ -20,12 +20,12 @@ For a standing instruction, add one line to the project’s existing `AGENTS.md`
 | If the task concerns | Read first | Start the proof here |
 |---|---|---|
 | A comparison with another typeface | [Studying a reference](#studying-a-reference) | Match the word, size and setting before drawing |
-| A shared stroke, serif or kink | [Source map](#source-map) and [Drawing the family](#drawing-the-family) | Specimen 3–7 and 35 |
-| A loose word, ligature or apostrophe | [Text spacing](#text-spacing) | 6, 12 and 40 |
-| An accent or Greek character | [Languages and marks](#languages-and-marks) | 9–11 and 39 |
-| An absent symbol, alphabet or script | [Mathematics](#mathematics) | 18–22, 27, 35–36 and 41 |
-| An integral, radical or delimiter | [Operators and assemblies](#operators-and-assemblies) | 14, 23, 30, 34 and 37–38 |
-| A defect at small sizes | [Hints and rendering](#hints-and-rendering) | 5, 12, 26 and 41 at their intended sizes |
+| A shared stroke, serif or kink | [Source map](#source-map) and [Drawing the family](#drawing-the-family) | Specimen 3–7 and 13 |
+| A loose word, ligature or apostrophe | [Text spacing](#text-spacing) | 6–7 and 9 |
+| An accent or Greek character | [Languages and marks](#languages-and-marks) | 9–12 |
+| An absent symbol, alphabet or script | [Mathematics](#mathematics) | 12–18 |
+| An integral, radical or delimiter | [Operators and assemblies](#operators-and-assemblies) | 19–24 |
+| A defect at small sizes | [Hints and rendering](#hints-and-rendering) | 5–6 and 17–18 at their intended sizes |
 | A local build, review or release | [Build and verification](#build-and-verification) | [Test guide](../tests/readme.md) and [release history](../changelog.md) |
 
 Use the [specimen](https://github.com/quoc-ho/Intreccio/releases/latest/download/Intreccio-Specimen.pdf) to judge a design in use. Use the [glyph book](https://github.com/quoc-ho/Intreccio/releases/latest/download/Intreccio-Glyphs.pdf) to identify a glyph ID, alternate or component. Use the [interactive specimen](../samples/Intreccio.html) to isolate text features. A glyph chart cannot tell you whether a paragraph reads well. When the guide is downloaded on its own, put it back under `src/` so that these links resolve.
@@ -58,10 +58,10 @@ With Poppler installed, this example identifies embedded fonts and renders a pag
 
 ```sh
 proof=$(mktemp -d ../intreccio-proof.XXXXXX)
-pdffonts -f 38 -l 38 Intreccio-Specimen.pdf
+pdffonts -f 20 -l 20 Intreccio-Specimen.pdf
 for dpi in 96 384
 do
-  pdftoppm -f 38 -l 38 -singlefile -r "$dpi" -png Intreccio-Specimen.pdf "$proof/integrals-$dpi"
+  pdftoppm -f 20 -l 20 -singlefile -r "$dpi" -png Intreccio-Specimen.pdf "$proof/integrals-$dpi"
 done
 printf '%s\n' "$proof"
 ```
@@ -364,7 +364,7 @@ Set each sign in a formula, then beside its text relatives. Compare the dark str
 
 1. **Sign and limits.** In `glyphs.json` check the ink bounds and advance. In `italic.json` check the correction. The ordinary inline values are 626 and 242, display 898 and 432. The alternate display contour integral has correction 392. A larger correction can move a lower limit under a ring or arrow. Inspect both edges of that limit and the following delimiter. Compare `\oint_i\{x\}` and `\varointclockwise_i(x)`, wide and narrow lower limits, upper limits alone, both, `\limits` and `\nolimits`.
 2. **Operator to integrand.** Inspect the completed box and TeX’s automatic thin space. A lone lower limit can set the box width. The optional [LuaLaTeX package](../samples/intreccio.sty) considers the fixed automatic 3 mu glue in the outer list. It compares opposing ink in horizontal strips after limits are set. It can tighten a loose gap or open a crowded one. Keep the numerator, rule and denominator in the test. A short lower limit can hide a dangerous upper hook. Test `\int_{\prime}\frac1x` at 14.4 pt and `\int_{\prime}\frac{\mathbf{T}}x` at 20.74 pt with `ss07`. Compare roots and parenthesized terms before generalizing a fix to every box.
-3. **Integrand to differential.** In `\int_a^b f(t)\,dt` the author supplied `\,`. The more closely spaced example on page 38 uses `\mkern1.5mu` here. Neither the letter pair 𝑑𝑓 nor the integral’s bearing owns this gap. Preserve explicit positive and negative spacing. Test an unrelated operator as a control.
+3. **Integrand to differential.** In `\int_a^b f(t)\,dt` the author supplied `\,`. The more closely spaced example on page 20 uses `\mkern1.5mu` here. Neither the letter pair 𝑑𝑓 nor the integral’s bearing owns this gap. Preserve explicit positive and negative spacing. Test an unrelated operator as a control.
 
 Compare the stock OTF with the version using the setup. From `samples/`, the following lines go after loading `unicode-math`. Remove the `RawFeature` option for the ordinary design. Keep the font and helper from the same build. The helper assumes Intreccio Math is family 0.
 
