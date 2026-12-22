@@ -1,3 +1,4 @@
+% The differential uses a local 1.5 mu space. All other thin spaces keep their normal width.
 % Run lualatex Intreccio-Specimen.tex from samples/.
 \documentclass[11pt]{article}
 \usepackage[paperwidth=177mm,paperheight=239mm,left=18mm,right=18mm,top=15mm,bottom=15mm]{geometry}
@@ -35,7 +36,7 @@
 
 \usepackage[hidelinks,unicode,pdfdisplaydoctitle=true]{hyperref}
 \usepackage{bookmark}
-\hypersetup{pdftitle={Intreccio and Intreccio Math 1.3.1},pdfauthor={Quoc Ho},pdfproducer={LuaLaTeX},
+\hypersetup{pdftitle={Intreccio and Intreccio Math 1.4},pdfauthor={Quoc Ho},pdfproducer={LuaLaTeX},
   pdfsubject={A specimen of the text family and its mathematical companion}}
 \definecolor{cover}{HTML}{392033}
 \definecolor{gold}{HTML}{F3C88F}
@@ -68,7 +69,7 @@ remains, and the white birds that gather there seem to be standing on the sea.}
 
 \DeclareMathOperator{\len}{\ell}
 \begin{document}
-\bookmark[page=1,level=0]{Intreccio and Intreccio Math 1.3.1}
+\bookmark[page=1,level=0]{Intreccio and Intreccio Math 1.4}
 \bookmark[page=2,level=0]{Contents}
 \bookmark[page=3,level=0]{The text family}
 \bookmark[page=3,level=1]{Four voices}
@@ -109,9 +110,14 @@ remains, and the white birds that gather there seem to be standing on the sea.}
 \bookmark[page=34,level=1]{From fractions to tall arrays}
 \bookmark[page=35,level=1]{The text and the mathematics}
 \bookmark[page=36,level=1]{Script ell in text and mathematics}
+\bookmark[page=37,level=1]{Letters and operators}
+\bookmark[page=38,level=1]{The integral family}
+\bookmark[page=39,level=1]{Greek text and mathematical notation}
+\bookmark[page=40,level=1]{Across the water}
+\bookmark[page=41,level=1]{Localization at a prime}
 \pagecolor{cover}\color{paper}
 \fontsize{11}{15}\selectfont
-{\addfontfeatures{LetterSpace=9}\scshape a type specimen\hfill edition 1.3.1\par}
+{\addfontfeatures{LetterSpace=9}\scshape a type specimen\hfill edition 1.4\par}
 \vspace{9pt}{\color{sea}\hrule height .6pt}
 \vspace{52pt}
 {\fontsize{89}{104}\selectfont Intreccio\par}
@@ -133,7 +139,7 @@ remains, and the white birds that gather there seem to be standing on the sea.}
 \textpage{contents}{Intreccio \textit{\&} Intreccio Math}
 \tline{15}{20}{Two weights with companion italics and a matching mathematical alphabet. Select an entry to turn to its page.}
 \newpart{I \enspace The text family}
-{\fontsize{11.2}{21}\selectfont
+{\fontsize{11.2}{17.4}\selectfont
 \guide{3}{Four voices}{Regular, Italic, Bold and Bold Italic}
 \guide{4}{A river crossing}{Prose and a notebook entry}
 \guide{5}{Reading sizes}{From eight to eighteen points}
@@ -141,20 +147,24 @@ remains, and the white birds that gather there seem to be standing on the sea.}
 \guide{7}{The italic hand}{Capitals and the ampersand}
 \guide{8}{Numbers on the page}{Tables, dates and fractions}}
 \newpart{II \enspace Languages}
-{\fontsize{11.2}{21}\selectfont
+{\fontsize{11.2}{17.4}\selectfont
 \guide{9}{Vietnamese}{Vowels, horns and tone marks}
 \guide{10}{Latin alphabets}{Accents and punctuation}
 \guide{11}{Greek in equations}{The lowercase alphabet}
-\guide{12}{The italic line}{Rhythm and spacing}}
+\guide{12}{The italic line}{Rhythm and spacing}
+\guide{39}{Greek in text}{Words, accents and notation}
+\guide{40}{Across the water}{Italic and Bold Italic}}
 \newpart{III \enspace Mathematics}
-{\fontsize{11.2}{21}\selectfont
+{\fontsize{11.2}{16.8}\selectfont
 \guide{13}{A short proof}{Text, theorem and equation}
 \guide{14}{Mathematics in prose}{Integrals, flags and characters}
 \guide{18}{Alphabets}{Latin, Greek, script and more}
 \guide{22}{Mathematical setting}{Indices, accents and operators}
 \guide{28}{Extended examples}{Geometry, analysis and algebra}
 \guide{35}{Side by side}{The two families together}
-\guide{36}{Script ell}{Text styles and operators}}
+\guide{36}{Script ell}{Text styles and operators}
+\guide{37}{Large operators}{From sums to integrals}
+\guide{41}{Localization at a prime}{Fraktur in indices}}
 \vfill
 {\fontsize{9.5}{12.5}\selectfont\color{quiet}\raggedright Quoc Ho based Intreccio on ETbb and ET Bembo. Intreccio Math shares the text family’s letterforms\\
 and draws on Garamond-Math, Euler Math and STIX Two Math.\par}
@@ -224,9 +234,12 @@ had changed its course.\par
 The engraver worked there by the window, with a little square of glass to
 catch the afternoon light.}
 \newpart{standard ligatures}
-\tline{22}{31}{ff\quad fi\quad fl\quad ffi\quad ffl\quad Th}
+\tline{22}{31}{ff\quad fi\quad fl\quad ffi\quad ffl}
 \tline{21}{30}{ft\quad fk\quad fb\quad fh\quad fj\quad ffb\quad ffh\quad ffj\quad ffk\quad fft}
 \tline{21}{30}{\itshape ft\quad fk\quad fb\quad fh\quad fj\quad ffb\quad ffh\quad ffj\quad ffk\quad fft}
+\newpart{the joined capital and ascender}
+{\fontsize{28}{33}\selectfont
+\hbox to\linewidth{The\hfil\textit{The}\hfil\textbf{The}\hfil\textbf{\textit{The}}}}
 \newpart{the same words with ligatures off and on}
 \tline{18}{27}{\addfontfeatures{RawFeature=-liga}The office staff filled five flat files.}
 \tline{18}{27}{The office staff filled five flat files.}
@@ -342,8 +355,11 @@ stronie rzeki ujrzeliśmy światła domów i wieżę kościoła.}
 \newpage
 \textpage{the italic line}{Rhythm and spacing}
 \tagline{ovals and arches}
-\tline{34}{43}{\itshape A boat on the lagoon}
-\tline{34}{43}{\bfseries\itshape A boat on the lagoon}
+\tline{32}{39}{\itshape Almost home}
+\tline{32}{39}{\bfseries\itshape Almost home}
+\medskip
+\tline{19}{27}{\itshape os\quad om\quad top\qquad most\quad common\quad stop}
+\tline{19}{27}{\bfseries\itshape os\quad om\quad top\qquad most\quad common\quad stop}
 \newpart{close pairs}
 \tline{20}{29}{\itshape AVA\quad TA\quad VA\quad Wa\quad Yo\quad To\quad Ty\quad Ve}
 \tline{20}{29}{\itshape A valley in Wales.\quad York to Venice.}
@@ -355,7 +371,7 @@ stronie rzeki ujrzeliśmy światła domów i wieżę kościoła.}
 \tline{13}{18}{\itshape\textsizepassage}
 \newpart{a note in the margin}
 \tline{9}{12}{\itshape\textsizepassage}
-\textfoot{Intreccio\enspace ·\enspace Italic from nine to thirty-four points}
+\textfoot{Intreccio\enspace ·\enspace Italic from nine to thirty-two points}
 \newpage
 \textpage{theorem and proof}{Flags over a \textit{finite field}}
 \tagline{The simplest Hecke algebra}
@@ -397,12 +413,12 @@ The two eigenvalues therefore have multiplicities $1$ and $q$, respectively.
 \newpage
 \pagehead{analysis}{The beta integral}
 {\color{green}\fontsize{20}{24}\selectfont
-\showline{\Gamma(z)=\int_0^{\infty} t^{z-1}e^{-t}\,dt\qquad (\operatorname{Re} z>0)}}
+\showline{\Gamma(z)=\int_0^{\infty} t^{z-1}e^{-t}\mkern1.5mu dt\qquad (\operatorname{Re} z>0)}}
 \vfill
 \tagline{Euler’s identity}
 For $a,b>0$, integrate $x^{a-1}y^{b-1}e^{-(x+y)}$ over the positive quadrant. Evaluating the integral in two coordinate systems gives Euler’s identity
 \par\vspace{7pt}
-\showline{\int_0^1 t^{a-1}(1-t)^{b-1}\,dt
+\showline{\int_0^1 t^{a-1}(1-t)^{b-1}\mkern1.5mu dt
      = \frac{\Gamma(a)\,\Gamma(b)}{\Gamma(a+b)}.}
 \par\vspace{6pt}
 The substitution $x=rt$, $y=r(1-t)$ separates the radial integral from the one over $0<t<1$. Setting $a=b=\tfrac12$ gives
@@ -413,7 +429,7 @@ The substitution $x=rt$, $y=r(1-t)$ separates the radial integral from the one o
 \textit{At a fixed point $x$ of a smooth self-map $f$, the differential $d f_x$ acts on the tangent space $T_xM$.} Its eigenvalues $\lambda_1,\ldots,\lambda_n$ determine the characteristic polynomial
 \par\vspace{6pt}
 \showline{\det(tI-d f_x)=\prod_{i=1}^{n}(t-\lambda_i).}
-\foot{Intreccio 1.3.1\enspace ·\enspace LuaLaTeX with unicode-math}
+\foot{Intreccio 1.4\enspace ·\enspace LuaLaTeX with unicode-math}
 \newpage
 \pagehead{geometry}{Flags and convolution}
 Let $V$ be a vector space of dimension $n$ over $\symbf C$, let $G=\GL(V)$, and write $\mathcal B$ for its variety of complete flags. A point of $\mathcal B$ is a filtration
@@ -566,7 +582,7 @@ Take $G=\symbf Z/n\symbf Z$ and put $\zeta=e^{2\pi i/n}$. The characters $\chi_j
 {\fontsize{15}{21}\selectfont
 \showline{0\longrightarrow\mathcal I_Z\longrightarrow\mathcal O_X
 \longrightarrow i_*\mathcal O_Z\longrightarrow 0}}
-\foot{Euler Script\enspace ·\enspace Regular and bold\enspace ·\enspace Intreccio Math 1.3.1}
+\foot{Euler Script\enspace ·\enspace Regular and bold\enspace ·\enspace Intreccio Math 1.4}
 \newpage
 \pagehead{mathematical alphabets}{Fraktur}
 \tagline{regular}
@@ -599,7 +615,7 @@ Let $\symfrak p$ be a prime ideal of a commutative ring $A$.
 The residue field at $\symfrak p$ is
 $\kappa(\symfrak p)=A_{\symfrak p}/\symfrak p A_{\symfrak p}$.
 If $\symfrak m$ is maximal, then $\kappa(\symfrak m)\cong A/\symfrak m$.
-\foot{Fraktur\enspace ·\enspace Regular and bold\enspace ·\enspace Intreccio Math 1.3.1}
+\foot{Fraktur\enspace ·\enspace Regular and bold\enspace ·\enspace Intreccio Math 1.4}
 \newpage
 \pagehead{mathematical alphabets}{Double-struck}
 \tagline{capitals and lowercase}
@@ -669,7 +685,7 @@ The dual of a finite-dimensional representation $V$ is denoted by $V^*$. If $e_1
 \newpage
 \pagehead{structures}{Operators and delimiters}
 \tagline{the math axis}
-\showline{a+b\quad a-b\quad a\pm b\quad a\times b\quad a\div b\quad a\cdot b\quad a\circ b}
+\showline{a+b\quad a-b\quad a\pm b\quad a\mp b\quad a\times b\quad a\div b\quad a\cdot b\quad a\circ b}
 \par\vspace{7pt}
 \showline{x=y\quad x\neq y\quad x\sim y\quad x\simeq y\quad x\equiv y\quad x\approx y\quad x\le y\quad x\ge y}
 \par\vspace{7pt}
@@ -708,19 +724,19 @@ The partial sums $s_n(z)=\sum_{k=0}^{n}z^k/k!$ converge uniformly on compact sub
 If $f$ is holomorphic on a neighborhood of the closed disk $|z-a|\leq r$, the positively oriented boundary recovers all derivatives at its center.
 \par\vspace{6pt}
 \showline{f^{(m)}(a)=\frac{m!}{2\pi i}
-    \oint_{|z-a|=r}\frac{f(z)}{(z-a)^{m+1}}\,dz.}
+    \oint_{|z-a|=r}\frac{f(z)}{(z-a)^{m+1}}\mkern1.5mu dz.}
 \newpart{change of variables}
-For $a>0$, write $I(a)=\int_{-\infty}^{\infty}e^{-ax^2}\,dx$. Squaring and changing to polar coordinates gives
+For $a>0$, write $I(a)=\int_{-\infty}^{\infty}e^{-ax^2}\mkern1.5mu dx$. Squaring and changing to polar coordinates gives
 \begin{align*}
- I(a)^2&=\iint_{\symbf R^2}e^{-a(x^2+y^2)}\,dx\,dy\\
-       &=\int_0^{2\pi}\!\int_0^\infty e^{-ar^2}r\,dr\,d\theta
+ I(a)^2&=\iint_{\symbf R^2}e^{-a(x^2+y^2)}\mkern1.5mu dx\mkern1.5mu dy\\
+       &=\int_0^{2\pi}\!\int_0^\infty e^{-ar^2}r\mkern1.5mu dr\mkern1.5mu d\theta
          =\frac{\pi}{a}.
 \end{align*}
 \tagline{an identity in several variables}
 With outward unit normal $\symbf n$ on the smooth boundary of a bounded region $D\subset\symbf R^3$, the divergence theorem reads
 \par\vspace{8pt}
-\showline{\iiint_D\nabla\cdot\symbf F\,dV
-   =\oiint_{\partial D}\symbf F\cdot\symbf n\,dS.}
+\showline{\iiint_D\nabla\cdot\symbf F\mkern1.5mu dV
+   =\oiint_{\partial D}\symbf F\cdot\symbf n\mkern1.5mu dS.}
 \foot{Intreccio text and mathematics\enspace ·\enspace 11-point document class}
 \newpage
 \pagehead{construction}{Sets, logic and tensor products}
@@ -749,7 +765,7 @@ Let $V_1,\dots,V_n$ be finite-dimensional vector spaces over $k$. There is a nat
 {\fontsize{15}{19}\selectfont
 \showline{(V\otimes W)_n=\bigoplus_{p+q=n}V_p\otimes W_q\qquad
 \Lambda^\bullet V=\bigoplus_{r\geq0}\Lambda^r V}}
-\foot{Intreccio Math 1.3.1\enspace ·\enspace Operators at text and display sizes}
+\foot{Intreccio Math 1.4\enspace ·\enspace Operators at text and display sizes}
 \newpage
 \pagehead{reading sizes}{The same passage at four sizes}
 \newcommand{\trial}[2]{{\fontsize{#1}{#2}\selectfont
@@ -767,7 +783,7 @@ Let $k$ be a field of characteristic zero and let $V$ be a finite-dimensional $k
 \trial{12}{15.5}
 \newpart{fourteen point}
 \trial{14}{17.5}
-\foot{Intreccio 1.3.1 with Intreccio Math 1.3.1\enspace ·\enspace LuaLaTeX}
+\foot{Intreccio 1.4 with Intreccio Math 1.4\enspace ·\enspace LuaLaTeX}
 \newpage
 \pagehead{diacritics}{Marks and indices}
 \tagline{accented text and mathematics}
@@ -836,9 +852,9 @@ For $t>0$ and $x\in\symbf R$ define the $1$-periodic function
 \par\vspace{7pt}
 The Gaussian bound permits termwise integration. The substitution $u=x+m$ unfolds the integral over one period to an integral over the real line.
 \begin{align*}
- \widehat K_t(n)&=\int_0^1 K_t(x)e^{-2\pi inx}\,dx\\
+ \widehat K_t(n)&=\int_0^1 K_t(x)e^{-2\pi inx}\mkern1.5mu dx\\
  &=\frac1{\sqrt{4\pi t}}\int_{\symbf R}
-          e^{-u^2/(4t)}e^{-2\pi inu}\,du
+          e^{-u^2/(4t)}e^{-2\pi inu}\mkern1.5mu du
   = e^{-4\pi^2 n^2t}.
 \end{align*}
 \newpart{The heat equation}
@@ -904,7 +920,7 @@ For a finite-dimensional vector space $V$ of dimension $r$ the exterior algebra 
 \showline{\bigwedge\nolimits^{\bullet} V=\bigoplus_{j=0}^{r}\bigwedge\nolimits^j V,
 \qquad \sum_{j=0}^{r}\dim\!\left(\bigwedge\nolimits^j V\right)t^j=(1+t)^r.}
 \newpart{Side and centred limits}
-\showline{\int_0^1 x^n\,dx=\frac{1}{n+1}=\int\limits_0^1 x^n\,dx
+\showline{\int_0^1 x^n\mkern1.5mu dx=\frac{1}{n+1}=\int\limits_0^1 x^n\mkern1.5mu dx
 \qquad (n\ge 0).}
 \foot{Lowercase bounds, composite labels, infinity and centred integrals}
 \newpage
@@ -912,13 +928,13 @@ For a finite-dimensional vector space $V$ of dimension $r$ the exterior algebra 
 \tagline{Fourier coefficients}
 Let $f$ be a smooth $2\pi$-periodic function. Its $k$th coefficient and the partial sums of its Fourier series are
 \par\vspace{7pt}
-\showline{\widehat f(k)=\frac{1}{2\pi}\int_{-\pi}^{\pi}f(x)e^{-ikx}\,dx,
+\showline{\widehat f(k)=\frac{1}{2\pi}\int_{-\pi}^{\pi}f(x)e^{-ikx}\mkern1.5mu dx,
   \qquad S_Nf(x)=\sum_{k=-N}^{N}\widehat f(k)e^{ikx}.}
 \newpart{Differentiation}
 Integration by parts gives $\widehat{f'}(k)=ik\widehat f(k)$. For each positive integer $m$ and every nonzero integer $k$ we obtain
 \par\vspace{5pt}
 \showline{|\widehat f(k)|\le
- \frac{1}{2\pi |k|^m}\int_{-\pi}^{\pi}\left|f^{(m)}(x)\right|\,dx.}
+ \frac{1}{2\pi |k|^m}\int_{-\pi}^{\pi}\left|f^{(m)}(x)\right|\mkern1.5mu dx.}
 \par\vspace{7pt}
 Taking $m=2$ shows that the series converges absolutely and uniformly. Its sum is $f$, by uniqueness of Fourier coefficients.
 \newpart{A subsequence}
@@ -926,7 +942,7 @@ Suppose $k_0<k_1<\cdots$ are positive integers. Restricting the sum in Parseval�
 \par\vspace{6pt}
 \showline{\sum_{j=0}^{\infty}\left|\widehat f(k_j)\right|^2
  \le \sum_{k\in\symbf Z}\left|\widehat f(k)\right|^2
- =\frac{1}{2\pi}\int_{-\pi}^{\pi}|f(x)|^2\,dx.}
+ =\frac{1}{2\pi}\int_{-\pi}^{\pi}|f(x)|^2\mkern1.5mu dx.}
 \newpart{Several variables}
 For $\symbfit{k}=(k_1,\ldots,k_d)\in\symbf Z^d$, put $e_{\symbfit{k}}(x)=e^{i\langle\symbfit{k},x\rangle}$.
 On the flat torus these characters satisfy
@@ -1039,5 +1055,126 @@ For the longest element $w_0$, we have $\len(w_0w)=\len(w_0)-\len(w)$.
 \newpart{Three forms of the letter l}
 {\fontsize{13}{19}\selectfont
 \hbox to\linewidth{Italic $l$\hfil Script ell $\ell$\hfil Calligraphic $\symscr{l}$}}
-\textfoot{Intreccio 1.3.1\enspace ·\enspace The length function and the letter ℓ}
+\textfoot{Intreccio 1.4\enspace ·\enspace The length function and the letter ℓ}
+\newpage
+\pagehead{forms and scales}{Letters and operators}
+\tagline{Capitals and their companions}
+{\fontsize{32}{37}\selectfont
+\hbox to\linewidth{H\hfil I\hfil Π\hfil $\prod$\hfil $\coprod$\hfil Z\hfil Σ\hfil $\sum$\hfil \textit{f}\hfil $\int$}}
+\newpart{Type on the line}
+For a finite family of vector spaces $V_i$, the canonical map
+$\bigoplus_{i\in I} V_i\to\prod_{i\in I} V_i$ is an isomorphism.
+If the $V_i$ are finite dimensional, then
+$\dim\bigl(\bigoplus_i V_i\bigr)=\sum_i\dim V_i$.\par
+\newpart{Larger operators}
+\eqsize{15}{\bigoplus_{i=1}^n V_i \qquad \bigotimes_{i=1}^n V_i
+   \qquad\prod_{i=1}^n X_i \qquad \coprod_{i=1}^n X_i}
+\vspace{13pt}
+\eqsize{15}{\bigcap_{\alpha\in A} U_\alpha \qquad
+ \bigcup_{\alpha\in A} U_\alpha \qquad
+ \bigwedge_{j\in J}p_j \qquad \bigvee_{j\in J}p_j}
+\newpart{A graded tensor product}
+For graded vector spaces $V$ and $W$, taking the degree $n$ component gives
+\vspace{7pt}
+\eqsize{15}{(V\otimes W)_n=\bigoplus_{i+j=n} V_i\otimes W_j.}
+\newpart{Indices within indices}
+\eqsize{16}{q^{\sum_i a_i}\qquad
+  U_{\bigcap_j S_j}\qquad
+  f_{\prod_i n_i}^{\sum_j m_j}\qquad
+  \bigl(X_{\alpha_i}\bigr)_{i\in I}}
+\foot{Capital letters, sums and products}
+\newpage
+\pagehead{analysis}{The integral family}
+\tagline{Simple and multiple integrals}
+\eqsize{23}{\int\enspace\iint\enspace\iiint\enspace\iiiint\quad\oint\enspace\oiint\enspace\oiiint}
+\newpart{An integral in the text}
+Let $f$ be continuous on $[a,b]$. If $F(x)=\int_a^x f(t)\mkern1.5mu dt$,
+then $F'(x)=f(x)$ for every $x$ in the open interval $(a,b)$.
+\newpart{Side limits and stacked limits}
+\eqsize{16}{\int_a^b f(t)\mkern1.5mu dt\qquad\int\limits_a^b f(t)\mkern1.5mu dt
+  \qquad\oint_\gamma \omega\qquad\oint\limits_{\partial D}\omega}
+\newpart{A family of contours}
+For the positively oriented circle $C_r$ of radius $r>0$ about the origin
+and any integer $n$, the residue theorem gives
+\vspace{7pt}
+\eqsize{16}{\frac{1}{2\pi i}\oint_{C_r} z^n\mkern1.5mu dz=
+  \begin{cases}1 & n=-1,\\0& n\ne-1.\end{cases}}
+\newpart{Specialized notation}
+\eqsize{22}{\intbar\quad\intBar\quad\fint\quad\cirfnint
+\quad\ointctrclockwise\quad\varointclockwise\quad\sumint\quad\modtwosum}
+\foot{Integration along paths, on surfaces and in higher dimensions}
+\newpage
+\textpage{modern greek}{Συμμετρίες του κύκλου}
+\tagline{regular}
+\tline{15}{20}{Μια περιστροφή αλλάζει τη θέση κάθε σημείου του κύκλου.\hfil\break Η απόσταση ανάμεσα σε δύο σημεία παραμένει ίδια.}
+\newpart{italic}
+\tline{15}{20}{\textit{Αν περιστρέψουμε τον κύκλο κατά μισή στροφή,\hfil\break κάθε σημείο μεταφέρεται στο αντιδιαμετρικό του.}}
+\newpart{bold and bold italic}
+\tline{17}{24}{\textbf{Γεωμετρία και άλγεβρα}}
+\tline{17}{24}{\textbf{\textit{Ομάδες και μετασχηματισμοί}}}
+\newpart{Vowels and accents}
+\tline{17}{27}{Άνοιξη \quad Έτος \quad Ήλιος \quad Ίχνος \quad Όριο \quad Ύψος \quad Ώρα}
+\tline{17}{25}{Μαΐου \quad αϋπνία \quad ποίημα \quad ευφυΐα \quad προϋπόθεση}
+\tline{16}{24}{\textit{Ά Έ Ή Ί Ό Ύ Ώ \quad ά έ ή ί ό ύ ώ \quad Ϊ Ϋ ϊ ϋ ΐ ΰ}}
+\newpart{Two rotations}
+\tline{12}{17}{Έστω $R_\theta$ η περιστροφή γύρω από την αρχή των αξόνων κατά γωνία~$\theta$.\hfil\break Η σύνθεση δύο τέτοιων περιστροφών είναι πάλι περιστροφή.}
+\vspace{10pt}
+\eqsize{16}{R_\alpha\circ R_\beta = R_{\alpha+\beta}\qquad
+R_\theta =
+\begin{pmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{pmatrix}}
+\textfoot{Greek text and mathematical notation}
+\newpage
+\textpage{italic rhythm}{Across the water}
+\tagline{italic}
+\tline{30}{35}{\textit{The post boat crossed at six.}}
+\newpart{Bold italic}
+\tline{23}{28}{\textbf{\textit{Almost home, the oarsman paused.}}}
+\newpart{A note in the margin}
+{\raggedright
+\tline{15}{21}{\textit{Most mornings we heard the boat before we saw it. A loose
+oarlock knocked twice with every stroke. Then the bow came into
+view, so close to the end of the pier that we could read the names
+on the parcels.}}}
+\newpart{Words in sequence}
+\tline{17}{23}{\textit{bosco\hfill costa\hfill posto\hfill rosso\hfill sottovoce}}
+\tline{17}{23}{\textbf{\textit{bosco\hfill costa\hfill posto\hfill rosso\hfill sottovoce}}}
+\newpart{Names and places}
+\tline{16}{22}{\textit{José\hfill Rósa\hfill Óscar\hfill Oslo\hfill Porto\hfill Trieste}}
+\newpart{At reading size}
+\tline{11}{15}{When the last sack had gone ashore, the boatman put the tiller over.
+\textit{We watched the wake open, close over a floating leaf and open again.}
+\mbox{\textbf{\textit{The post was in.}}}}
+\textfoot{Italic and Bold Italic with proportional spacing}
+\newpage
+\pagehead{letters in indices}{Localization at a prime}
+\tagline{Fraktur}
+\eqsize{24}{\mathfrak{A}\quad\mathfrak{B}\quad\mathfrak{F}\quad
+\mathfrak{M}\quad\mathfrak{P}\quad\mathfrak{a}\quad
+\mathfrak{m}\quad\mathfrak{n}\quad\mathfrak{p}\quad\mathfrak{q}}
+\newpart{A local ring}
+\tline{12}{17}{Let $A$ be a commutative ring with identity. For a prime ideal
+$\mathfrak p$ of $A$, put $S=A\setminus\mathfrak p$. The ring $A_{\mathfrak p}$
+is local, with maximal ideal $\mathfrak m$ and residue field $\kappa(\mathfrak p)$.}
+\vspace{10pt}
+\eqsize{17}{A_{\mathfrak p}=S^{-1}A
+  \qquad\mathfrak m=\mathfrak p A_{\mathfrak p}
+  \qquad\kappa(\mathfrak p)=A_{\mathfrak p}/\mathfrak m}
+\newpart{Three optical sizes}
+\tline{12}{17}{The fiber of an $A$-module $M$ at $\mathfrak p$ can be computed
+after localizing at $\mathfrak p$.}
+\vspace{10pt}
+\eqsize{16}{M\otimes_A\kappa(\mathfrak p)\;\cong\;
+  M_{\mathfrak p}\big/\mathfrak m M_{\mathfrak p}}
+\vspace{9pt}
+\eqsize{16}{\kappa(\mathfrak p)\;\cong\;
+   \operatorname{Frac}\!\left(A/\mathfrak p\right)
+   \qquad \mathfrak m_{A_{\mathfrak p}}=\mathfrak p A_{\mathfrak p}}
+\newpart{Support}
+\tline{11.5}{16}{If $M$ is finitely generated, its support is the closed set
+defined by its annihilator.}
+\vspace{9pt}
+\eqsize{14}{\operatorname{Supp}_A(M)=
+ \{\,\mathfrak p\in\Spec A\mid M_{\mathfrak p}\ne 0\,\}=
+ V(\operatorname{Ann}_A M)}
+\foot{Fraktur in text, script and scriptscript styles}
 \end{document}

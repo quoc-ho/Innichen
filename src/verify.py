@@ -13,7 +13,7 @@ import uharfbuzz as hb
 from compiler import read, path_commands
 
 ROOT = Path(__file__).resolve().parent.parent
-FACES = {"Regular": 2113, "Italic": 2071, "Bold": 2068, "BoldItalic": 2058, "Math": 8107}
+FACES = {"Regular": 2135, "Italic": 2093, "Bold": 2090, "BoldItalic": 2080, "Math": 8222}
 
 
 def shape(font, text, **features):
@@ -209,7 +209,7 @@ def verify_shared(tt, folder):
             pairs = [(ord(c), first+i) for i, c in enumerate(letters)]
         else:
             pairs = [(k, k) for k in tc if text.getGlyphID(tc[k]) < 909 and chr(k) not in special]
-            assert len(pairs) == 572
+            assert len(pairs) == 574
             pairs += [(ord("K"), 0x212A), (ord("Å"), 0x212B)]
         if style == "Bold":
             pairs += [(ord(c), 0x1D7CE+i) for i, c in enumerate(digits)]
@@ -651,9 +651,9 @@ def verify(style, size, folder):
     top = tt["CFF "].cff.topDictIndex[0]
     assert names.getDebugName(1) == ("Intreccio Math" if is_math else "Intreccio")
     assert names.getDebugName(6) + ".otf" == filename
-    assert names.getDebugName(5) == "Version 1.3.1"
-    assert names.getDebugName(3).startswith("1.3.1;INCH;" + names.getDebugName(6) + ";")
-    assert top.version == "1.3.1" and abs(tt["head"].fontRevision - 1.301) < 0.00001
+    assert names.getDebugName(5) == "Version 1.4"
+    assert names.getDebugName(3).startswith("1.4;INCH;" + names.getDebugName(6) + ";")
+    assert top.version == "1.4" and abs(tt["head"].fontRevision - 1.400) < 0.00001
     assert names.getDebugName(0).startswith("Copyright © 2026 Quoc Ho.")
     assert top.Copyright == "Copyright (c) 2026 Quoc Ho."
     if is_math:
@@ -714,19 +714,31 @@ def verify(style, size, folder):
         for pair in ["oß", "öß"]:
             on, off = shape(font, pair, kern=True), shape(font, pair, kern=False)
             assert len(on) == len(off) == 2
-            assert on[0][1] - off[0][1] == (-12 if "Italic" in style else 0)
+            assert on[0][1] - off[0][1] == {"Italic": -18, "BoldItalic": -17}.get(style, 0)
         # The two stem weights have independent upright and italic spacing.
-        expected = -29 if "Italic" in style else -47
+        expected = -52 if "Italic" in style else -47
         for lead in "TŢŤȚ":
             for following in "wŵ":
                 pair = lead + following
                 on = shape(font, pair, kern=True)
                 off = shape(font, pair, kern=False)
                 assert len(on) == len(off) == 2 and on[0][1] - off[0][1] == expected
+        # Compare the net positioning, including both class and pair lookups.
+        if "Italic" in style:
+            blank = 222 if style == "Italic" else 236
+            for char in (" ", "\u00a0"):
+                assert tt["hmtx"][tt.getBestCmap()[ord(char)]][0] == blank
+            expected_o = (-39, -11, -28, -13) if style == "Italic" else (-38, -7, -24, -13)
+            for pair, goal in zip(("os", "om", "to", "op"), expected_o):
+                on, off = shape(font, pair), shape(font, pair, kern=False)
+                assert on[0][1] - off[0][1] == goal, (style, pair)
+            for sample in ("tổ", "ốp", "ôm", "ớn", "ổì", "ổĭ", "Thơ", "Thống"):
+                assert shape(font, sample) == shape(font, normalize("NFD", sample))
+        assert shape(font, "Th")[0][0] == tt.getGlyphID("T_h")
         # Preserve the calibrated italic o–c spacing, including horned vowels.
         if "Italic" in style:
             for first in "oòóôõöōŏőȫȭȯȱọỏốồổỗộơớờởỡợ":
-                goal = -14 if first in "ơớờởỡợ" else (-8 if style == "Italic" else -9)
+                goal = (-20 if style == "Italic" else -19) if first in "ơớờởỡợ" else -14
                 for second in "cçćĉċč":
                     pair = first + second
                     on = shape(font, pair, kern=True)

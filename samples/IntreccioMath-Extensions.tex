@@ -1,3 +1,4 @@
+% The differential uses a local 1.5 mu space. All other thin spaces keep their normal width.
 % Run lualatex IntreccioMath-Extensions.tex from samples/.
 \documentclass[11pt]{article}
 \usepackage[paperwidth=177mm,paperheight=239mm,left=18mm,right=18mm,top=15mm,bottom=15mm]{geometry}
@@ -73,7 +74,7 @@ The text and display sizes share Intreccio’s integral stroke.\par
 \showline{\mbfsansGamma\,\mbfsansDelta\,\mbfsansTheta\,\mbfsansSigma\,\mbfsansOmega\quad
  \mbfitsansGamma\,\mbfitsansDelta\,\mbfitsansTheta\,\mbfitsansSigma\,\mbfitsansOmega
  \qquad \mbfitsansalpha\,\mbfitsansbeta\,\mbfitsansgamma\,\mbfitsansdelta\,\mbfitsansomega}}
-\foot{Intreccio 1.3.1 \enspace · \enspace Extended repertoire}
+\foot{Intreccio 1.4 \enspace · \enspace Extended repertoire}
 \newpage
 \pagehead{02\enspace /\enspace placement}{Indices at three sizes}
 \tagline{upper and lower corners}
@@ -101,11 +102,11 @@ at the leading edge of the index.\par
  {\displaystyle\sum_{i=1}^{m} |b_{i_j}^{n-1}|^2}}
  \right\rfloor\qquad
  \left\lmoustache\begin{matrix} x_{i_1}^{j^2}\\ y_{i_2}^{j^3}\\ z_{i_3}^{j^4}\end{matrix}\right\rmoustache
- \qquad \int_{t_0}^{t_1}\!\sqrt{1+\left(f'(t)\right)^2}\,dt}}
+ \qquad \int_{t_0}^{t_1}\!\sqrt{1+\left(f'(t)\right)^2}\mkern1.5mu dt}}
 \newpart{bold symbols and variable widths}
 {\fontsize{14}{20}\selectfont
 \showline{\mathbf{fj}\qquad \mathbf{T}_{\mathbf{ij}}^{\mathbf{kl}}
 \qquad a_{\annuity{n}}\qquad a_{\annuity{m+n}}\qquad
  \annuity{t_1+\cdots+t_n}}}
-\foot{Intreccio 1.3.1 \enspace · \enspace Compound scripts}
+\foot{Intreccio 1.4 \enspace · \enspace Compound scripts}
 \end{document}

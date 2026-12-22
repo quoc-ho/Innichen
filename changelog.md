@@ -1,5 +1,79 @@
 # Intreccio and Intreccio Math
 
+## 1.4 · 21 December 2026
+
+### Text and shared drawings
+
+- Tightened *os* by 10 units per 1,000 in both italics. With kerning enabled, the pair now takes −39 in Italic and −38 in Bold Italic. The adjustment extends to 168 combinations in each weight, with separate values for the horn and slash of *ơ*, *ø* and *ǿ*.
+- Adjusted the spacing of related pairs including *bs*, *ps*, *vo* and *wo*. Gave crowded pairs such as *gg* more air. Refined contextual spacing for combining marks. Letter advances and word spaces in the text faces stay the same.
+- Smoothed joins, simplified short runs of curves and shared more of the repeated turns, cuts and serifs across the family. Revised CFF hints for selected letters, figures and symbols, including the italic ampersand.
+
+### Mathematics
+
+- Strengthened the finest strokes of regular Fraktur in all five fonts. Added two optical sizes for its 52 letters in Math, with more weight and side space for indices.
+- Added smaller designs for upright sans-serif I, i and l and dotless italic i and j. The latter use the strokes of their dotted counterparts. All 114 smaller forms follow the existing glyphs in the math font.
+- Adjusted corner kerns for upper and lower indices and pair spacing between alphabets. Narrow subscripts now leave room for a following capital in combinations such as $V_{\mathsf{l}}\Gamma$.
+- The optional LuaLaTeX setup now measures the numerator, fraction bar and denominator against an integral and its limits. It can open a tight gap beside the alternate upper hook, even with a wide capital above the bar.
+- Added pages 40 and 41 to the specimen, a desktop and web test for italic spacing and optical alternates, and regression examples for indices followed by another letter.
+
+## 1.3.6 · 21 December 2026
+
+### Greek in text and mathematics
+
+- Redrew the serif Greek lowercase, variant letters and distinctive capitals in Regular, Italic, Bold and Bold Italic. The italic follows the 10° slope of the text face. The four styles share their full-size contours with Intreccio Math.
+- Retuned the stroke contrast, counters and terminals at both smaller mathematical sizes. Adjusted pair spacing, accent positions, italic corrections and corner kerns. Widened the openings in ϕ, including the heavier alternates.
+- Added the twenty precomposed monotonic Greek vowels with tonos or dialytika, two spacing marks and two punctuation mappings to every text style. Gave Ϋ its own Greek base in Math. Existing glyph IDs are preserved.
+- Added a Modern Greek specimen on page 39 and a test for text and web shaping, accented vowels and shared math outlines.
+
+## 1.3.5 · 21 December 2026
+
+### Italic text spacing
+
+- Reduced ordinary and nonbreaking spaces from 262 to 222 units in Italic and from 276 to 236 in Bold Italic. The em has 1,000 units.
+- Tightened letter pairs according to the space between their outlines. The changes are larger in *re*, *th* and *We* and smaller in *os* and *om*. Extended the adjustments to accented letters, small capitals and ligature boundaries.
+- Added contextual kerning for separately attached accents near neighboring letters. All letter advances, outlines and hints are unchanged. Regular, Bold and Intreccio Math retain their previous spacing.
+- Updated the desktop and web fonts and added a regression test for italic text in both LuaLaTeX renderers.
+
+## 1.3.4 · 21 December 2026
+
+### Integrals and mathematical spacing
+
+- Rebalanced the sidebearings of 76 integral and sum-integral forms. The ordinary display integral now advances 898 units, down from 982. The inline integral advances 626 units, down from 690. Adjusted 74 italic corrections to place limits and keep narrow indices clear of the following delimiter.
+- Added an optional LuaLaTeX adjustment for the space before an integrand. Load `IntreccioMath-Setup.tex` after `unicode-math` and before `\setmathfont`. It takes account of the limits and the following term. Explicit spacing remains under the author's control.
+- Set the differentials on page 38 and in related examples with `\mkern1.5mu`. The ordinary `\,` still has its usual width.
+- Opened close pairs of mathematical letters and digits, including Greek capitals, bold italics and mixed alphabets. Included alternate lookup keys for LuaLaTeX at script sizes. Preserved the drawings, character repertoire and glyph order of all five fonts and the spacing of the four text faces.
+- Added `tests/integrands.py` for integral spacing and manual overrides. The fonts-only package includes the optional setup beside the OTFs.
+
+## 1.3.3 · 21 December 2026
+
+### Mathematical operators
+
+- Redrew the stems, bracketed serifs and joins of ∏ and ∐ in two sizes. Revised the diagonal contrast and the two right terminals of ∑. Matched the heights and end cuts of the large set and logical operators in each pair.
+- Gave ∫ and its derivatives a firmer stroke through the middle and a rounder return inspired by the italic f. Kept the alternate round terminals available through `ss07`. Rebuilt the combined sum and integral so LuaLaTeX selects its larger drawing in display style.
+- Increased the distance between successive signs in ∬, ∭ and ⨌. In the standard design the step changes from 300 to 324 units inline and from 400 to 428 in display. The corresponding alternate steps are 340 and 408 units. The em has 1,000 units.
+- Adjusted the OpenType MATH italic corrections of 28 decorated integrals, including alternates. These corrections keep wide lower indices clear of rings, arrows and bars across a range of text and script sizes. The ordinary single integral retains its previous advance and italic correction.
+- Adjusted the weight and alignment of arithmetic signs and dots. Closed accidental gaps in circled and boxed crosses, distinguished a detached dash from a joined minus, and opened the space above the tilde in paired relations. Adapted the small mathematical letters from this family for the labels in ≝ and ≞.
+
+### Text, sources and samples
+
+- Updated the shared symbols in the text faces and adjusted 94 text kerning pairs around them. All four text faces retain their previous letterforms and advance widths.
+- Kept the glyph order, character coverage and all 8,107 glyph IDs of Intreccio Math. The 12 changes to math advances belong to the two designs and two sizes of double, triple and quadruple integrals.
+- Updated the hints, added operator examples on pages 37 and 38 of the specimen and added a LuaLaTeX operator test. The measurement script now rounds fractional glue positions to the nearest scaled point.
+
+## 1.3.2 · 21 December 2026
+
+### The Th ligature
+
+- Redrew the join in all four text styles. The right end of the crossbar rises to the height of the left terminal. A curved bracket underneath carries the stroke into the h.
+- Matched the T stem and leading terminal to the standalone capital and reused the native h shoulder and exit in each style. Shortened the facing serifs in Regular and Bold to keep the gap open at text sizes. Revised the CFF hints and masks.
+- Kept the advance of Th in all four styles. The left bearing of Italic Th moves from 66 to 64 units to match the standalone T.
+
+### Italic spacing
+
+- Tightened os, om, on, to, op and related pairs around lowercase o in Italic and Bold Italic. In a 1,000-unit em, the new os, om, to and op values are respectively −23, −5, −16 and −5 for Italic and −23, −2, −13 and −6 for Bold Italic.
+- Extended the fitting to accented forms and ligatures. Limited the adjustment for ổì and ổĭ to three units and retained the previous oc, ốc, oß and apostrophe settings.
+- Kept the upright kerning, all advances, glyph order and character coverage. Intreccio Math retains its drawings, metrics, hints and layout. Updated the version in all nine fonts and refreshed the specimen and glyph index.
+
 ## 1.3.1 · 20 December 2026
 
 ### Mathematical letters in text

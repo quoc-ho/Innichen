@@ -273,31 +273,46 @@ def mark_kerning(font, master):
         references[distance] = len(lookups)
         lookups.append(buildLookup(buildSinglePos(records, glyph_ids)))
 
-    table = ot.ChainContextPos()
-    table.Format = 1
-    table.Coverage = buildCoverage(rules, glyph_ids)
-    table.ChainPosRuleSet = []
-    for first in table.Coverage.glyphs:
-        group = ot.ChainPosRuleSet()
-        group.ChainPosRule = []
-        seen = set()
-        for second, third, distance in rules[first]:
-            if (second, third) in seen:
-                raise ValueError("Repeated combining mark context")
-            seen.add((second, third))
-            rule = ot.ChainPosRule()
-            rule.Backtrack, rule.BacktrackGlyphCount = [], 0
-            rule.Input, rule.InputGlyphCount = [], 1
-            rule.LookAhead, rule.LookAheadGlyphCount = [second, third], 2
-            link = ot.PosLookupRecord()
-            link.SequenceIndex = 0
-            link.LookupListIndex = references[distance]
-            rule.PosLookupRecord, rule.PosCount = [link], 1
-            group.ChainPosRule.append(rule)
-        group.ChainPosRuleCount = len(group.ChainPosRule)
-        table.ChainPosRuleSet.append(group)
-    table.ChainPosRuleSetCount = len(table.ChainPosRuleSet)
-    add_lookup(font, "GPOS", "kern", buildLookup([table]))
+    # Keep the offsets inside each format 1 subtable within 16 bits.
+    # A first glyph belongs to just one block, so a triple can match only once.
+    groups, names, count = [], [], 0
+    for first, items in rules.items():
+        if names and count + len(items) > 2800:
+            groups.append(names)
+            names, count = [], 0
+        names.append(first)
+        count += len(items)
+    if names:
+        groups.append(names)
+    subtables = []
+    for group_names in groups:
+        table = ot.ChainContextPos()
+        table.Format = 1
+        table.Coverage = buildCoverage(group_names, glyph_ids)
+        table.ChainPosRuleSet = []
+        for first in table.Coverage.glyphs:
+            group = ot.ChainPosRuleSet()
+            group.ChainPosRule = []
+            seen = set()
+            for second, third, distance in rules[first]:
+                if (second, third) in seen:
+                    raise ValueError("Repeated combining mark context")
+                seen.add((second, third))
+                rule = ot.ChainPosRule()
+                rule.Backtrack, rule.BacktrackGlyphCount = [], 0
+                rule.Input, rule.InputGlyphCount = [], 1
+                rule.LookAhead, rule.LookAheadGlyphCount = [second, third], 2
+                link = ot.PosLookupRecord()
+                link.SequenceIndex = 0
+                link.LookupListIndex = references[distance]
+                rule.PosLookupRecord, rule.PosCount = [link], 1
+                group.ChainPosRule.append(rule)
+            group.ChainPosRuleCount = len(group.ChainPosRule)
+            table.ChainPosRuleSet.append(group)
+        table.ChainPosRuleSetCount = len(table.ChainPosRuleSet)
+        subtables.append(table)
+    lookup = buildLookup(subtables, table="GPOS", extension=len(subtables) > 1)
+    add_lookup(font, "GPOS", "kern", lookup)
 
 
 def text_symbols(font, master):
@@ -360,6 +375,22 @@ def text_symbols(font, master):
            for n, row in extra_bases.items()}
     subtables.append(buildMarkBasePosSubtable(marks, right_anchors(new), ids))
     add_lookup(font, "GPOS", "mark", buildLookup(subtables))
+    # All base attachments precede mark-to-mark positioning. Otherwise the
+    # second base lookup overwrites a stacked acute in Greek iota or upsilon.
+    lookups = gpos.LookupList.Lookup
+    last = len(lookups) - 1
+    stacking = {idx for rec in gpos.FeatureList.FeatureRecord
+                if rec.FeatureTag == "mkmk" for idx in rec.Feature.LookupListIndex}
+    if stacking:
+        start = min(stacking)
+        order = list(range(last))
+        order.insert(start, last)
+        remap = {index: pos for pos, index in enumerate(order)}
+        gpos.LookupList.Lookup = [lookups[index] for index in order]
+        for feature in gpos.FeatureList.FeatureRecord:
+            indices = feature.Feature.LookupListIndex
+            feature.Feature.LookupListIndex = [remap[i] for i in indices]
+
 
 
 def layout(font, master):

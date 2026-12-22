@@ -9,6 +9,9 @@ mkdir logs tools
 ln -s "$(dirname "$tests")" Intreccio
 export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
 python3 Intreccio/src/verify.py >logs/verify
+python3 "$tests/greek.py" Intreccio | tee logs/greek
+python3 "$tests/optics.py" Intreccio | tee logs/optics
+python3 "$tests/coherence.py" | tee logs/coherence
 python3 "$tests/fragment_test.py" Intreccio logs/components
 python3 "$tests/attach.py" Intreccio | tee logs/attachment
 c++ -std=c++17 -O3 -DINTRECCIO_EM_SP=1000 "$tests/clearance.cpp" -o tools/distance

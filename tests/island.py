@@ -6,6 +6,7 @@ def work(f):
  s=f.stem.split('-')[-1]if 'Math'not in f.stem else 'Math'
  tt=TTFont(f);cm=tt.getBestCmap()
  selected={tt.getGlyphID(cm[ord(c)])for c in 'ℓ℘ℏ∂∇𝓁𝚖𝚊εφθξομγΓΔΩℂℕℤAOCGSglfaoếễỹợ' if ord(c) in cm}
+ if s != 'Math':selected.add(tt.getGlyphID("T_h"))
  lines=Path('logs/'+s+'.map').read_text().splitlines()
  p=Path('logs/'+s+'.ref');p.write_text('\n'.join(l for l in lines if int(l.split()[0]) in selected)+'\n')
  data=subprocess.check_output(['tools/islands',f,p,'4','2','16','512','1535','0123'],text=True,stderr=subprocess.DEVNULL)
@@ -16,6 +17,10 @@ def work(f):
  ell=[r for r in rows if int(r['gid'])==tt.getGlyphID('uni2113')]
  stats['ell']={k:sum(int(r[k])for r in ell)for k in ['n','blank','lost48','lost80','split48','fill48','fill80']}
  stats['ell']['fill48_min12']=sum(int(r['fill48'])for r in ell if int(r['band'])>=12)
+ if s != 'Math':
+  th=[r for r in rows if int(r['gid'])==tt.getGlyphID('T_h')]
+  stats['Th']={k:sum(int(r[k])for r in th)for k in ['n','blank','lost48','split48','seal112']}
+  stats['Th']['split48_min10']=sum(int(r['split48'])for r in th if int(r['band'])>=10)
  print(s,len(selected),stats,flush=True)
  return (s,stats)
 with ThreadPoolExecutor(5)as e:Path('logs/islandstats.json').write_text(json.dumps(dict(e.map(work,Path('Intreccio/build/otf').glob('*.otf')))))

@@ -225,6 +225,7 @@ local function outlines(path)
   return source[path]
 end
 local function profile(m)
+  if m.rule then return m.rule end
   local path, gid = m.file, m.gid
   if not (path and path ~= "" and gid) then return end
   local key = path .. "/" .. gid
@@ -271,8 +272,8 @@ local function profile(m)
   edges[key] = rows
   return rows
 end
-local function required(x,y)
-  local r = .040 * min(x[5],y[5])
+local function required(x,y,padding)
+  local r = padding or .040 * min(x[5],y[5])
   if x[3]+r <= y[1] or x[4]+r <= y[2] or y[4]+r <= x[2] then return 0 end
   local left,right = profile(x),profile(y)
   if not (left and right) then return x[3]+r-y[1] end
@@ -394,8 +395,208 @@ local function script_space(head,depth)
   return growth
 end
 
+-- Fit the integrand after TeX has selected and positioned the limits.
+-- The font supplies the two side bearings and the italic correction.
+-- Only a default automatic thin space after a known integral is eligible.
+local skipfit = token.is_defined("IntreccioSkipIntegralSpacing")
+local glue = node.id("glue")
+local integrals = {}
+local function kind(g)
+  if not g or g.id ~= G then return end
+  local ids=integrals[g.font]
+  if ids == nil then
+    local f=font.getfont(g.font)
+    if not f or f.psname ~= "IntreccioMath-Regular" then
+      integrals[g.font]=false
+      return
+    end
+    ids={}
+    local function register(cp)
+      local ch=f.characters[cp]
+      for i=1,6 do
+        if not ch or not ch.index then break end
+        ids[ch.index]=cp
+        ch=ch.next and f.characters[ch.next]
+      end
+    end
+    for u=0x222B,0x2233 do register(u) end
+    for u=0x2A0C,0x2A1C do register(u) end
+    integrals[g.font]=ids
+  end
+  if ids then
+    local f=font.getfont(g.font)
+    local ch=f.characters[g.char]
+    if ch and ids[ch.index] then return ids[ch.index],f.size end
+  end
+end
+
+local function integral_glyph(n)
+  if n.id==H and (n.subtype==9 or n.subtype==20) then
+    if n.list and not n.list.next and n.list.id==G then return n.list end
+  elseif n.id==V and n.subtype==18 then
+    for a in node.traverse(n.list) do
+      if a.id==H and a.subtype==20 then
+        -- A centered operator can sit directly in the nucleus.
+        if a.list and a.list.id==G and not a.list.next then return a.list end
+        for b in node.traverse(a.list) do
+          if b.id==H then
+            local g=integral_glyph(b)
+            if g then return g end
+          end
+        end
+      end
+    end
+  end
+end
+
+local rule = node.id("rule")
+local function strokes(n,x,y,m,depth)
+  if depth>7 or #m>32 then return false end
+  if n.id==G then
+    local count=#m
+    measure(n,x,y,m,false)
+    return #m>count
+  end
+  local vert=n.id==V
+  if vert then y=y+n.height end
+  for q in node.traverse(n.list) do
+    local t=q.id
+    if t==G or t==H or t==V then
+      if vert then
+        if t==G then return false end
+        y=y-q.height
+        if not strokes(q,x+q.shift,y,m,depth+1) then return false end
+        y=y-q.depth
+      else
+        if not strokes(q,x,y-(q.shift or 0),m,depth+1) then return false end
+        x=x+q.width
+      end
+    elseif t==rule and vert and m.em then
+      -- Measure a fraction bar or overline as horizontal strips.
+      -- A rule of running width takes its enclosing box's width.
+      local height=q.height+q.depth
+      local width=q.width<0 and n.width or q.width
+      if height<0 or height>2*m.em or width<0 then return false end
+      y=y-height
+      if height>0 and width>0 then
+        local rows={}
+        for j=0,floor(height*1000/(step*m.em)) do
+          rows[j]={0,width*1000/m.em}
+        end
+        m[#m+1]={x,y,x+width,y+height,m.em,x=x,y=y,rule=rows}
+      end
+    elseif t==K or t==glue then
+      local d=t==K and q.kern or node.effective_glue(q,n)
+      if vert then y=y-d else x=x+d end
+    else
+      return false
+    end
+  end
+  return true
+end
+
+local function script_box(n)
+  return n and (n.id==H or n.id==V) and
+         (n.subtype==21 or n.subtype==22 or paired(n))
+end
+
+local function fit_integral(n)
+  local g=integral_glyph(n)
+  if not g then return end
+  local cp,em=kind(g)
+  if not cp then return end
+  local w,q=n.width,n.next
+  if q and q.id==K and q.subtype==0 and q.kern<0 and script_box(q.next) then
+    w,q=w+q.kern,q.next
+  end
+  local sc,offset
+  if script_box(q) then sc,offset=q,w; w,q=w+q.width,q.next end
+  if not (q and q.id==glue and q.subtype==17 and
+          math.abs(q.width-em/6)<.00025*em and q.stretch==0 and q.shrink==0) then return end
+  local nextatom=q.next
+  if not nextatom then return end
+  local tall=g.height+g.depth>1.45*em
+  local simple=cp<=0x222D or cp==0x2A0C
+  local room=w-g.width
+  -- Retain a fraction of the space occupied by the limits. This gives
+  -- short and long limits different fits even when neither is touching.
+  -- The outline test may reduce the inset or open a crowded box.
+  local inset
+  if nextatom.id==G or (nextatom.id==V and nextatom.subtype~=18) then
+    local reserve=tall and (simple and -.060 or .010) or (simple and .020 or .070)
+    inset=min((tall and .55 or .37)*em,q.width-reserve*em+
+              min(0,room)+.58*max(0,room))
+  elseif nextatom.id==H and not integral_glyph(nextatom) then
+    -- Fraction bars, radicals, delimiters and upright names can use
+    -- rules or other fonts. Keep a positive space beside such boxes.
+    inset=.092*em
+  else
+    return
+  end
+  if inset<=0 then return end
+  -- Preserve complex boundaries conservatively. Inspect the first term,
+  -- including any following scripts that might face a long upper limit.
+  local left,right={},{}
+  local ok=strokes(n,0,-n.shift,left,0)
+  if sc and ok then ok=strokes(sc,offset,-sc.shift,left,0) end
+  if not ok or #left==0 then return end
+  local x,t=0,nextatom
+  local boxed=nextatom.id==H
+  if boxed or nextatom.id==V then
+    right.em=em
+    ok=ok and strokes(nextatom,0,-nextatom.shift,right,0)
+    t=nextatom.next
+    x=nextatom.width
+  end
+  while ok and t and x<inset+.18*em do
+    if t.id==G or script_box(t) then
+      ok=strokes(t,x,-(t.shift or 0),right,0)
+      x=x+t.width
+    elseif t.id==K and t.subtype==0 then
+      x=x+t.kern
+    else
+      break
+    end
+    t=t.next
+  end
+  local crowded=false
+  if not ok or #right==0 then
+    -- A negative italic correction can pull a short lower limit behind
+    -- the upper hook. A fraction or radical may have an opaque rule.
+    -- Leave clearance from the actual ink to the edge of the next box.
+    inset=min(inset,.092*em)
+    for _,a in ipairs(left) do
+      inset=min(inset,w+q.width-a[3]-.050*em)
+    end
+  else
+    local old=w+q.width
+    local opid=font.getfont(g.font).characters[g.char].index
+    for _,a in ipairs(left) do
+      for _,b in ipairs(right) do
+        local pad=(boxed and .065 or a.gid==opid and .115 or .096)*em
+        local touch=required(a,b,pad)
+        inset=min(inset,old-touch)
+        -- With a very narrow limit even the unadjusted glue can leave
+        -- a capital in the numerator against the upper terminal.
+        if boxed and touch>old and required(a,b,.042*em)>old then
+          crowded=true
+        end
+      end
+    end
+  end
+  if inset>0 or (crowded and inset>-.33*em) then
+    q.width=q.width-floor(inset)
+  end
+end
+
+
 local function space_accents(head)
   script_space(head,0)
+  if not skipfit then
+    for n in node.traverse(head) do
+      if n.id==H or n.id==V then fit_integral(n) end
+    end
+  end
   local last, prev, kern = nil, nil, 0
   for n in node.traverse(head) do
     if n.id == H or n.id == V or n.id == G then

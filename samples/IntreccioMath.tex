@@ -1,3 +1,4 @@
+% The differential uses a local 1.5 mu space. All other thin spaces keep their normal width.
 % Run lualatex IntreccioMath.tex from samples/.
 \documentclass[11pt]{article}
 \usepackage[paperwidth=177mm,paperheight=239mm,left=18mm,right=18mm,top=15mm,bottom=15mm]{geometry}
@@ -63,7 +64,7 @@ The coefficient of \(t\) is the trace of \(A\). The coefficient of \(t^n\) is it
 \leq \frac1n\sum_{k=1}^n a_k
 \leq \sqrt{\frac1n\sum_{k=1}^n a_k^2}\qquad(a_k>0)}
 \vspace{13pt}
-\showline{\int_{-\infty}^{\infty}e^{-a x^2}\,dx=\sqrt{\frac{\pi}{a}}\qquad(a>0)}
-\foot{Intreccio Math 1.3.1\enspace ·\enspace LuaLaTeX}
+\showline{\int_{-\infty}^{\infty}e^{-a x^2}\mkern1.5mu dx=\sqrt{\frac{\pi}{a}}\qquad(a>0)}
+\foot{Intreccio Math 1.4\enspace ·\enspace LuaLaTeX}
 
 \end{document}

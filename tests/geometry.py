@@ -1,4 +1,4 @@
-from outline_audit import *
+from outline_checks import *
 from collections import Counter
 import os
 from functools import lru_cache

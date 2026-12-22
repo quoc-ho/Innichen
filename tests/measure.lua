@@ -9,7 +9,7 @@ local function scan(box, x, y, out)
       local f=font.getfont(n.font)
       assert(f.psname=="IntreccioMath-Regular", f.psname)
       local c=assert(f.characters[n.char])
-      out[#out+1]=string.format("%d,%d,%d,%d",assert(c.index),f.size,x+n.xoffset,y+n.yoffset)
+      out[#out+1]=string.format("%d,%d,%.0f,%.0f",assert(c.index),f.size,x+n.xoffset,y+n.yoffset)
       x=x+n.width
     elseif t=="hlist" or t=="vlist" then
       if vertical then

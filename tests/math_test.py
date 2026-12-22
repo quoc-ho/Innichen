@@ -392,6 +392,17 @@ def suite(name, font):
             r"\vec i_W^\dagger",
             r"\sqrt[n]{\frac{1}{3}}",
             r"X^{j_\ell}_{i^2}",
+            r"V_{\symsfup{l}}\Gamma",
+            r"V_{\symsfup{i}}\symbfup{D}",
+            r"V_{\symsfup{l}}\symbfup{Y}",
+            r"\symbfit{V}_{\symsfup{I}}\symbfup{Y}",
+            r"\scriptstyle V_{\symsfup{l}}\Gamma",
+            r"\scriptstyle V_{\symsfup{i}}\symbfup{Y}",
+            r"\scriptstyle V_{\symbfsfup{i}}\symbfit{\Upsilon}",
+            r"M_{\symfrak{p}}^{\symfrak{m}}",
+            r"\mathfrak{m}_{A_{\mathfrak{p}}}",
+            r"\symfrak{M}_{\imath}^{\jmath}",
+            r"\symfrak{M}_{\jmath}^{\imath}",
         ]:
             yield name, expr
     else:
