@@ -1,139 +1,454 @@
-# Editing Intreccio and Intreccio Math 1.4
+# Designing and maintaining Intreccio
 
+**Working guide for Intreccio and Intreccio Math 1.4** · 22 December 2026  
 Copyright © 2026 Quoc Ho.
 
-All five faces use 1,000 units per em. The italic text faces have a 10° inclination. The full-size Latin and Greek alphabets share drawings across text and mathematics. Their bearings and accent positions can differ.
+Intreccio is a humanist book face for sustained reading, especially on pages where English, Vietnamese, Greek and mathematics alternate. A reader should be able to move from a paragraph to a displayed formula and back without feeling a change of hand. The main strokes carry the line at small sizes. Variation belongs in the way strokes swell, turn and leave the paper. Preserve enough space at the joins for those movements to remain legible.
 
-## Files and coordinates
+This is the durable design brief, the source map and a set of working procedures. It assumes a fresh checkout and no access to previous conversations. Paths in commands start at the directory containing `build.py` and `readme.md`. The file you are reading belongs at `src/DESIGN.md`.
 
-The four independent text masters are in [Intreccio/masters](Intreccio/masters/). The math master is in [IntreccioMath/master](IntreccioMath/master/). The compiler builds OpenType CFF fonts directly from these sources.
+## Start a session
 
-| File | Editing convention |
+**For Codex CLI.** Start a design change with this instruction, followed by the specific request.
+
+> Read `src/DESIGN.md`, the relevant entries in `changelog.md` and the tests for the affected glyphs. Reproduce the issue with the local build. Identify the selected glyphs, their shared sources and the layer responsible for the problem. Make the smallest coherent change across the affected family. Compare before and after at reading size, in context and enlarged. Run the relevant checks. Report what changed, what was deliberately preserved, and what still needs human inspection.
+
+For a standing instruction, add one line to the project’s existing `AGENTS.md` or create it locally if absent. Keep the design reasoning in this guide.
+
+> Before making changes to Intreccio, read the opening brief and the relevant sections of `src/DESIGN.md`. Use the supplied proofs and tests, preserve unrelated work and keep review material outside release archives.
+
+| If the task concerns | Read first | Start the proof here |
+|---|---|---|
+| A comparison with another typeface | [Studying a reference](#studying-a-reference) | Match the word, size and setting before drawing |
+| A shared stroke, serif or kink | [Source map](#source-map) and [Drawing the family](#drawing-the-family) | Specimen 3–7 and 35 |
+| A loose word, ligature or apostrophe | [Text spacing](#text-spacing) | 6, 12 and 40 |
+| An accent or Greek character | [Languages and marks](#languages-and-marks) | 9–11 and 39 |
+| An absent symbol, alphabet or script | [Mathematics](#mathematics) | 18–22, 27, 35–36 and 41 |
+| An integral, radical or delimiter | [Operators and assemblies](#operators-and-assemblies) | 14, 23, 30, 34 and 37–38 |
+| A defect at small sizes | [Hints and rendering](#hints-and-rendering) | 5, 12, 26 and 41 at their intended sizes |
+| A local build, review or release | [Build and verification](#build-and-verification) | [Test guide](../tests/readme.md) and [release history](../changelog.md) |
+
+Use the [specimen](../Intreccio-Specimen.pdf) to judge a design in use. Use the [glyph book](../Intreccio-Glyphs.pdf) to identify a glyph ID, alternate or component. Use the [interactive specimen](../samples/Intreccio.html) to isolate text features. A glyph chart cannot tell you whether a paragraph reads well. When the guide is downloaded on its own, put it back under `src/` so that these links resolve.
+
+### What to preserve
+
+1. **The line comes first.** A beautiful curve that produces a dark knot in a 10-point word needs another pass. In an unfamiliar formula the distinctions between letters also matter. Test `l I 1 ℓ 𝓁`, `ο o 0`, `v ν`, `φ ϕ` and `ρ ϱ` in plausible contexts. Some related forms intentionally share a drawing.
+2. **A steady hand with local variation.** Keep the rhythm of the main strokes, the shape of the counters and the direction of the stress. A shoulder can lean away from the stem. A foot can be shorter where two serifs face one another. The variation should have a visible reason.
+3. **Economy with breathing room.** Close gaps that split a word into pieces. Leave the throat of an arch, the mouth of a letter and the space around a mark open. One pair may need tightening while the next needs loosening.
+4. **Reuse by function.** Identify the native part that performs the same job. Reuse a complete drawing if it fits. Share a shorter run when only the entry or exit agrees. Give optical sizes and structurally different letters their own solutions.
+5. **Keep changes attributable.** Preserve a control build. Change one cause at a time. Keep unrelated advances, glyph IDs, character mappings, style choices and layout behavior stable. A broad change needs a correspondingly broad proof.
+
+Three kinds of evidence recur below. **Structural requirements** such as glyph order and valid masks are enforced by the compiler or verifier. **1.4 measurements** describe the approved reference build. An intentional redesign can change them with evidence and updated tests. **Optical judgments** require looking at words and formulas. Numerical minima are useful warnings, never a substitute for that reading.
+
+## Studying a reference
+
+Start with a question narrow enough to answer from a specimen. “Where does the thin stroke of η begin to thicken?” is useful. “Make the Greek look like Minion” gives no stopping point. Write down the defect in Intreccio first, including a word that shows it and a related word that already works.
+
+### Make the comparison fair
+
+1. **Identify what you can see.** Record family, edition, weight, optical size, roman or italic, language, feature settings, source, page or URL and date. Check that the requested font actually rendered. A substituted Greek run or a synthetic italic can invalidate a comparison. Label unknowns. A public preview does not identify the underlying Bézier construction, hints or kerning values.
+2. **Prepare two comparisons.** First set both faces at the same point size and line length to see their effect on the page. Then match the apparent body height to study construction. For Latin, multiply the reference size by Intreccio’s measured x-height divided by the reference x-height at the same initial size. Check capitals separately at matched cap height. For Greek compare the body of ο and nearby lowercase letters. For operators align the math axis and compare the intended styles. Keep the aspect ratio fixed.
+3. **Read at three scales.** At paragraph scale, mark changes of color, rivers, conspicuous words and breaks. At word scale, follow the white shapes under arches, between letters and around dots. At enlargement, locate extrema, inflections, the onset of a flare and the angle of a cut. Return to the original size before judging the result. An enlarged low-resolution screenshot can suggest where to look but cannot prove a kink.
+4. **Separate the variables.** Compare feature-on and feature-off runs in the same engine. Compare the same letters between neutral neighbors, then between difficult neighbors. When measuring slope, use two sections of a long stem above and below the shoulder zone, away from the serifs. For a diagonal, measure thickness perpendicular to the local stroke. For a bowl, follow both edges around the turn.
+5. **Describe the relationship in words.** Record where a thick stroke accelerates into a thin one, which edge stays nearly straight, what controls the counter, and how the ending responds to its neighbor. Mark which parts are direct observations and which are hypotheses. With image-only evidence use relative descriptions or ratios. Do not invent font-unit precision.
+
+**Working from a terminal.** If a web preview is available, verify the rendered font for each script, especially Greek. Use a public specimen PDF when the preview omits a language or feature. Preserve the page number and setting. A container without a browser can still compare local PDFs. If the reference is unavailable, label the proposed explanation as a hypothesis and rely on the native controls. Never report a visual comparison based on a family name alone.
+
+With Poppler installed, this example identifies embedded fonts and renders a page of the supplied specimen at two resolutions. Use the same commands on the corresponding candidate page. Put the resulting proofs outside the package.
+
+```sh
+proof=$(mktemp -d ../intreccio-proof.XXXXXX)
+pdffonts -f 38 -l 38 Intreccio-Specimen.pdf
+for dpi in 96 384
+do
+  pdftoppm -f 38 -l 38 -singlefile -r "$dpi" -png Intreccio-Specimen.pdf "$proof/integrals-$dpi"
+done
+printf '%s\n' "$proof"
+```
+
+At 96 dpi a 10 pt em spans about 13 pixels. Check that view at one image pixel per screen pixel. Use the larger rendering to locate the cause of an awkward gap. Compare fixed line breaks for local changes and natural reflow for reading rhythm. For a spacing change, overlay the two versions aligned on the first letter, then realign each letter at its own origin to separate movement from redrawing.
+
+### What to look for
+
+| Question | Useful controls | What the answer changes |
+|---|---|---|
+| Where does the pen appear to bear down? | `o e c` beside `n h`, then `ο θ ϕ` | Compare the axes of inner and outer curves. Shift the transition if the bowl is lifeless. Avoid uniformly thickening the entire loop. |
+| What makes an ending feel related? | `a e c t`, `C G S`, italic `f` beside ∫ | Compare the last few stroke widths, the cut angle, the amount of flare and the white wedge just before the cut. Reuse the cut where the approach differs. |
+| What makes a join feel effortless? | `n m h`, `Th`, `η π τ` | Follow the inside and outside tangents separately. Check the depth and width of the crotch, when the stroke gains weight and whether the stems remain distinct. |
+| Is the apparent tilt consistent? | `minimum rhythm`, `η ι κ λ`, italic math variables | Distinguish the long-stroke inclination from the axis of a bowl, the angle of an entry and the sweep of a tail. Correct the part that drifts. |
+| Is a gap really a spacing defect? | `noon nonono`, `osso cosmos`, `o’clock L’A` | Compare the minimum gap, the area above and below it and the sequence of gaps across the word. A narrow spot can coexist with a conspicuous hole. |
+| What survives reduction? | `& i j ℓ`, `ể ễ Ễ`, `𝔢 𝔭 𝔪`, `𝔸` | Watch dots, counters, channels and hairlines at several pixel origins. Decide whether the remedy belongs to the drawing, an optical cut, the hint program or positioning. |
+
+### Translate an observation into Intreccio
+
+Use public specimens or material available for inspection. The reference provides a design question. Draw with Intreccio’s geometry. Do not trace silhouettes, extract proprietary outlines, fit control points to an image, import another face’s metrics or ship its previews. Keep a separate record of any actual source contributions and their provenance. The [origins](../readme.md#origins-and-license) and [notices](../OFL.txt) describe the inherited material.
+
+| Reference used during development | Question worth revisiting | Intreccio’s answer and a failure to watch for |
+|---|---|---|
+| Adobe Caslon, particularly the `Th` joint | Can a joined capital retain the right-hand gesture of the free T? | Keep a small rise over the joint and a curved bracket underneath. Borrow the stem and flag from this style’s T and the shoulder from its h. A full second serif makes a lump. Erasing the rise leaves a one-sided bar. |
+| Bembo Book and the family’s own ET Bembo ancestry | How much movement can related heads and exits share? | Compare `l b h d k` and `a e c t`. Share the vocabulary of cuts. Vary their placement with the counter. The lower exit of a and higher opening of e are both necessary. |
+| Minion and Minion 3, Greek specimens | Where does the stroke turn, swell and release across a word? | Look at groups such as `ο θ ϕ`, `η π τ` and `ζ ξ ς`. Start from the native o and the rhythm of the h shoulder. Give the Greek letters their own joins and terminals. A common slant alone leaves the line mechanical. |
+| Minion 3, accented text and punctuation | How is the space inside a stack or around a high quote distributed? | Nest the tone into the available space. Center the stack on the visible body of Intreccio’s letter. Fit both sides of the apostrophe and test the three-letter context. |
+| Euler, STIX Two Math and Garamond-Math | What makes a mathematical alphabet or large sign recognizable when reduced? | Keep script movement, double-struck channels and operator structure distinct. Use Intreccio’s weight hierarchy, local cut angles, axis and surrounding spaces to relate them to the text. |
+
+**A working experiment.** Suppose the top of *h* in *Th* looks heavy. Compare the ligature to the separate letters with `liga` disabled. Mark the left flag height, the right crest, the h stem and where the inner curve leaves the crossbar. Make one trial that changes only the inner bracket and one that changes only the facing feet. Hold the advance fixed. Read *Thin, Then, Theorem, Thương* and *Thị* beside *thin, human, office* at 9, 10 and 12 pt in all four styles. Reject a formally symmetric top that makes the ligature look darker than the neighboring word. If only one hinted rendering has the dark join, inspect the masks before redrawing.
+
+Keep a short note with the proof so that a future maintainer can repeat the comparison.
+
+```text
+Problem and smallest example
+Reference, exact style, source, size, renderer and unknowns
+Observed relationship and competing explanations
+Intreccio control glyphs, shared parts and constraints
+Trials, held-fixed quantities and actual-size proofs
+Accepted change, rejected alternative and reason
+Affected glyphs, tests, residual risks and next check
+```
+
+## Source map
+
+The four [text masters](Intreccio/masters/) and the [math master](IntreccioMath/master/) are independent static CFF sources. The [compiler](compiler.py) expands the shared geometry and builds layout from project data. A text change reaches Math only through a shared reference or an explicit matching edit. Never use the generated OTF or WOFF2 as the editable master.
+
+### Landmarks in 1.4
+
+All faces have 1,000 units per em. The OS/2 x-height is 430 and cap height 672. These are alignment references. Curves overshoot them. Read the relevant `settings.json` for actual blue zones. A 10° right lean is recorded as `post.italicAngle = -10`. Math contains sloped alphabets even though the font-wide angle is zero.
+
+| Face | Glyphs | Advance of o | Advance of ℓ | Space / nonbreaking space | Th advance / left bearing |
+|---|---:|---:|---:|---:|---:|
+| Regular | 2,135 | 538 | 419 | 253 / 268 | 1,089 / 32 |
+| Italic | 2,093 | 437 | 414 | 222 / 222 | 980 / 64 |
+| Bold | 2,090 | 524 | 445 | 253 / 253 | 1,105 / 21 |
+| Bold Italic | 2,080 | 471 | 450 | 236 / 236 | 1,048 / 58 |
+| Math, unstyled characters | 8,222 | 541 | 410 | 200 / 200 | — |
+
+The unequal Regular spaces are present in the 1.4 metrics. The equality checked in the italic tests applies to the two italic faces. A word-space change can alter a whole book’s line breaks. Treat it as a deliberate decision.
+
+| Source | What it controls |
 |---|---|
-| `glyphs.json` | Order is glyph ID order. Each record holds advance, left bearing and a list of `[part, dx, dy]` placements. |
-| `outlines.json` or `contours.json` | Each part is a closed path in local absolute coordinates. Use `M x y`, `L x y`, `C x1 y1 x2 y2 x y` and `Z`. The second filename belongs to Math. |
-| [Endings.json](Endings.json) | Reusable sequences of open path commands. Insert `&name dx dy` in a contour to translate the named drawing. |
-| [Shared.json](Shared.json) | An entry beginning with `@` in a master refers to a path here. Each key is a stable identifier. |
-| `cmap.json` or `unicode.json` | Hexadecimal Unicode value to glyph name. Math also has `variation_sequences.json`. |
-| `settings.json` | Naming, metrics, CFF private values, vertical alignment zones and embedding permissions. |
-| `hints.json` | Horizontal and vertical CFF stems, optional masks and a command count. Mask indexes refer to the horizontal stems first. |
-| `layout.ttx` | Script, language, feature, lookup and mark attachment structure. |
-| `classes.json`, `exceptions.json` | Class and individual positioning data for the lookups in the layout file. |
-| `spacing.json` | Final text and math pair adjustments in design units. The compiler groups identical rows and columns into kerning classes. |
-| `punctuation.json` | Each row gives left glyphs, punctuation, right glyphs and extra advance. The correction belongs to the middle glyph. Single high quotes move by half of that amount to share the added space. |
-| `mark-kerning.json` | Each starting glyph maps to rows of `[second, third, extra advance]`. These rules keep a separately attached mark clear of the neighboring letter. |
-| `swash.json` | Following glyphs that select the short form of Q when the optional swash would interfere. |
+| `glyphs.json` | Ordered map of glyph names to `[advance, leftBearing, [[part, dx, dy], …]]`. Order is glyph ID order. Preserve it, append new glyphs and avoid sorted-key rewrites. |
+| `outlines.json` in text, `contours.json` in Math | One closed path per local part. Coordinates are absolute integers in the part’s frame. Commands are `M x y`, `L x y`, `C x1 y1 x2 y2 x y` and `Z`. Separate disjoint contours into distinct parts. |
+| [Shared.json](Shared.json) | A local path string beginning with `@` names an entire shared contour. A shared key must have owners in more than one master. Keep identifiers stable. |
+| [Endings.json](Endings.json) | Open command sequences invoked with `&name dx dy` inside a contour. The enclosing path supplies `Z`. The verifier expects at least two source references per fragment. |
+| `cmap.json` in text, `unicode.json` and `variation_sequences.json` in Math | Hexadecimal Unicode keys, glyph names and standardized variation mappings. Distinguish the code point, glyph ID, glyph name, part and shared path. |
+| `settings.json` and `hints.json` | Naming, metrics, CFF private parameters, blue zones and per-glyph stems, masks, flex pairs and command counts. |
+| `layout.ttx`, `classes.json`, text `exceptions.json` | Script and language registration, GDEF, GSUB, GPOS, anchors and pair lookups. Class and exception keys use the lookup and subtable indices. Reordering the XML can change their meaning. |
+| `spacing.json` | Additive optical pair corrections. The compiler groups identical rows and columns. Inspect the final shaped run before selecting a value. |
+| Text `punctuation.json`, `mark-kerning.json`, `swash.json` | Three-glyph punctuation fits, contextual neighbor clearance and contexts selecting the short Q. |
+| Text `math-bases.json`, `math-marks.json` and [MathText.json](MathText.json) | Added text mark attachments and the required repertoire. The repertoire list does not supply the outlines. |
+| Math `constants.json`, `corners.json`, `italic.json`, `accents.json`, `construction.json` | Global math parameters, local index fits, italic corrections, top attachment coordinates, variants and assemblies. |
 
-### Mathematical letters in text
+### Trace a change before drawing
 
-[MathText.json](MathText.json) lists the 1,257 code points required in every text face, the subset of 1,043 `mathalpha` entries, and the ordered Greek alphabet used for checks. It describes coverage. The editable drawings remain in the five masters. The release keeps all previous IDs and appends additions to each text master.
+Read the raw JSON to find references. `compiler.read()` already expands them for outline files. For example, Italic `o` has advance 437 and left bearing 43. Its first part starts at translation `(42, -12)`. The left bearing follows the actual Bézier minimum, which can differ from a part’s translation. Italic `ổ` uses both o parts plus its marks. In 1.4 the two parts of italic o resolve to shared contours with **32 and 38 placements** across all five masters. Even Regular contains explicitly italic mathematical characters.
 
-For `uni2113`, Regular uses the Intreccio Math paths and a 419-unit advance. The math advance is 410. Edit the italic and bold variants in their own masters. Retain the two contours and check the inner loop at small sizes. The letter has an independent top anchor and a bottom anchor under the descending stroke. Keep it distinct from Latin l and U+1D4C1.
+Run this read-only example from the project root. Change `focus` to a master and glyph name such as `("Regular", "T_h")` or `("Math", "u1D453.s")`. Replace `uses[:4]` with `uses` for the full list. Each result gives the style, glyph, local part and its two placement coordinates. The count is per part placement containing the key. It does not count repeated occurrences of a fragment inside one part.
 
-Each text master's `math-bases.json` contains three (x, y) pairs per added base for marks above, marks below and overlays. The `math-marks.json` entries are [class, x, y]. Classes 0, 1 and 2 use those pairs. Classes 3 and 4 use the right ink edge for upper-right marks and the annuity sign. The compiler derives these positions from the Bézier bounds, then registers both existing and new mark coverage in GPOS. Each mark has zero advance.
+```sh
+python - <<'PY'
+import json
+from collections import defaultdict
+from pathlib import Path
 
-Use [the operator test](../samples/Intreccio-Operators.tex) for `\len`, `\mathrm`, nested indices and text accents. Run [the release checks](../tests/readme.md) after editing the contour, anchor or spacing data.
+src = Path("src")
+masters = {p.name: p for p in (src / "Intreccio/masters").iterdir() if p.is_dir()}
+masters["Math"] = src / "IntreccioMath/master"
+def read(p, key):
+    return json.loads((p / (key + ".json")).read_text(encoding="utf-8"))
 
-### Fitting the Th ligature
+shared = read(src, "Shared")
+owners = defaultdict(list)
+targets = set()
+focus = ("Italic", "o")
+for style, p in sorted(masters.items()):
+    paths = read(p, "contours" if style == "Math" else "outlines")
+    for glyph, (advance, lsb, parts) in read(p, "glyphs").items():
+        for part, dx, dy in parts:
+            ref = paths[part]
+            key = ref if ref.startswith("@") else f"{style}/{part}"
+            path = shared[ref[1:]] if key.startswith("@") else ref
+            keys = {key} | {w for w in path.split() if w.startswith("&")}
+            for k in keys:
+                owners[k].append((style, glyph, part, dx, dy))
+            if (style, glyph) == focus:
+                targets.update(keys)
+assert targets, focus
+for k in sorted(targets):
+    uses = owners[k]
+    print(k, len(uses), "placements", sorted({s for s, *_ in uses}))
+    print(uses[:4])
+PY
+```
 
-The local part `T_h.1` joins the leading flag and stem of the style’s T to the arch of its h. Check the crest at the left and right ends against T. The inside curve starts horizontally and ends tangent to the h stem. The left and right flags should rise to the same height. Compare the two facing serifs in the uprights at text sizes. Their inward reach is deliberately shorter than on the separate letters.
+**Choosing an edit.** Move the placement when only an accent sits off center. Change a local contour for all its intended local users. Change a shared path or fragment only after reviewing its other users. To isolate one glyph, create a local part and redirect just that placement. Check that the old part still has a user, the shared path still has multiple masters and any required text–math matches survive. Search for independently drawn optical variants too. The reference walk cannot find a visually related drawing with no common key.
 
-For italic o, edit the additive pair values in `spacing.json`. Check the result after all kerning lookups, including the class values. Compare *os*, *om*, *top*, *most*, *common*, *hôm* and *thông* in both weights. Watch the accents before extending a correction to all members of a class.
+In 1.4 the 2,149 shared paths have 9,472 master references. There are also 1,898 fragments. The fragments have 6,918 source references and 21,170 expanded placements. A single fragment edit can matter more than a long diff. For `&Regular.exit 422 59`, the fragment `L -16 16` ends at `(406, 75)` before the part translation. The previous point supplies the start. The same fragment can arrive at two different angles if those previous points differ.
 
-The total adjustment for *os* is −39 in Italic and −38 in Bold Italic. Compare the facing curves with *so*. The horn of *ơ* reduces the available space, as does the slash of *ø*. Use the separate settings for those forms even when adding a mark. After changing any of these values, run [the optical size and spacing test](../tests/optics.py).
+## Drawing the family
 
-In Italic and Bold Italic, keep the ordinary space and the nonbreaking space equal within each face. Check word breaks in a justified paragraph as well as the natural width in a single line. With kerning enabled, compare *re* with *ri*, *th* with *Th* and *We* with *Wê*. The two weights have different clearances. The italic letter widths stay fixed when the kerning feature is disabled.
+### Weight and direction
 
-If a separately attached accent projects into a neighboring letter, adjust that context in `mark-kerning.json`. A rule acts on a sequence of three glyphs. When dividing the coverage into subtables, keep all rules for a given first glyph together so that the contextual lookup still reaches every matching sequence. Recheck the desktop and web fonts with the italic test.
+Regular sets the color of the page. The stems of *n* and *m* are about 79 units, those of *h* about 80. The family gained small amounts of downstroke weight and stronger rising strokes at the arches because the joins were fragile at low resolution. Protect the white under the shoulder. If a junction vanishes at reading size, put weight where the thin stroke enters the stem. A uniform offset changes both counters and makes crossing strokes disproportionately dark.
 
-### Reusing endings
+Italic is narrower, with its own entries, feet, turns and contrast. Check the long stems against the 10° axis, then cover the stems and look at how the curves move. The slant of the bowl, speed of the shoulder and diagonal of a terminal need room to differ. In the 1.4 Th ligatures, the T and h stems measure about 10.3° and 10.0° in Italic, 10.9° and 10.0° in Bold Italic. Straightening the capital to a common number would erase some forward movement.
 
-The compiler expands `&name dx dy` before placing the complete contour. The translation is relative to the local contour origin. For example, `&Regular.exit 422 59` expands to a line ending at (406, 75) because the fragment contains `L -16 16`. The point immediately before this command determines the start of the cut. Use distinct translations for each terminal height. Place a shared head at its crest and keep the underside tangent to its stem.
+Bold earns its weight in the main strokes. Keep the rising leg of A lighter than the descending one and leave air in *rn, rm, ri*. Watch both arches in *minimum*. In Bold Italic check that heavier entries do not close the eye of *e* or turn a row of arches into a single dark band. As a broad check on color, the 1.4 median ratio of bold to regular ink area over 52 Latin and 48 Greek letters was 1.38 upright and 1.35 italic. Compare similar letters individually before interpreting a median.
 
-Fragments contain absolute `M`, `L` and `C` coordinates in their own local frame. Only the enclosing path supplies `Z`. A fragment may serve shared paths and face-specific paths. The hint masks and command counts refer to the expanded drawing. Run `python3 src/verify.py` after building to check the placement of the common heads and the use of the terminal cuts.
+### Families of details
 
-The upper returns of upright *C* and *S* use the style’s `CHead` and `SHead` fragments. The corresponding `smallCHead` and `smallSHead` fragments serve the small capitals. The same cut continues into forms with a joined cedilla. Use `SFoot` and `smallSFoot` for the lower turns. The bowl of *G* has its own curvature. Keep its angle close to that of *C* in the same style without forcing the two bowls to the same width.
+| Group | Relationship to keep | Optical check |
+|---|---|---|
+| `l b h d k` | Use the same ascender head and crest within a style and optical size. Match the underside to the local stem. Include barred forms, superior letters and the corresponding math cuts. | Compare *blind, behold, hidden*. A head can be aligned at the top and still look too heavy at the shoulder. |
+| `i j m n p r u v w` | Keep related entries and dots. Look for `.start` in italic and `.entry` in upright forms where present. Upright d and u share the lower-right `.toe` with related forms. | Read *minimum, murmur, river*. Compare dot size and separation before and after a change to the stem. |
+| `a e c t æ œ ft fft` | Share the final cut. Keep a’s exit low and the mouths of e and c open. In italic a and q the upper counter turns smoothly into the closing stem. | Check *react, creature, effect, cœur*. Inspect the small white notch before the exit. |
+| `C G S` | Retain the softened upper-right points, C’s open lower cut and G’s bar. The G bowl has its own width. Use `CHead`, `SHead`, `SFoot` and their small-cap counterparts where applicable. Check cedilla forms. | Compare the point and the hollow beside it. The hollow needs a horizontal tangent and a plausible change in curvature on both sides. A sharp intentional tip and a kink in the following curve are different defects. |
+| `n m h` and joined f forms | Keep each arch alive through the join. Match the shoulder and right exit after translation. Check *fh, ffh, Th*, the f head, the long ſ and the italic ĳ. | Look for a dark patch at the branch or a disappearing upstroke. Keep the two spaces under m balanced. |
+| `x χ λ k N` | Keep the weight continuous where a curve leaves a diagonal. In italic x inspect the lower-right turn in both weights, all three math sizes and the corresponding text forms. | Inspect the silhouette in reverse contrast. Compare the inside and outside turns separately. A smooth outline on one side can hide a pinched stroke. |
+| `T h Th` | `T_h.1` joins the style’s native T stem and flag to its h shoulder. Match the crest heights at both ends of T. The right crest retains a trace of the terminal. The bracket begins horizontally and turns tangent to the h stem. Facing feet in the uprights are shorter. | Overlay T and h separately at their own origins. Check the space immediately under the crossbar and at the feet. Follow the h into the next letter. |
+| `Q`, small capitals and figures | Keep the two Q forms together in the right-hand classes for incoming kerning. Their tails justify different outgoing fits. True small caps need their own stroke widths, terminal cuts and accents. Maintain the rhythm of oldstyle figures within lowercase. | Try a preceding small capital and a following descender or dotted Vietnamese capital. Check tables for equal column advances and raised digits against punctuation. |
 
-Check the point where the nearly vertical cut meets the short rising curve. At the neighboring hollow, the two curves must share a horizontal tangent. Compare their curvatures on either side of that tangent. The verifier checks the main forms and the two script sizes separately. On Regular small-cap *G*, a single upper horizontal stem aligns the tip and shoulder in the rasterizer. Retain the separate accent hints when editing this area.
+### Repairing a curve
 
-When editing the text spacing, check the words *minimum*, *morning*, *honneur*, *những*, *hôm* and *thường*. Check the two arches of *m* at small sizes. Test both the bare *h* and the exits of *Th*, *fh* and *ffh*. Compare precomposed and decomposed accents with common ligatures enabled.
+1. Locate the defect at reading size, then inspect the filled shape, the counter and the control polygon at high magnification. Find the corresponding point in the other weight and any smaller math drawings. Check the closing segment across `Z` as carefully as an explicit segment.
+2. At a smooth join P, let A be the last control before P and B the first after it. The incoming vector `P − A` and outgoing vector `B − P` should point in the same direction. Test a small normalized cross product **and a positive dot product**. Parallel vectors pointing opposite ways indicate a reversal. Use the actual segment direction on a line. Preserve intentional corners.
+3. Compare curvature immediately before and after the join. Collinear handles can still produce a flat spot followed by a bump. Move a handle along the tangent before moving the node. Look for abrupt changes in thickness measured across the stroke, little inflections and near-zero handle lengths.
+4. To merge two cubics, preserve endpoints, outer tangent directions and intended extrema. Compare the curves by distance in both directions, sampling more densely near bends. Check the other edge of the stroke, bounding box, winding and hints after integer rounding. Reject the merge if it erases a purposeful turn or crosses a mask change that cannot be preserved.
+5. Keep exterior contours counterclockwise and holes clockwise. Verify counter containment, self-intersections, crossings and the rounded leftmost ink coordinate. A control handle or the first on-curve point may lie outside the true extremum.
 
-The short and long versions of *Q* share the same incoming kerning. Keep both glyphs in the same right-hand classes when editing the pair tables. Their tails have different reach, so their outgoing kerning can differ. Test a preceding small capital with both the swash and small capitals enabled.
+In 1.4, 689 two-cubic fits were accepted with a largest sampled deviation of 0.43 unit. A separate pass adjusted 570 handles at 530 joins. These numbers describe what worked on those outlines. A point earns its place by controlling shape or hint behavior. Never optimize a font for the number of points removed.
 
-The 1,898 fragments in `Endings.json` have 6,918 references across the sources. Expansion gives 21,170 placements across the five desktop fonts. Check the endpoints as well as the explicit commands. Two copies of the same open curve can have different tangents if they start at different points. When simplifying two cubics, check the maximum deviation, the tangent at each outer end and the counter on the other side of the stroke. Recalculate hint mask positions if the number of commands changes.
+## Text spacing
 
-The 2,149 shared paths cover 9,472 master references. A path may also serve many glyphs within a face. Before changing it, check every placement. For a local variant, replace the reference with a private path string or point just that glyph at a new part. After any edit, check the left bearing and the positions of accents, ligatures and small capitals.
+**Diagnose the scale of the problem before editing a pair.** Read a paragraph at natural width and justified, then the target word in several surroundings. Repeat with kerning off. If most combinations on one side look wrong, inspect the sidebearing and shape on that side. If a whole word floats between neighbors, inspect the space. If the problem depends on the third character, isolate punctuation, a combining mark or a substitution. If the problem appears only at a few pixel sizes, inspect the raster first.
 
-Exterior contours run counterclockwise and counters run clockwise. Check joins at large size, then reduce the sample. A tangent aligned on the drawing board can still give a dark spot at 12 pixels. Check the derivative direction and the neighboring stroke widths before adding a new point.
+### The italic o lesson
 
-## Serif Greek
+In an earlier pass the italic word spaces occupied too much of the line. Tightening *os* could not fix that. Once the spaces were reduced to 222 and 236 units, the pair itself still looked wider than *so*. A further ten-unit adjustment in 1.4 brought the nearest clearances to 80.5 versus 79.2 units in Italic and 76.9 versus 76.6 in Bold Italic. The closest points slide along the curves as the letters move. A ten-unit kern need not remove ten units of minimum clearance.
 
-Look for the paths beginning with `greek.` in [Shared.json](Shared.json) and the runs beginning with `Greek.` in [Endings.json](Endings.json). Compare π with τ and ζ with ξ and final ς before changing the entry or the descending return. The regular omicron follows the Latin bowl with a width adjustment. The italic omicron and the shoulder of eta use the italic text forms as their models. Keep the body slope at 10° and judge the turns separately from the long strokes.
+| 1.4 shaped adjustment | Italic | Bold Italic |
+|---|---:|---:|
+| `os` | −39 | −38 |
+| `so` | −36 | −35 |
+| `om` | −11 | −7 |
+| `to` / `op` | −28 / −13 | −24 / −13 |
+| `bs` / `ps` | −23 / −23 | −22 / −21 |
+| `wo` / `gg` | −21 / +31 | −23 / +37 |
+| `oc` / `ốc` / `oß` | −14 / −14 / −18 | −14 / −14 / −17 |
+| `ơs` / `øs` / `ǿs` | −35 / −22 / −16 | −35 / −22 / −15 |
 
-Use the same full-size drawing in text, the explicitly styled Unicode alphabets and the corresponding math glyph. Adjust bearings and accent attachment positions independently. The two smaller math sizes have their own contours. Test both openings of ϕ and the upper counter of β in all weights. For a change to Υ, check Ύ and Ϋ as well as the unaccented letter.
+**The number in the source is only one contribution.** For Italic `spacing.json` contains −29 for `o` followed by `s`. Existing positioning contributes −10. In Bold Italic these contributions are −27 and −11. Writing −39 into the Italic source row would overtighten the pair. Use the measured difference from the current total as a trial delta. Verify the new total after rebuilding. Never apply a text kerning recipe blindly to math lookups.
 
-Monotonic vowels reuse their base and carry positioned mark paths. Keep the two dots of ΐ and ΰ clear of the acute. Check Greek vowels in canonical composed and decomposed forms with `python tests/greek.py .` from the project root.
+The following read-only check measures the change in total advance with `kern` enabled, keeping glyph IDs fixed. To check a mark, inspect the glyph offsets too. An offset can move ink without changing the advance.
 
-## Vietnamese vowels
+```sh
+python - <<'PY'
+from pathlib import Path
+import uharfbuzz as hb
 
-The last two parts in *ế ề ể ễ* and *ắ ằ ẳ ẵ* are the vowel mark and its tone. The shared parts with names beginning with `viet.` use `lc` for lowercase, `uc` for capitals and `sc` for small capitals. The grave belongs on the right slope of the circumflex. Use the shallower circumflex only under a tilde. Center the lower end of a tone over the inside of the breve. The dot below has an independent position.
+def shape(font, word, kern):
+    b = hb.Buffer()
+    b.add_str(word)
+    b.guess_segment_properties()
+    hb.shape(font, b, {"kern": kern})
+    ids = [g.codepoint for g in b.glyph_infos]
+    assert 0 not in ids
+    return ids, sum(p.x_advance for p in b.glyph_positions)
 
-For capital E and the small capital, find the center between the left edge of the stem and the end of the top arm. Allow a little for the serif extending to the left. Check the dot below against the foot independently. Keep the apex on the same axis through *Ê Ế Ề Ể Ễ Ệ*. Apply the same test to *Â* and *Ô* in every case, comparing each family with its own base.
+for style in ("Italic", "BoldItalic"):
+    path = Path("build/otf") / f"Intreccio-{style}.otf"
+    f = hb.Font(hb.Face(path.read_bytes()))
+    f.scale = (1000, 1000)
+    for word in ("os", "so", "om", "to", "op", "gg", "ổš", "ơs", "øs", "ǿs"):
+        plain, w0 = shape(f, word, False)
+        ids, w1 = shape(f, word, True)
+        assert ids == plain
+        print(style, word, ids, w1 - w0)
+PY
+```
 
-Judge the slant against the top of the bowl in *é ẻ ê*, then compare *kể chuyện*, *tiếng Việt*, *trở về* and *nét vẽ* at reading sizes. Preserve the hint masks of the base glyph. A bottom ghost hint aligns the lower edge of each compound circumflex. Share that alignment across the four tones. Check the vertical stem of the hook in *ẻ* separately from the sides of the bowl. Recheck pair spacing on both sides whenever a mark changes its reach.
+Read *osso, cosmos, post, almost, most, top, common, morning, suggest, hôm, thông*. Compare *re/ri*, *th/Th* and *We/Wê*. Read the full passage in [the italic test](../tests/italics.py). It measures 77,002 and 83,713 units with the 1.4 defaults. Its width changed by only 27 units in each weight during the last pass. A near-constant line length can conceal substantial local improvement or a pair of opposing errors.
 
-## Hints and alignment
+### Contexts and features
 
-The text faces use individual CFF alignment zones, stem widths and masks. The fork of *y* carries the horizontal alignment, allowing the descender to retain its outline at small sizes. For plain and accented letters, check the body of the letter independently of the tone mark.
+- Fit a representative pair, then group by **the profile facing its neighbor**. The outside right edge of *o* works for many accented forms. The horn of *ơ*, slash of *ø* and acute of *ǿ* introduce exceptions. [The optical test](../tests/optics.py) covers 28 by 6 forms in each italic. Include *ổì* and *ổĭ* before extending the same adjustment to tall following letters.
+- For `o'clock`, `o’clock` and `L’A`, inspect the gap on each side of the mark, then the clearance between the outer letters. `punctuation.json` supplies `[left group, separators, right group, extra advance]`. The middle glyph receives the extra advance. Single high quotes also move horizontally by half the adjustment, rounded down. Check the straight and curved forms separately, then stops, low quotes, dashes, ellipses, guillemets, slashes and brackets.
+- A three-glyph rule in `mark-kerning.json` adjusts the first glyph’s advance for a particular second and third glyph. Keep all rules for one first glyph together when splitting subtables. Compare precomposed Unicode (NFC), decomposed Unicode (NFD) and a genuinely separate mark that cannot compose. Normalization can make two spellings agree without ever exercising the attachment lookup.
+- Test `liga` on and off with *Th, ff, fi, fl, ffi, ffl, ft, fk, fb, fh, fj, fft, ffk, ffb, ffh, ffj*. Check the pair on each **outside** edge after substitution. Include `swsh` on Q and the contextual fallback, `smcp` and `c2sc`, and the text alternates `ss02` for ß/ẞ and `ss09` for the question mark.
+- Test all ten digits under `onum/lnum` and `pnum/tnum`, then `sups`, `sinf` and `dnom` with and without oldstyle and proportional settings. Verify the actual substituted glyph, the advance and alignment. The earlier failures of superscript 3 and inferior 1 were visible only in particular combinations.
 
-A hint record counts every move, line and cubic command, excluding the final close. Moving an edge may require a new stem even if that count stays fixed. After changing topology, regenerate the corresponding masks and command count. While drawing, an unhinted record uses empty `h` and `v` arrays and the new `commands` count. Restore the finished hints before distribution.
+## Languages and marks
 
-## Mathematical setting
+### Vietnamese
 
-The full-size text and math alphabets share contours. Optical variants such as `.s` and `.ss` carry additional weight and space. The `ssty` feature selects the smaller designs.
+Position an accent on the **visible support** of the base. For E, use the span from the main stem to the tip of the top arm, giving the projecting left serif less influence. Center the lower dot independently on the foot. Align the apex through *Ê Ế Ề Ể Ễ Ệ*. Repeat for A and O using those letters’ own shapes, then for lowercase, small caps and italics. A shared circumflex can need distinct placement. In italic *é ẻ ê* follow the top of the sloping bowl. The earlier e corrections of 28 and 31 units were specific to those designs.
 
-| File | Purpose |
+In *ế ề ể ễ* and *ắ ằ ẳ ẵ* the last two parts are the vowel mark and the tone. Look for `viet.` parts and the `lc`, `uc` and `sc` variants. The acute, grave and hook nest to the right of a circumflex. The grave relates to the right slope. The shallower circumflex belongs under a tilde. Fit the low end of a tone into the hollow of a breve. Preserve the gap when moving a stack as a unit. Check that the dot below *ị ỵ ệ* survives and that the horn of *ơ ư* still clears the next letter. The crossbar of đ must also work beside a tall neighbor.
+
+Check part placements for precomposed forms and anchors for combining marks. Keep base hints stable, check the lower ghost hint of the compound circumflex across tones, and inspect the hook in *ẻ* separately from the bowl. Recheck the matching upright forms in Math. Read *kể chuyện, tiếng Việt, trở về, nét vẽ, chữ viết, cửa sổ*. Stress *Tề, Vẫ, fề, ếh* and lines of *Ẳ Ễ Ở* below descenders at 10 on 14 pt. A comfortable accent stack must also fit the line above it.
+
+### Greek
+
+Read a Greek word between Latin words, then a Greek paragraph, then the same letters in a formula. Compare *ομοιότητα, μαθηματικά, λόγος, ρυθμός* beside *modulation, mathematics, method*. Watch the distribution of dark entries and light exits. Preserve the distinction between an isolated mathematical variant and the ordinary letter in a word.
+
+- Start with the round group. Regular omicron takes its cue from the Latin bowl with its own fit. Italic ο relates directly to italic o. Compare θ and ϕ for counter shape and keep both openings of ϕ clear, especially in the heavier cuts.
+- Follow the shoulder of η against h. Compare π with τ at the head, then ζ, ξ and final ς on entry and return. Let λ and χ turn into their diagonals smoothly. Check the upper counter of β and the joins of ω. Judge the long italic stems against 10° and the terminals against their neighbors.
+- Trace `greek.` in [Shared.json](Shared.json) and `Greek.` in [Endings.json](Endings.json). Keep each serif full-size drawing consistent across the text style, its explicitly styled Unicode counterpart and Math. Fit sidebearings, top attachments and smaller math outlines separately. Corresponding shapes may have separate IDs for positioning.
+- Check *ΓΑ, Υ Ύ Ϋ, ι ί ϊ ΐ, υ ύ ϋ ΰ*, both σ and ς, and *θ ϑ, φ ϕ, ε ϵ, π ϖ, ρ ϱ*. Preserve the Greek base in Ϋ and the space between the acute and the two dots. Run the [Greek checks](../tests/greek.py) for the four text styles, web versions and shared math drawings. The 1.4 repertoire covers monotonic Modern Greek. Full polytonic support remains outside that repertoire.
+
+## Mathematics
+
+**Reproduce the exact input.** Keep the document class, math style, chosen ranges, explicit spaces, macros, font paths and setup file in the first reproduction. Reduce it one variable at a time. Record the character, selected font file, glyph ID, optical size and position. Compare the same expression in direct Unicode, as a command and inside the user’s macro. A redefinition of `\mathsf` that uses `\text` will select a text family. Use `\symsfup{l}` to exercise a mathematical sans-serif l specifically.
+
+### The lesson of ℓ
+
+A warning naming `Intreccio-Regular.otf` identifies the face asked to draw ℓ. It does not by itself identify the macro that selected it. Plain `$\ell$` can use Math while an operator or a text-backed alphabet asks a text face for U+2113. Compare these with [the amsart example](../samples/Intreccio-Operators.tex) and check the log with `\tracinglostchars=3`.
+
+```tex
+% Preamble, after amsmath and unicode-math
+\DeclareMathOperator{\len}{\ell}
+% Document
+$\ell \quad \mathrm{\ell} \quad \len(w) \quad \overline{\mathbb Q}_{\ell}$
+$\hat{\ell}_i^2 \quad A_{B_{\ell}}$ and text ℓ
+```
+
+Regular `uni2113` shares the two math contours, fitted at 419 units in text and 410 in Math. Check the top anchor over the loop and the bottom anchor under the descending stroke. The other text styles have their own fits. Distinguish script ell U+2113 from mathematical script small l U+1D4C1. Substituting one code point for the other loses meaning.
+
+**When adding coverage**, inspect [MathText.json](MathText.json) and the actual installed `unicode-math-table.tex`. In table 0.8r, Math covers 2,437 distinct code points. All four text faces cover the 1,043 mathematical alphabet targets within the project’s 1,257-character text list. If the table changes, review the new character classes and where they are typeset. Add intentional mappings, append IDs, draw or reuse appropriate forms, fit them, hint them and verify desktop and web. A nonzero glyph ID alone does not prove the intended character appeared.
+
+For the added text bases, `math-bases.json` stores three anchor pairs for above, below and overlay. In `math-marks.json`, `[class, x, y]` uses those anchors for classes 0–2. Classes 3 and 4 use the right ink edge for upper-right marks and the annuity sign. Preserve zero mark advances. Check actual mark attachment with a noncomposing sequence. Test ordinary, roman, italic, bold, bold italic and operator contexts with two nested index levels in [the alphabet sample](../samples/Intreccio-Alphabets.tex).
+
+### Maintaining the alphabets
+
+- **Serif alphabets.** Reuse the corresponding full-size text contours. Keep independent IDs where lookup by code point matters. Thirteen Greek capitals per serif style share Latin contours and hints while retaining Greek identities for spacing. Compare styled Unicode directly with the result of `\symup`, `\symit`, `\symbfup` and `\symbfit`. The optional setup routes `\mathbf` to math symbols.
+- **Script and double-struck.** Keep the motion and open turns of the Euler-derived script distinct from the text italic. In 𝔸 the heavier inner right stroke must continue above and below the crossbar. Compare 𝕍, 𝕄 and ℝ. Preserve the light channel through each join at small sizes. Recheck the counters when increasing the dark stroke.
+- **Fraktur.** Preserve the crowns of 𝔦 and 𝔧, white bands in ℑ and 𝔍 and fine returns in 𝔐, 𝔊 and 𝔭. Include the older Unicode positions ℭ ℌ ℑ ℜ ℨ. The 52 regular Fraktur letters have separate `.s` and `.ss` forms, wider by 22 and 42 units respectively before scaling. Strengthen a fine return locally. Uniform expansion can close the eye of 𝔢.
+- **Sans, monospaced and dotless.** Test upright sans I, i and l with a follower. Keep the stems of reduced italic dotless i and j identical to their dotted partners. Check `dtls` under accents and `ssty` at both script levels. Preserve the 544-unit monospaced cell. Glyph book pages 234–236 pair the 114 added optical forms with their full-size models.
+
+Inspect [math layout](IntreccioMath/master/layout.ttx) for feature coverage. Stylistic set numbers have different meanings in text. In Math, compare `ss01` double-struck alternates, `ss02` partials, `ss03` script capitals, `ss04` and `ss05` heavier forms, `ss06` barred ℏ, `ss07` round-ended integrals, `ss08` alternate script, `ss09` tilde forms, `ss10` h and ℏ variants and `ss11` larger signs. Check what actually substitutes in the chosen style. The `.altwt` opening delimiters for the heavier forms have distinct IDs for spacing while keeping the original outlines, widths and extensible parts.
+
+### Which adjustment owns the gap?
+
+| Symptom | Inspect first | Control to preserve |
+|---|---|---|
+| The d is too far from f in `df_x` | [Math pair spacing](IntreccioMath/master/spacing.json), final GPOS and the selected d and f | Keep the x fixed relative to f. |
+| The x sits too far under f | `corners.json`, base `BottomRight` and index `TopLeft`, actual height and scale | Keep `df` unchanged. For an upper index inspect `TopRight`, `BottomLeft` and italic correction. |
+| A hat misses the head of f | `accents.json`, base origin and the accent’s own attachment | Compare upright, italic, bold and bold italic. Check the unaccented base with scripts. |
+| An isolated index fits but the next letter hits | Script advance, left corner, script origin, following glyph and `SpaceAfterScript` | Include the following letter in every proof. Avoid changing global space for one narrow glyph. |
+| Both indices together are cramped | Superscript and subscript shifts, minimum gap, depth, actual box extents | Compare each alone and the same pair on unrelated bases before changing a constant. |
+| A wide accent or limit hits only in a complex box | Inspect the final LuaLaTeX boxes and compare with the optional setup enabled | Preserve ordinary combinations, explicit glue and the behavior of the OTF alone. |
+
+**Adjacent letters.** For a HarfBuzz probe set the buffer script to `"math"` after guessing properties and choose `ssty` values 1 and 2 for the reduced designs. See `verify_differential` in [the verifier](verify.py). In 1.4 the italic mathematical pair 𝑑𝑓 takes −173 units, then −161 and −154 in the two reduced designs. Literal upright `df` and 𝑑𝑡 both take zero. Plain `df` in TeX math can select 𝑑𝑓 before shaping. The head and tail of f meet different parts of g, hence 𝑓𝑔 takes −231 and 𝑔𝑓 takes −84. Store the full adjustment for a math pair in one effective lookup. Overlapping lookups can add in HarfBuzz while LuaLaTeX uses just the first. Keep the capital classes working for `VA`.
+
+For `u1D451.s` retain both `u1D453.s` and `u1D453` as right-hand entries with the same value. One engine can see the substituted right glyph while another looks up the original character. Repeat for `.ss`. Only one entry should apply per pair. Check `df_x`, `a_{df}` and `a_{b_{df}}` in actual math.
+
+**Attachments.** A corner is `[heights, values]` with one more value than heights. Empty heights give one constant correction. Check ink at the height where the index approaches, especially near a long tail. Full-size italic f has advance 622, top attachment 519 and lower-right correction −155. Its top attachment differs from upright f at 298, bold f at 300 and bold italic f at 530. Fit the hat to the head. For ℏ use the italic h structure and a bar related to italic ł. Keep the corresponding corners and accent positions aligned across the h family.
+
+**A follower changes the answer.** Compare `V_{\symsfup{l}}` with `V_{\symsfup{l}}\Gamma`, then nest both. The sans l advances are 204, 256 and 270. At 70% scale the added 52 units buy 36.4 units in the parent. Moving the index origin by 12 more gives the following Γ 48.4 extra units in that setting. Inspect the distance from V to Γ as well as V to l. At larger point sizes LuaLaTeX can use a full-size drawing in the index. Adjusting only `.s` can leave the defect there.
+
+**Global references.** In 1.4 the axis is 250, script scales are 70% and 50%, subscript shift 250, superscript shifts 430 and 300 cramped, minimum gap 250 and space after a script 50. These constants interact with the boxes and style. Measure the result in the engine. Try 10, 14.4 and 17.28 pt first. Extend to smaller settings and 20.74 pt when selection changes. Include `\hbar_i^2`, `f_{i_j}^{T^2}`, `\hat{f}_i`, `\widehat{f}_k^W`, `\symbf{A}^{j}_{i}` and `\sum_{r=0}^{n}a_r`. Look for a detached index as well as a collision.
+
+## Operators and assemblies
+
+### Keep the same hand at a larger scale
+
+Set each sign in a formula, then beside its text relatives. Compare the dark strokes across the axis, the bracket under the serif, the counter and the approach to a terminal. Enlarge a display sign selectively so it carries a taller line without turning into a blot.
+
+| Group | What to keep in the proof |
 |---|---|
-| `constants.json` | Math axis, rule thicknesses, index shifts, style scaling and spacing. |
-| `corners.json` | Per-glyph lists of correction heights and kern values at each corner. With no heights, a single value applies at every height. |
-| `italic.json` | Italic corrections, including corrections for integral signs. |
-| `accents.json` | Top attachment points measured from the glyph origin. Check the head of italic *f* and the hat together. |
-| `construction.json` | Horizontal and vertical variants and extensible assemblies. Keep variant advances increasing and preserve connector overlap. |
+| ∏ ∐ beside H Π | The product’s uprights measure 92 across the axis with 30-unit serifs inline, 108 and 36 in display. Rotate the product through half a turn for the coproduct. Inspect the two joins and the gap between facing feet. |
+| ∑ beside Σ Z | Give the lower arm more weight, check both right terminals and follow the change in thickness along the diagonal. Keep the inline combined sum and integral below the 1,300-unit display threshold. Confirm selection of both sizes. |
+| ∫ ∬ ∭ ⨌ beside italic f | Relate the upper turn to f. The middle stroke is about 71 across inline and 95 in display. Reuse a single integral contour within each design. The repeated steps are 324 and 428, or 340 and 408 with `ss07`. Adjust translations, advance and hints together. Fit rings over the entire group. |
+| ∩ ∪ ⋂ ⋃ ∧ ∨ ⋀ ⋁ | Compare paired heights, cuts, junction weight and optical centering. Check the smaller relatives on the axis and the large forms beside their limits. |
+| + − ± ⊖ ⊝ ⊠ ≝ ≞ | Keep the intended connections and separations. Inspect tiny white cuts and the tilde gap in stacked relations. Match the small letters above equality to `d.ss e.ss f.ss m.ss`. |
 
-### Fraktur and narrow indices
+### Integral spacing has three separate causes
 
-Each of the 52 regular Fraktur letters has a separate script and scriptscript drawing. The advances grow by 22 and 42 units relative to the full-size letter. Compare the fine returns of 𝔐, 𝔊 and 𝔭 at actual index size, with particular attention to the white bands in ℑ and 𝔍. Keep the crowns of 𝔦 and 𝔧 alike. The capital letters ℭ, ℌ, ℑ, ℜ and ℨ have Unicode mappings in the Letterlike Symbols block.
+1. **Sign and limits.** In `glyphs.json` check the ink bounds and advance. In `italic.json` check the correction. The ordinary inline values are 626 and 242, display 898 and 432. The alternate display contour integral has correction 392. A larger correction can move a lower limit under a ring or arrow. Inspect both edges of that limit and the following delimiter. Compare `\oint_i\{x\}` and `\varointclockwise_i(x)`, wide and narrow lower limits, upper limits alone, both, `\limits` and `\nolimits`.
+2. **Operator to integrand.** Inspect the completed box and TeX’s automatic thin space. A lone lower limit can set the box width. The optional [LuaLaTeX setup](../samples/IntreccioMath-Setup.tex) considers the fixed automatic 3 mu glue in the outer list. It compares opposing ink in horizontal strips after limits are set. It can tighten a loose gap or open a crowded one. Keep the numerator, rule and denominator in the test. A short lower limit can hide a dangerous upper hook. Test `\int_{\prime}\frac1x` at 14.4 pt and `\int_{\prime}\frac{\mathbf{T}}x` at 20.74 pt with `ss07`. Compare roots and parenthesized terms before generalizing a fix to every box.
+3. **Integrand to differential.** In `\int_a^b f(t)\,dt` the author supplied `\,`. The more closely spaced example on page 38 uses `\mkern1.5mu` here. Neither the letter pair 𝑑𝑓 nor the integral’s bearing owns this gap. Preserve explicit positive and negative spacing. Test an unrelated operator as a control.
 
-Upright sans-serif I, i and l need enough advance at small sizes for the next full-size letter to clear the base. Compare $V_l$ by itself and in $V_l\Gamma$, using a sans-serif lower index in both. Repeat inside a subscript. At larger text sizes LuaLaTeX can select the full-size drawing for a subscript. Its upper-left corner value needs to leave enough room for the following letter. Compare 10, 14.4 and 17.28 points. When editing the smaller italic i and j, keep the stems of their dotless variants identical at the same size.
+Compare the stock OTF with the version using the setup. From `samples/`, the following lines go after loading `unicode-math`. Remove the `RawFeature` option for the ordinary design. Keep the font and helper from the same build. The helper assumes Intreccio Math is family 0.
 
-### Spaces beside letters and scripts
+```tex
+\input{IntreccioMath-Setup.tex}
+\setmathfont[Path=../build/otf/,RawFeature={+ss07}]{IntreccioMath-Regular.otf}
+```
 
-For adjacent letters such as $df_x$, edit the math master’s [spacing.json](IntreccioMath/master/spacing.json). It feeds the GPOS `kern` feature. The `BottomRight` corner of *f* controls the placement of the subscript *x*. Keep that setting independent of the gap between *d* and *f*.
+To isolate a behavior, define the relevant switch **before** the input line. `\def\IntreccioSkipIntegralSpacing{}` suppresses the integrand adjustment alone. `\def\IntreccioSkipAccentSpacing{}` disables the entire clearance callback, including the integral adjustment. Compare a wide accent with an upper script and a contour integral with a lower limit. The base letter’s corners cannot describe every accent above it.
 
-For a script glyph such as `u1D451.s`, keep both `u1D453.s` and `u1D453` in its row. HarfBuzz uses the substituted right glyph in a shaped run. LuaLaTeX can look up the right character by its original code after selecting a script glyph. The two entries cover those paths and only one applies to a given pair. Check $df_x$, $a_{df}$ and $a_{b_{df}}$.
+### Delimiters, radicals and long bars
 
-When changing script spacing, set the upper and lower indices alone, together and again in a nested index. Include `\hbar_i^2`, `f_{i_j}^{T^2}`, `\hat{f}_i`, `\symbf{A}^{j}_{i}` and `\sum_{r=0}^{n}a_r`. Check the next full-size letter as well. Both forms of the reduced Planck constant share their base stroke and corner settings with italic *h*.
+In [construction.json](IntreccioMath/master/construction.json) keep variant advances increasing, layouts reachable and connector lengths sufficient for the 26-unit minimum overlap. Test just below and above each transition, then with several extenders. Inspect seams, the weight of the rule, the axis and symmetry in paired delimiters. Compare a fraction, matrix, cases and tall nested radicals. Keep the 50-unit fraction and radical rules visually related.
 
-For italic *f*, measure the head and tail separately. For example, *fg* can close much farther than *gf*. Store the full adjustment in one lookup. Overlapping class and optical adjustments can add in HarfBuzz while LuaLaTeX uses the first value. The original capital classes still handle pairs such as *VA*.
+For `\sqrt[3]{x}` and `\sqrt[n+1]{\frac{a}{b}}`, inspect the degree against the rising stroke independently of the top bar. The 1.4 kerns before and after the degree are 142 and −220, with a 59% bottom raise. If only very tall signs clip, compare PDF viewers and the actual box. At six em or more the setup can emit radicals and bars as vector paths with the original measurements. Use `\def\IntreccioSkipTallSigns{}` to compare ordinary font output. A viewer defect should not drive a change to normal-size radical proportions.
 
-Thirteen Greek capitals in each of the four Latin-derived math alphabets have independent glyph IDs. They reuse the corresponding Latin contours and hint programs. This lets LuaLaTeX find pairs by the Greek character. The opening delimiters use the same principle for the optional `ss04` and `ss05` weights. Their `.altwt` forms share the original outlines, widths and extensible parts. Keeping these three left glyphs separate makes room for the low terminals of the heavier alternates without widening the default setting.
+## Hints and rendering
 
-In LuaLaTeX a wide accent on a single letter can share a box with that letter’s scripts. The MATH corner values describe the letter, so they cannot by themselves account for the accent above it. The optional [LuaLaTeX setup](../samples/IntreccioMath-Setup.tex) compares the opposing contour edges in five-unit strips when boxes come close. It adds horizontal clearance to a crowded upper index or to a lower limit beside the loop of a contour integral. Check the examples on page 27. The adjustments are local to LuaLaTeX documents that load this file.
+**Start from the failed pixel size.** Save the renderer, font file, pixels per em, horizontal and vertical origin and mode. Compare native CFF hints with unhinted, light and automatic modes. Repeat at neighboring sizes and shifted origins. A thin join that disappears in every mode deserves an outline check. A stem jumping only under native hinting suggests a zone, stem or mask problem. A defect confined to an index may be in the selected optical drawing.
 
-### Operators beside letters
+### Editing a hint record
 
-Compare ∏ with H and Π. In text style the uprights of ∏ measure 92 units across the axis. The serifs are 30 units thick. In display style these measurements increase to 108 and 36. The coproduct rotates the product through half a turn. Check the joins below the crossbar and the spaces between the two feet. Compare the upper and lower arms of ∑ with Σ and Z. The lower arm carries more weight than the upper one.
+1. Expand all parts and fragments in drawing order. Count every `M`, `L` and `C`, excluding `Z`. Store this count in `commands`. Review every glyph that owns the changed path. Moving an edge can invalidate a stem even if the count is unchanged.
+2. Check `h` and `v` stem pairs against the positioned outline in glyph coordinates. Preserve intended ghost hints and the face’s own alignment zones and standard widths. The geometry pass expects 1–96 stems on an inked glyph. Empty arrays while drawing are temporary. Blank glyphs need no ink hints.
+3. A mask is `[command position, kind, active stem indices]`. Count from zero, horizontal stems first, then vertical. Distinguish `hint` from `counter`. A changing hint program needs an initial mask at position zero. After inserting a stem, remap the indices. After merging segments, remap command positions and verify every `flex` still starts on the intended pair of cubics. Check for simultaneously active conflicting stems.
+4. Rebuild and inspect the rendered word. Compare plain and accented forms with the mark hidden in a separate proof. The body should lock to the same rows. Keep the fork of y aligned while the descender follows its shape. On Regular small-cap G a single upper horizontal stem aligns point and shoulder. Check its accented variants separately.
 
-For the ordinary integral, compare the turn at the head with the italic *f*. The middle stroke measures about 71 units horizontally in the smaller size and 95 in the larger. The round-ended second design is selected by `ss07`. Preserve its silhouette when refitting the multiple signs. Keep each copy of the same design on a common contour. Adjust offsets, advances and hints together. The ring over a multi-contour integral has its own proportions.
+### Reading the raster tests
 
-Measure both the left and right edges of lower indices on decorated integrals. LuaLaTeX takes the italic correction into account for a lower side limit and for stacked limits. A large correction can pull the lower limit under a ring or arrow. A script level can use different optical glyphs at different surrounding text sizes. Check 8, 10, 14 and 18 points. Compare the ordinary single integral, a contour integral, and each circular arrow with both narrow and wide indices. Run `python tests/operators.py .` from the release root.
+The full geometry pass covers 8, 10, 12, 14, 16, 18, 24, 36 and 48 pixels per em. [The additional raster test](../tests/island.py) varies the size in quarter-pixel steps and shifts the origin. Inspect *i j & Th y m ẻ ễ ℓ 𝔢*, the index alphabet, figures and representative signs. Check dots, the connection of the arch, counters and the continuity of light strokes. Use actual pixels for the decision and a nearest-neighbor enlargement for diagnosis.
 
-The ordinary display integral has an advance of 898 and an italic correction of 432. Its drawing moved 40 units to the left, with 44 units removed from the right. The inline values are 626 and 242. For the alternate display contour integral the italic correction is 392. Check `\oint_i\{x\}` and `\varointclockwise_i(x)` before moving these indices farther left. When a lower index stands alone it can also determine where the next symbol begins.
+The 48/255 threshold in the raster checks makes a useful distinction between lost ink, a disconnected stroke and a filled counter. A small ℓ loop can fill at an unlucky alignment even when the stroke remains intact. Read the grayscale sample alongside the counts. Check what an attempted repair costs at other alignments and larger sizes. Never infer universal screen quality from a pass on one FreeType build.
 
-The optional setup fits the outer math list after TeX has positioned the limits. It only considers an automatic 3 mu space of fixed width. It recognizes a centered integral either directly inside the operator box or in a nested horizontal box. It compares opposing contour strips for simple shapes and limits tightening beside complex boxes. Run `python tests/integrands.py .` with both fonts and the setup from the same build. Each test runs the ordinary and alternate forms in turn.
+## Build and verification
 
-Keep the inline height of the combined sum and integral below the 1,300-unit display threshold. Both vertical variants must be reachable. Test the small lettering of ≝ and ≞ next to `d.ss`, `e.ss`, `f.ss` and `m.ss`. When editing a plus or a minus inside a ring, decide which strokes must join and which require visible white space. In particular, ⊖ and ⊝ have different internal cuts.
+### Establish a trustworthy baseline
 
-## Building the fonts
+Work in a clean copy or separate worktree. Preserve local work and an untouched control. Check which files are already modified. Compare using explicit file paths so an installed font with the same family name cannot mask the change. For a first run on a full 1.4 release, use a fresh output directory outside the package.
 
-Follow the [build instructions](../readme.md#build-from-source) from the package root. The [sample sources](../samples/) use the desktop fonts in `build/otf`.
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+sha256sum -c tests/SHA256SUMS.txt
+python build.py --web --out ../baseline --jobs 2
+python src/verify.py ../baseline/otf
+diff -qr build ../baseline
+```
+
+The checksums cover the five OTFs and four WOFF2s. On macOS, `shasum -a 256 -c tests/SHA256SUMS.txt` is an alternative. A clean rebuild with the pinned tools should match the release. Investigate unexpected differences before relying on a comparison. If the checkout lacks generated files, build first. The source build is self-contained once dependencies are installed.
+
+### Iterate on the actual candidate
+
+From the project root, build the working copy in the standard location. Most tests and the sample documents read `build/` even if a previous compile used `--out`. Keep Python assertions enabled. The basic checks below use the pinned dependencies. The coverage check also needs the TeX table, discoverable with `kpsewhich` or supplied as a path argument.
+
+```sh
+python build.py --web
+python src/verify.py
+python tests/optics.py .
+python tests/italics.py .
+python tests/greek.py .
+python tests/coverage.py
+```
+
+Use the [test guide](../tests/readme.md) for the additional dependencies, scope and full commands. For LuaLaTeX, check that `kpsewhich lualatex.fmt`, `kpsewhich fontspec.sty` and `kpsewhich unicode-math-table.tex` locate the installation. A TeX binary alone is insufficient.
+
+| Change | Add these checks |
+|---|---|
+| Outlines, spacing, anchors, hints or shared parts | `bash tests/run.sh` runs the geometry, coherence, fragment, attachment, raster and text pair checks in a new measurements directory. Inspect its logs and the flagged shapes. |
+| Italics, language support or text features | `python tests/italics.py . --tex` compares LuaLaTeX Node and HarfBuzz. Test actual words in the browser with the matching WOFF2s. Inspect composed and decomposed accents and both edges of substituted ligatures. |
+| Math alphabets, indices or accents | `python tests/math_test.py . --suite quick --jobs 1 --points 14.4` and repeat at 10 and 17.28. Use `--suite ell` for ℓ. The longer `--suite all` includes the other suites and omits `quick`. |
+| Operators or helper | `python tests/operators.py .` and `python tests/operators.py . --points 8 --all-indices`. Run `python tests/integrands.py .` at default and `--points 14.4`, then `--points 20.74 --quick`. Compare both integral designs with and without the setup. |
+| A finished candidate | Run the [sample build sequence](../readme.md#tall-signs-and-sample-documents) from the package root. Check logs, actual embedded fonts and the resulting pages. Run the specimen and glyph index twice. Recheck the user’s original document or minimal reproduction. |
+
+**Read the tests critically.** The pair scan isolates eligible post-substitution glyphs in a Latin run with a Vietnamese language tag. It screens gaps below 20 units for pairs in the original ranges and 25 where a later glyph participates. These are safety thresholds. A pair that clears them can look too loose or too tight. The scan does not exercise every contextual substitution. The curve scan records joins turning 4° to under 34° with handles longer than nine units. Classify each suspect as a purposeful branch, an intentional corner or a defect by inspecting the drawing.
+
+**Accept a change only with evidence.** Keep the original example, a successful neighbor and a difficult counterexample together. Switch the order of the before and after proofs, cover their labels and reread them at the intended size. Document which variant reads better and why. If a change helps only the enlarged view, loses a counter at small sizes or displaces a previously good neighbor, revise it or keep the existing design. Add the smallest useful regression case. Some 1.4 tests encode exact counts, glyph IDs, metrics and widths. Update an expectation only after inspecting the intended difference. Retain controls for everything meant to stay fixed.
+
+### Hand off a change or cut a release
+
+- For a working change, report the affected source keys and owners, measured before and after values, proof words or formulas, tests run, limitations and the next useful visual check. Keep the design reason here when it will affect later decisions. Put the dated change in [changelog.md](../changelog.md). Reserve the readme for installation and use.
+- For a release, reconcile `settings.json`, version checks, OpenType name IDs 3 and 5, CFF version and `head.fontRevision` across all nine files. The 1.4 reference is CFF 1.4 and revision 1.400. Preserve the family and style names, installable embedding setting `fsType=0`, Quoc Ho’s copyright and all upstream notices. Check that every copy of `OFL.txt` in both archives starts with `Intreccio and Intreccio Math 1.4` for this release. Update the project heading for each new release and preserve the SIL OFL 1.1 license text.
+- Retain the documented ETbb, ET Bembo, XETBook, ETBook, Cardo, Garamond-Math, Euler and STIX Two provenance. Distinguish incorporated material from visual studies. Avoid reintroducing retired family names into distribution files.
+- Rebuild from clean sources. Refresh font checksums after reviewing all intended differences. Compare the installed and bundled fonts, update sample sources and root PDFs together and test a fresh extraction. Keep version numbers on archive names and leave filenames inside unversioned. Include the matching optional setup beside the OTFs in the fonts-only package.
+- **Keep every audit, its sources, comparison proofs and generated results outside both ZIPs.** The full release includes the maintained tests and checksums. Its only PDFs are the specimen and glyph index. Exclude virtual environments, caches, measurements and TeX intermediates. For the 1.4 names, run `python tests/check_release.py ../Intreccio-1.4.zip ../Intreccio-Fonts-1.4.zip`. Check the member list as well as the test result. A documentation-only edit should leave all nine font files byte-identical.
+
+The last proof is an ordinary page. Read a few lines without looking for the edited letter. Let the eye pass through prose, accents, italic passages, small indices and a displayed formula. If a detail repeatedly draws attention away from the argument, return to that line and identify which relationship has changed.
