@@ -1,0 +1,283 @@
+% From the repository root: python build.py --web && sh doc/build.sh
+% The helper compiles the same comparison plates under three preambles.
+\documentclass[10pt]{article}
+\usepackage{geometry,graphicx,xcolor,amsmath}
+\ifdefined\modeplain
+  \usepackage{unicode-math}
+  \setmainfont{Intreccio}[Path=./,Extension=.otf,UprightFont=*-Regular,
+    ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,Renderer=HarfBuzz]
+  \setmathfont[Path=./]{IntreccioMath-Regular.otf}
+\else
+  \ifdefined\modenofit\def\IntreccioSkipIntegralSpacing{}\fi
+  \usepackage{intreccio}
+\fi
+\pagestyle{empty}
+\tracinglostchars=3
+\setlength{\parindent}{0pt}
+\ifdefined\panels
+  \geometry{paperwidth=55pt,paperheight=34pt,margin=0pt}
+  \newcommand{\plate}[1]{%
+    \setbox0=\hbox{$\displaystyle #1$}%
+    \typeout{Comparison \thepage: \the\wd0}%
+    \vbox to 33pt{\vfil\hbox to 55pt{\hfil\box0\hfil}\vfil}\newpage}
+  \begin{document}
+  \plate{\mathbf{x}_i+\mathbf{y}_j}
+  \plate{\widehat f_k^W\quad\widehat f_i^V}
+  \plate{\int_a^b f(t)\,dt}
+  \plate{\oint_{C_r}f(z)\,dz}
+  \def\finishpanels{\end{document}}
+  \expandafter\finishpanels
+\fi
+
+\geometry{paperwidth=178mm,paperheight=240mm,hmargin=18mm,vmargin=16mm}
+\usepackage[unicode,hidelinks,pdftitle={Intreccio 1.4 — Fonts and LuaLaTeX}]{hyperref}
+\usepackage{bookmark}
+\definecolor{wine}{HTML}{732E43}
+\definecolor{ink}{HTML}{302131}
+\definecolor{pine}{HTML}{226356}
+\definecolor{line}{HTML}{C9BAB1}
+\newcommand{\caps}[1]{{\addfontfeatures{LetterSpace=8}\scshape #1}}
+\newcommand{\ruleline}{{\color{line}\hrule height .5pt}}
+\newcommand{\heading}[2]{%
+  \pdfbookmark[0]{#2}{page#1}%
+  {\color{wine}\caps{intreccio}\enspace 1.4\hfill\caps{fonts and lualatex}\enspace / \enspace 0#1\par}
+  \vskip 7pt\ruleline\vskip 16pt
+  {\fontsize{27}{30}\selectfont #2\par}\vskip 10pt}
+\newcommand{\subhead}[1]{\par\vskip 12pt{\color{wine}\fontsize{15}{18}\selectfont #1\par}\vskip 4pt}
+\newcommand{\note}[1]{\par\vskip 6pt plus 1fill\ruleline\vskip 6pt{\small #1\par}}
+\newcommand{\tagname}[1]{{\small\color{pine}\texttt{#1}}}
+\newcommand{\face}[3]{#1 & \texttt{#2.otf} & #3\\}
+\newcommand{\pair}[3]{%
+  \par\vskip 6pt
+  \begin{minipage}{.485\linewidth}\centering
+    {\small\color{pine}\caps{#1}}\par
+    \includegraphics[width=40mm,trim=0 3pt 0 3pt,page=#3]{#2.pdf}
+  \end{minipage}\hfill
+  \begin{minipage}{.485\linewidth}\centering
+    {\small\color{pine}\caps{package defaults}}\par
+    \includegraphics[width=40mm,trim=0 3pt 0 3pt,page=#3]{default.pdf}
+  \end{minipage}\par}
+\begin{document}
+\color{ink}\fontsize{11}{14}\selectfont
+\heading{1}{Intreccio \& Intreccio Math}
+Intreccio is a serif family for books and scholarly papers. Its four text faces
+cover Latin, Vietnamese and Modern Greek. Intreccio Math brings the same
+letterforms into equations, with mathematical alphabets, large operators
+and delimiters that grow with the expression.
+
+\vskip 12pt
+{\color{wine}\fontsize{17}{22}\selectfont
+An affine map \quad \textit{Quốc ngữ} \quad Μαθηματικά\par}
+{\fontsize{15}{21}\selectfont
+$\displaystyle F(x)=\int_0^x f(t)\,dt \qquad
+  \left\lVert\sum_{k=1}^n a_k v_k\right\rVert \leq \sum_{k=1}^n |a_k|\,\lVert v_k\rVert$\par}
+\subhead{Five OpenType fonts}
+{\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lr@{}}
+\caps{face} & \caps{file} & \caps{glyphs}\\
+\face{Regular}{Intreccio-Regular}{2,135}
+\face{\textit{Italic}}{Intreccio-Italic}{2,093}
+\face{\textbf{Bold}}{Intreccio-Bold}{2,090}
+\face{\textbf{\textit{Bold Italic}}}{Intreccio-BoldItalic}{2,080}
+\face{Math}{IntreccioMath-Regular}{8,222}
+\end{tabular*}\par}
+\vskip 5pt
+The five fonts contain 16,620 glyphs in total. The four text faces also ship
+as WOFF2 files with a stylesheet in \texttt{web/}.
+\subhead{Text features}
+{\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ll@{}}
+\tagname{liga} & Standard ligatures & The office file\\
+\tagname{smcp, c2sc} & Small capitals & {\addfontfeatures{RawFeature={+smcp;+c2sc}}First Proof}\\
+\tagname{onum, lnum} & Old-style and lining &
+{\addfontfeatures{Numbers=OldStyle}13679}\quad{\addfontfeatures{Numbers=Lining}13679}\\
+\tagname{pnum, tnum} & Proportional and tabular &
+{\addfontfeatures{Numbers=Proportional}1118}\quad{\addfontfeatures{Numbers=Monospaced}1118}\\
+\tagname{sups, sinf, dnom} & Raised and lowered digits &
+x{\addfontfeatures{RawFeature=+sups}23}\quad x{\addfontfeatures{RawFeature=+sinf}23}\quad
+{\addfontfeatures{RawFeature=+dnom}23}\\
+\tagname{swsh} & Swash capital & Q\quad {\addfontfeatures{RawFeature=+swsh}Q}\\
+\end{tabular*}\par}
+\par\medskip Use \texttt{samples/web/Intreccio.html} to try features in a browser.
+The separate specimen shows the family in running text. The glyph sheet includes
+unencoded forms such as alternates and parts of large delimiters.
+\note{\textbf{Design and license}\quad
+© 2026 Quoc Ho. The text faces build on Michael Sharpe’s ETbb and
+Dmitry Krasny’s ET Bembo for Edward Tufte, with contributions from
+ETBook, XETBook and Cardo. Math sources include EB Garamond Math,
+Garamond-Math by Yuansheng Zhao and Xiangdong Zeng, Euler and STIX Two Math.
+See \texttt{otf/OFL.txt} for credits and the SIL Open Font License 1.1.}
+\newpage
+
+\heading{2}{Intreccio Math features}
+Each row compares the same characters with one stylistic set off and on.
+The tags apply to Intreccio Math, independently of the text faces.
+
+\newcommand{\mathsample}[2]{%
+  {\fontsize{15}{18}\selectfont
+   \fontspec{IntreccioMath-Regular.otf}[Path=./,Renderer=HarfBuzz,Script=Math,#1]#2}}
+\newcommand{\setrow}[3]{\tagname{#1} & #2 &
+  \mathsample{}{#3} & \mathsample{RawFeature=+#1}{#3}\\}
+\par\vskip 9pt
+{\renewcommand{\arraystretch}{1.37}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lll@{}}
+\caps{tag} & \caps{effect} & \caps{default} & \caps{enabled}\\
+\setrow{ss01}{Alternate double-struck forms}{ℂℝℤ𝕒𝟙}
+\setrow{ss02}{Alternate partial derivatives}{∂𝜕𝛛𝝏}
+\setrow{ss03}{Script capitals, regular and bold}{𝒜ℬ𝓐𝓑}
+\setrow{ss04}{Semibold variants}{𝐀𝐱𝜶𝟐}
+\setrow{ss05}{Extra-bold variants}{𝐀𝐱𝜶𝟐}
+\setrow{ss06}{Horizontal bar on h-bar}{ℏ}
+\setrow{ss07}{Round-ended integrals}{∫∬∮}
+\setrow{ss08}{Alternate regular script alphabet}{𝒜ℬ𝒶𝒷}
+\setrow{ss09}{Spacing tildes above and below}{\makebox[1em]{\char"0303}\makebox[1em]{\char"0330}}
+\setrow{ss10}{Alternate italic h and h-bar}{ℎ𝒉ℏ}
+\setrow{ss11}{Larger operators and relations}{+×=≤∈}
+\end{tabular*}\par}
+\subhead{Choosing a set}
+To combine double-struck alternates with round-ended integrals, use this
+line in the manual preamble on page 3.
+{\small\begin{verbatim}
+\setmathfont[RawFeature={+ss01;+ss07}]{Intreccio Math}
+\end{verbatim}
+}
+Choose one of \tagname{ss04} and \tagname{ss05} for bold Latin and Greek
+letters and bold digits. Both also adjust spacing at opening delimiters.
+The sets \tagname{ss03} and \tagname{ss08} overlap on regular script capitals.
+The \tagname{ss07} set changes inline and display integrals independently
+of the spacing on page 5.
+\subhead{Figures, accents and spacing}
+\tagname{pnum}\quad Proportional widths for ordinary and bold digits.
+Compare \mathsample{}{1118} with \mathsample{RawFeature=+pnum}{1118}.\par
+\tagname{dtls}\quad Dotless forms of supported $i$ and $j$ before accents,
+as in $\hat{\imath}$ and $\hat{\jmath}$.\par
+\tagname{ssty}\quad Designs for scripts and nested scripts, as in
+$\symfrak{p}, A_{\symfrak{p}}, B_{A_{\symfrak{p}}}$.\par
+\tagname{kern}\quad Pair spacing for supported glyphs in a shaped run.
+\par
+\note{Let the math engine select script levels and handle accents. The MATH
+table supplies script positions, accent anchors, larger variants and extensible
+signs without any feature switches.}
+\newpage
+
+\heading{3}{Using the fonts in LuaLaTeX}
+For a first proof, open a terminal in \texttt{samples/tex/} in the extracted ZIP
+and run \texttt{lualatex Intreccio-Paper.tex}. The example loads the package
+and fonts from \texttt{../../otf/} without an installation.
+\subhead{Install once with TeX Live}
+Run these commands in the extracted \texttt{otf/} folder with a POSIX shell.
+They install the files for your account and refresh the font database.
+{\small\begin{verbatim}
+tree="$(kpsewhich -var-value=TEXMFHOME)"
+mkdir -p "$tree/tex/latex/intreccio" "$tree/fonts/opentype/intreccio"
+cp intreccio.sty "$tree/tex/latex/intreccio/"
+cp Intreccio*.otf "$tree/fonts/opentype/intreccio/"
+luaotfload-tool --update
+\end{verbatim}
+}
+\subhead{A minimal document}
+{\small\begin{verbatim}
+\documentclass{article}
+\usepackage{intreccio}
+\begin{document}
+The mean of $f$ on $[0,1]$ is $\mu=\int_0^1 f(x)\,dx$.
+\end{document}
+\end{verbatim}
+}
+\textit{Result}\quad The mean of $f$ on $[0,1]$ is $\mu=\int_0^1 f(x)\,dx$.
+\par\medskip
+Compile with LuaLaTeX. The package loads \texttt{unicode-math} and
+\texttt{luacode}. It looks for the regular OTF in the working directory.
+If found, it loads the family by filename. Otherwise it requests the
+installed families by name.
+\subhead{Choose a directory or select fonts yourself}
+To use a project folder, place \verb|\def\IntreccioFontPath{./fonts/}| before
+the package line. Keep the trailing slash. This setting locates the OTFs.
+TeX must still be able to find \texttt{intreccio.sty}.
+\par\medskip
+The \tagname{manual} option skips automatic font selection. Use it to choose
+features such as the round-ended integrals on page 2 while keeping the package adjustments.
+Load the package before selecting the math font.
+{\small\begin{verbatim}
+\usepackage[manual]{intreccio}
+\setmainfont{Intreccio}
+\setmathfont[RawFeature={+ss07}]{Intreccio Math}
+\end{verbatim}
+}
+\note{The package expects Intreccio Math in math family 0. If TeX cannot find the
+package, run \texttt{kpsewhich intreccio.sty} outside the extracted folder to
+check which copy TeX sees.}
+\newpage
+
+\heading{4}{What the package changes}
+The font supplies script sizes, accent positions and stretchable signs.
+The package also inspects formulas after LuaTeX places the scripts.
+Each pair uses identical fonts, input and magnification in separate runs.
+\subhead{Bold variables}
+\verb|\mathbf{x}_i+\mathbf{y}_j|
+\pair{unicode-math alone}{plain}{1}
+The left example uses bold text. With \verb|\unimathsetup{mathbf=sym}|,
+the package draws \verb|\mathbf| from the math font, including its spacing
+beside scripts.
+\par\smallskip
+The package maps named bold sans-serif Greek symbols such as
+\verb|\mbfitsansAlpha| ($\mbfitsansAlpha$) and
+\verb|\mbfitsansvarphi| ($\mbfitsansvarphi$) directly to Unicode in family 0.
+Plain $\alpha$ and $\varphi$ keep their usual style.
+\subhead{Clearance beside a wide accent}
+\verb|\widehat f_k^W \quad \widehat f_i^V|
+\pair{unicode-math alone}{plain}{2}
+Watch the gap between each hat and the left stroke of $W$ or $V$.
+The package compares facing outlines and shifts the upper script right
+without changing its height. It also checks unspaced neighbors and
+side scripts on contour integrals.
+\subhead{An annuity mark that fits its argument}
+Unlike the fixed-width sign, \verb|\annuity{n+1}| spans the entire term.
+The rule thickness and gap follow the current math style.\par
+\smallskip\centerline{$\annuity{n}\qquad \annuity{n+1}\qquad
+  \annuity{2n+k}\qquad a_{\annuity{n+1}}$}
+\note{To disable the entire spacing pass, define
+\texttt{\string\def\string\IntreccioSkipAccentSpacing\{\}} before loading
+the package. This also disables the integral adjustment on the next page.}
+\newpage
+
+\heading{5}{Integrals and tall signs}
+A lower limit can make the integral box wider without coming close to
+the integrand. A high numerator can have the opposite problem. The
+package checks the space left after TeX has placed the limits.
+\subhead{From the operator to the integrand}
+For the left column, add this line before loading the package.
+{\small\begin{verbatim}
+\def\IntreccioSkipIntegralSpacing{}
+\end{verbatim}
+}
+\verb|\int_a^b f(t)\,dt|
+\pair{adjustment off}{nofit}{3}
+\verb|\oint_{C_r}f(z)\,dz|
+\pair{adjustment off}{nofit}{4}
+Follow the gap from the integral to $f$. The package compares the outlines
+of the sign, its limits and the next term in horizontal strips. It can reduce
+excess space or open a crowded gap. The check targets automatic fixed
+3\,mu glue in the outer math list. The explicit \verb|\,| before the
+differential stays as written.
+\subhead{Very tall radicals and bars}
+\begin{minipage}[c]{.27\linewidth}
+\centering
+$\displaystyle\sqrt{\left|\begin{matrix}
+a_1\\a_2\\a_3\\a_4\\a_5\\a_6
+\end{matrix}\right|}$
+\end{minipage}%
+\begin{minipage}[c]{.73\linewidth}
+Some PDF viewers clip unusually tall glyphs. At PDF shipout the package
+draws eligible radical and vertical bar glyphs at least six em tall as
+paths from their font outlines. It preserves the dimensions TeX used
+for layout. A viewer that renders both correctly should show the same shape.
+\par\medskip
+To retain font glyphs, put
+\texttt{\string\def\string\IntreccioSkipTallSigns\{\}}
+before the package line. This switch is independent of spacing.
+\end{minipage}
+\note{For a controlled comparison, change one switch at a time and recompile.
+The three switches test whether a command exists, so remove the definition
+to restore the default. Defining it as \texttt{false} still disables the adjustment.}
+\end{document}

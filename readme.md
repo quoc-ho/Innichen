@@ -22,6 +22,36 @@ Intreccio is a serif typeface for books and scholarly papers. Intreccio Math is 
 | `sups`, `sinf`, `dnom` | Superscript, scientific subscript or denominator digits |
 | `swsh` | Long-tailed *Q* with a shorter variant for tight spacing |
 
+### Intreccio Math
+
+| Math feature | Effect |
+|---|---|
+| `ss01` | Alternate double-struck letters, digits and symbols |
+| `ss02` | Alternate partial derivative signs (∂), including italic and bold forms |
+| `ss03` | Alternate regular and bold script capitals |
+| `ss04` | Semibold variants of bold Latin and Greek letters and digits |
+| `ss05` | Extra-bold variants of the same letters and digits |
+| `ss06` | Horizontal bar on ℏ |
+| `ss07` | Round-ended integrals, including multiple and contour integrals, in inline and display math |
+| `ss08` | Alternate regular script capitals and lowercase letters |
+| `ss09` | Spacing forms of the combining tilde above and below |
+| `ss10` | Alternate italic h, bold italic h and ℏ |
+| `ss11` | Larger operators and relations, including +, ×, =, ≤ and ∈ |
+| `pnum` | Proportional ordinary and bold digits |
+| `dtls` | Dotless forms of i and j for accents |
+| `ssty` | Optical variants for scripts and nested scripts |
+| `kern` | Pair spacing for supported glyphs in a shaped run |
+
+To use round-ended integrals with installed fonts, select the math font in manual mode.
+
+```tex
+\usepackage[manual]{intreccio}
+\setmainfont{Intreccio}
+\setmathfont[RawFeature={+ss07}]{Intreccio Math}
+```
+
+Combine sets with `RawFeature={+ss01;+ss07}`. Choose one of `ss04` and `ss05`. Leave `dtls` and `ssty` to the math engine. Page 2 of the PDF guide compares all eleven sets.
+
 ## Glyph counts
 
 | Face | File | Glyphs |
@@ -35,7 +65,7 @@ Intreccio is a serif typeface for books and scholarly papers. Intreccio Math is 
 
 ## LuaLaTeX with TeX Live
 
-After extracting the font ZIP, run `lualatex Intreccio-Paper.tex` in `samples/tex/` or open `samples/web/Intreccio.html` in a browser. Neither example requires installation.
+The font ZIP includes an illustrated guide at `doc/intreccio.pdf`. After extracting the ZIP, run `lualatex Intreccio-Paper.tex` in `samples/tex/` or open `samples/web/Intreccio.html` in a browser. Neither example requires installation.
 
 To use Intreccio in any document, install the package and fonts in your personal TeX tree. Run these commands from the extracted `otf/` folder.
 

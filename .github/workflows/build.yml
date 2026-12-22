@@ -14,6 +14,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
+            doc
             src
             samples
       - uses: actions/setup-python@v6
@@ -30,13 +31,15 @@ jobs:
           python build.py --web
           python src/verify.py
 
-      - name: Typeset example paper, specimen and glyph sheet
+      - name: Typeset guide, example paper, specimen and glyph sheet
         run: |
           docker run --rm -i \
-            -v "$GITHUB_WORKSPACE/build:/work/build:ro" \
+            -v "$GITHUB_WORKSPACE/build:/work/build" \
+            -v "$GITHUB_WORKSPACE/doc:/work/doc:ro" \
             -v "$GITHUB_WORKSPACE/samples:/work/samples" \
             -w /work/samples --entrypoint /bin/sh \
             phuquocvn/texlive:2026 -es <<'TEX'
+          sh /work/doc/build.sh
           (cd /work/build/samples/tex && lualatex -output-directory=/tmp -interaction=nonstopmode -halt-on-error -file-line-error Intreccio-Paper.tex)
 
           for document in Intreccio-Specimen Intreccio-Glyphs; do
@@ -49,7 +52,7 @@ jobs:
       - name: Package fonts and PDFs
         run: |
           mkdir dist
-          python -m zipfile -c dist/Intreccio-Fonts.zip build/otf build/web build/samples
+          python -m zipfile -c dist/Intreccio-Fonts.zip build/otf build/web build/samples build/doc readme.md
           cp samples/Intreccio-Specimen.pdf samples/Intreccio-Glyphs.pdf dist/
 
       - uses: actions/upload-artifact@v6
