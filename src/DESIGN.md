@@ -42,7 +42,7 @@ Three kinds of evidence recur below. **Structural requirements** such as glyph o
 
 ## Studying a reference
 
-Start with a question narrow enough to answer from a specimen. “Where does the thin stroke of η begin to thicken?” is useful. “Make the Greek look like Minion” gives no stopping point. Write down the defect in Intreccio first, including a word that shows it and a related word that already works.
+Start with a question narrow enough to answer from a specimen. “Where does the thin stroke of η begin to thicken?” is useful. “Make the Greek look like font XXX” gives no stopping point. Write down the defect in Intreccio first, including a word that shows it and a related word that already works. In general, apply what you learn from other fonts to improve the current font rather. Never simply copy the outlines of other fonts.
 
 ### Make the comparison fair
 
