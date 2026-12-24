@@ -651,9 +651,9 @@ def verify(style, size, folder):
     top = tt["CFF "].cff.topDictIndex[0]
     assert names.getDebugName(1) == ("Intreccio Math" if is_math else "Intreccio")
     assert names.getDebugName(6) + ".otf" == filename
-    assert names.getDebugName(5) == "Version 1.5"
-    assert names.getDebugName(3).startswith("1.5;INCH;" + names.getDebugName(6) + ";")
-    assert top.version == "1.5" and abs(tt["head"].fontRevision - 1.500) < 0.00001
+    assert names.getDebugName(5) == "Version 1.5.1"
+    assert names.getDebugName(3).startswith("1.5.1;INCH;" + names.getDebugName(6) + ";")
+    assert top.version == "1.5.1" and abs(tt["head"].fontRevision - 1.501) < 0.00001
     assert names.getDebugName(0).startswith("Copyright © 2026 Quoc Ho.")
     assert top.Copyright == "Copyright (c) 2026 Quoc Ho."
     if is_math:
@@ -728,7 +728,7 @@ def verify(style, size, folder):
             blank = 222 if style == "Italic" else 236
             for char in (" ", "\u00a0"):
                 assert tt["hmtx"][tt.getBestCmap()[ord(char)]][0] == blank
-            expected_o = (-39, -11, -28, -13) if style == "Italic" else (-38, -7, -24, -13)
+            expected_o = (-39, -11, -28, -13) if style == "Italic" else (-33, -7, -24, -13)
             for pair, goal in zip(("os", "om", "to", "op"), expected_o):
                 on, off = shape(font, pair), shape(font, pair, kern=False)
                 assert on[0][1] - off[0][1] == goal, (style, pair)

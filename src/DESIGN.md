@@ -1,6 +1,6 @@
 # Designing and maintaining Intreccio
 
-**Working guide for Intreccio and Intreccio Math 1.5** · 22 December 2026
+**Working guide for Intreccio and Intreccio Math 1.5.1** · 24 December 2026
 Copyright © 2026 Quoc Ho.
 
 Intreccio is a humanist book face for sustained reading, especially on pages where English, Vietnamese, Greek and mathematics alternate. A reader should be able to move from a paragraph to a displayed formula and back without feeling a change of hand. The main strokes carry the line at small sizes. Variation belongs in the way strokes swell, turn and leave the paper. Preserve enough space at the joins for those movements to remain legible.
@@ -220,14 +220,26 @@ In 1.4, 689 two-cubic fits were accepted with a largest sampled deviation of 0.4
 
 **Diagnose the scale of the problem before editing a pair.** Read a paragraph at natural width and justified, then the target word in several surroundings. Repeat with kerning off. If most combinations on one side look wrong, inspect the sidebearing and shape on that side. If a whole word floats between neighbors, inspect the space. If the problem depends on the third character, isolate punctuation, a combining mark or a substitution. If the problem appears only at a few pixel sizes, inspect the raster first.
 
+### The italic s
+
+Compare *os us si is so su ss* in both weights. Inspect *music*, *inside* and *succession* at reading size. To compare the bowls, average the midpoint between the outermost edges on each scan line in two bands, 15–95 and 335–415 units above the baseline. Measure the lean between those two averages. This is an optical comparison with *o*. The straight stems of *i* and *u* retain the family’s 10° angle.
+
+| Bowl angle | Italic | Bold Italic |
+|---|---:|---:|
+| *o* | 13.3° | 15.1° |
+| *s* in 1.5 | 15.9° | 18.3° |
+| *s* in 1.5.1 | 12.8° | 15.0° |
+
+The shared contours `p2e2698ea209696` and `pe550b325539bcf` also supply 𝑠 and 𝒔. Check the separate joined cedilla, both levels of math indices and the two alternate bold weights. Moving the upper turn left and the lower turn right also changes the fit of accents, the comma below and neighbors on both sides.
+
 ### The italic o lesson
 
 In an earlier pass the italic word spaces occupied too much of the line. Tightening *os* could not fix that. Once the spaces were reduced to 222 and 236 units, the pair itself still looked wider than *so*. A further ten-unit adjustment in 1.4 brought the nearest clearances to 80.5 versus 79.2 units in Italic and 76.9 versus 76.6 in Bold Italic. The closest points slide along the curves as the letters move. A ten-unit kern need not remove ten units of minimum clearance.
 
-| 1.4 shaped adjustment | Italic | Bold Italic |
+| 1.5.1 shaped adjustment | Italic | Bold Italic |
 |---|---:|---:|
-| `os` | −39 | −38 |
-| `so` | −36 | −35 |
+| `os` | −39 | −33 |
+| `so` | −36 | −30 |
 | `om` | −11 | −7 |
 | `to` / `op` | −28 / −13 | −24 / −13 |
 | `bs` / `ps` | −23 / −23 | −22 / −21 |
@@ -235,7 +247,7 @@ In an earlier pass the italic word spaces occupied too much of the line. Tighten
 | `oc` / `ốc` / `oß` | −14 / −14 / −18 | −14 / −14 / −17 |
 | `ơs` / `øs` / `ǿs` | −35 / −22 / −16 | −35 / −22 / −15 |
 
-**The number in the source is only one contribution.** For Italic `spacing.json` contains −29 for `o` followed by `s`. Existing positioning contributes −10. In Bold Italic these contributions are −27 and −11. Writing −39 into the Italic source row would overtighten the pair. Use the measured difference from the current total as a trial delta. Verify the new total after rebuilding. Never apply a text kerning recipe blindly to math lookups.
+**The number in the source is only one contribution.** For Italic `spacing.json` contains −29 for `o` followed by `s`. Existing positioning contributes −10. In Bold Italic these contributions are −22 and −11. Writing −39 into the Italic source row would overtighten the pair. Use the measured difference from the current total as a trial delta. Verify the new total after rebuilding. Never apply a text kerning recipe blindly to math lookups.
 
 The following read-only check measures the change in total advance with `kern` enabled, keeping glyph IDs fixed. To check a mark, inspect the glyph offsets too. An offset can move ink without changing the advance.
 
@@ -448,7 +460,7 @@ Use the [test guide](../tests/readme.md) for the additional dependencies, scope 
 ### Hand off a change or cut a release
 
 - For a working change, report the affected source keys and owners, measured before and after values, proof words or formulas, tests run, limitations and the next useful visual check. Keep the design reason here when it will affect later decisions. Put the dated change in [changelog.md](../changelog.md). Reserve the readme for installation and use.
-- For a release, reconcile `settings.json`, version checks, OpenType name IDs 3 and 5, CFF version and `head.fontRevision` across all nine files. Version 1.5 uses CFF 1.5 and revision 1.500. Preserve the family and style names, installable embedding setting `fsType=0`, Quoc Ho’s copyright and all upstream notices. Check that every copy of `OFL.txt` in the font ZIP starts with `Intreccio and Intreccio Math 1.5` for this release. Update the project heading for each new release and preserve the SIL OFL 1.1 license text.
+- For a release, reconcile `settings.json`, version checks, OpenType name IDs 3 and 5, CFF version and `head.fontRevision` across all nine files. Version 1.5.1 uses CFF 1.5.1 and revision 1.501. Preserve the family and style names, installable embedding setting `fsType=0`, Quoc Ho’s copyright and all upstream notices. Check that every copy of `OFL.txt` in the font ZIP starts with `Intreccio and Intreccio Math 1.5.1` for this release. Update the project heading for each new release and preserve the SIL OFL 1.1 license text.
 - Retain the documented ETbb, ET Bembo, XETBook, ETBook, Cardo, Garamond-Math, Euler and STIX Two provenance. Distinguish incorporated material from visual studies. Avoid reintroducing retired family names into distribution files.
 - Rebuild from clean sources. Refresh font checksums after reviewing all intended differences. Test the examples from a fresh extraction. Include `intreccio.sty` beside the OTFs and the compiled guide at `doc/intreccio.pdf`.
 - Run `python tests/check_release.py dist/Intreccio-Fonts.zip`. Keep reports, comparison proofs, caches and TeX intermediates out of the ZIP. Publish the specimen and glyph sheet separately. A documentation-only edit should leave all nine font files byte-identical.

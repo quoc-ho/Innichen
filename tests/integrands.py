@@ -108,6 +108,9 @@ def run(root, points, alternate, quick):
             with (d / "batch0.tex").open("w", encoding="utf-8") as f:
                 print(r"\documentclass[10pt]{article}\usepackage{amsmath,unicode-math}", file=f)
                 if with_setup:
+                    # Keep x_k in the product control identical in both runs.
+                    # The independent index fitter is exercised in subscripts.py.
+                    print(r"\def\IntreccioSkipSubscriptSpacing{}", file=f)
                     print(r"\usepackage[manual]{intreccio}", file=f)
                 feature = ",RawFeature={+ss01;+ss07}" if alternate else ""
                 print(r"\setmathfont[Path=./" + feature + "]{IntreccioMath-Regular.otf}", file=f)

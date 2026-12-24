@@ -56,6 +56,15 @@ def stems(edge, low, high, i=0):
     return float(median(widths)), degrees(atan(slope))
 
 
+def bowl_angle(edge):
+    """Inclination between lower and upper bands, ignoring dots and accents."""
+    def center(start):
+        rows = [sections(edge, y) for y in np.arange(start, start + 80) + .5]
+        return np.mean([(row[0, 0] + row[-1, 1]) / 2 for row in rows])
+
+    return degrees(atan((center(335) - center(15)) / 320))
+
+
 def check(style):
     tt = TTFont(BASE / f"Intreccio-{style}.otf")
     glyphs = tt.getGlyphSet()
@@ -63,6 +72,13 @@ def check(style):
     out["Th"] = contours(glyphs["T_h"])
     strokes = {c: edges(z) for c, z in out.items()}
     angle = 10 if "Italic" in style else 0
+    if angle:
+        reference = bowl_angle(strokes["o"])
+        s_angle = bowl_angle(edges(contours(glyphs["s"])))
+        for name in ("s", "sacute", "scircumflex", "scaron", "scedilla", "uni0219"):
+            lean = bowl_angle(edges(contours(glyphs[name])))
+            assert abs(lean - reference) < 1, (style, name, lean, reference)
+        print(style, "s and o bowl angles", round(s_angle, 2), round(reference, 2))
     # Compare both stems above the arch, below the new bracket.
     sta, stb = stems(strokes["T"], 160, 485), stems(strokes["Th"], 160, 485)
     asc, asc2 = stems(strokes["h"], 451, 480), stems(strokes["Th"], 451, 480, 1)
@@ -92,7 +108,20 @@ def check(style):
     return areas
 
 
+def check_math_bowls():
+    with TTFont(BASE / "IntreccioMath-Regular.otf") as tt:
+        glyphs = tt.getGlyphSet()
+        for o, s in (("u1D45C", "u1D460"), ("u1D490", "u1D494")):
+            styles = ("", ".s", ".ss")
+            if s == "u1D494":
+                styles += (".sb", ".eb")
+            for suffix in styles:
+                angles = [bowl_angle(edges(contours(glyphs[n + suffix]))) for n in (o, s)]
+                assert abs(angles[0] - angles[1]) < 1.25, (s + suffix, angles)
+
+
 if __name__ == "__main__":
+    check_math_bowls()
     areas = {s:check(s) for s in STYLES}
     for base, heavy in [("Regular","Bold"), ("Italic","BoldItalic")]:
         ratios = [areas[heavy][c]/a for c,a in areas[base].items()]

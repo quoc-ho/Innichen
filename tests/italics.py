@@ -12,7 +12,7 @@ from fontTools.ttLib import TTFont
 import uharfbuzz as hb
 
 # Nominal space and unbroken specimen passage, in design units.
-GOALS = {"Italic": (222, 77002), "BoldItalic": (236, 83713)}
+GOALS = {"Italic": (222, 76999), "BoldItalic": (236, 83715)}
 PASSAGE = (
     "From the middle of the footbridge you can see three islands. "
     "The nearest is almost level with the water. At high tide only a fringe "
@@ -20,6 +20,7 @@ PASSAGE = (
     "standing on the sea."
 )
 WORDS = (
+    "os us si is so su ss", "music inside a house", "sśŝşšș", "ısı ūs sí șu",
     "A bridge in the morning light", "Almost home", "Theorem", "minimum",
     "recreation", "first office", "o’clock", "a valley in Wales", "Venice",
     "Thị trấn nhỏ bên sông", "Thuyền về bến", "không thường", "tổ ốc thông",

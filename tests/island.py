@@ -6,6 +6,11 @@ def work(f):
  s=f.stem.split('-')[-1]if 'Math'not in f.stem else 'Math'
  tt=TTFont(f);cm=tt.getBestCmap()
  selected={tt.getGlyphID(cm[ord(c)])for c in 'ℓ℘ℏ∂∇𝓁𝚖𝚊εφθξομγΓΔΩℂℕℤAOCGSglfaoếễỹợ' if ord(c) in cm}
+ selected.update(tt.getGlyphID(n) for n in ('u1D460', 'u1D494'))
+ if s == 'Math':
+  selected.update(tt.getGlyphID(n+suffix) for n in ('u1D460', 'u1D494') for suffix in ('.s', '.ss'))
+ elif 'Italic' in s:
+  selected.update(tt.getGlyphID(cm[ord(c)]) for c in 'sśŝşšșui')
  if s != 'Math':selected.add(tt.getGlyphID("T_h"))
  lines=Path('logs/'+s+'.map').read_text().splitlines()
  p=Path('logs/'+s+'.ref');p.write_text('\n'.join(l for l in lines if int(l.split()[0]) in selected)+'\n')

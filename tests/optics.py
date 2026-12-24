@@ -37,6 +37,9 @@ def italic(root, style, ordinary, stroked):
         for left, right in product(letters, "sśŝşšș"):
             target[left + right] = k
     assert len(target) == 168
+    # Check the other edge, the two short stems and the repeated letter.
+    values = (-10, -16, 1, -36, -19, -33) if style == "Italic" else (1, -7, 9, -30, -9, -32)
+    target.update(zip(("us", "si", "is", "so", "su", "ss"), values))
     for folder, ext in [("otf", "otf"), ("web", "woff2")]:
         with TTFont(root / "build" / folder / f"Intreccio-{style}.{ext}") as tt:
             font = font_for_shaping(tt)
@@ -110,5 +113,5 @@ def indices(root):
 if __name__ == "__main__":
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
     italic(root, "Italic", -39, -16)
-    italic(root, "BoldItalic", -38, -15)
+    italic(root, "BoldItalic", -33, -15)
     indices(root)

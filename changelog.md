@@ -1,5 +1,12 @@
 # Intreccio and Intreccio Math
 
+## 1.5.1 · 24 December 2026
+
+- Reduced the lean of lowercase *s* in Italic and Bold Italic, including *ś ŝ ş š ș*. The new curves follow the slope of *o* more closely in words such as *music*, *inside* and *almost*.
+- Retuned spacing around *s*, including *us*, *si*, *is*, *su*, *ss* and bold italic *os* and *so*. Letter advances and word spaces are unchanged. Updated CFF hints and combining-mark anchors to follow the new contours.
+- Matched the mathematical italic and bold italic *s* in text, scripts and nested scripts, including the semibold and extra-bold alternatives. Adjusted mathematical accents and corner kerning.
+- Reorganized the specimen into 24 pages with side-by-side comparisons of the family’s distinctive forms.
+
 ## 1.5 · 22 December 2026
 
 ### LuaLaTeX and mathematical spacing
