@@ -1,6 +1,6 @@
 # Designing and maintaining Intreccio
 
-**Working guide for Intreccio and Intreccio Math 1.5.1** · 24 December 2026
+**Working guide for Intreccio and Intreccio Math 1.5.2** · 24 December 2026
 Copyright © 2026 Quoc Ho.
 
 Intreccio is a humanist book face for sustained reading, especially on pages where English, Vietnamese, Greek and mathematics alternate. A reader should be able to move from a paragraph to a displayed formula and back without feeling a change of hand. The main strokes carry the line at small sizes. Variation belongs in the way strokes swell, turn and leave the paper. Preserve enough space at the joins for those movements to remain legible.
@@ -54,14 +54,16 @@ Start with a question narrow enough to answer from a specimen. “Where does the
 
 **Working from a terminal.** If a web preview is available, verify the rendered font for each script, especially Greek. Use a public specimen PDF when the preview omits a language or feature. Preserve the page number and setting. A container without a browser can still compare local PDFs. If the reference is unavailable, label the proposed explanation as a hypothesis and rely on the native controls. Never report a visual comparison based on a family name alone.
 
-With Poppler installed, this example identifies embedded fonts and renders a page of the supplied specimen at two resolutions. Use the same commands on the corresponding candidate page. Put the resulting proofs outside the package.
+With Poppler installed, this example identifies embedded fonts and renders a page of the supplied specimen at two resolutions. Use the same commands on the corresponding candidate page. Keep each round of temporary review files in the project’s Git-ignored `proof/` directory. This includes comparisons, screenshots, interactive previews and trial font packages. Reserve `dist/` for release files.
 
 ```sh
-proof=$(mktemp -d ../intreccio-proof.XXXXXX)
-pdffonts -f 20 -l 20 Intreccio-Specimen.pdf
+mkdir -p proof
+proof=$(mktemp -d proof/integrals.XXXXXX)
+specimen=dist/Intreccio-Specimen.pdf
+pdffonts -f 20 -l 20 "$specimen"
 for dpi in 96 384
 do
-  pdftoppm -f 20 -l 20 -singlefile -r "$dpi" -png Intreccio-Specimen.pdf "$proof/integrals-$dpi"
+  pdftoppm -f 20 -l 20 -singlefile -r "$dpi" -png "$specimen" "$proof/integrals-$dpi"
 done
 printf '%s\n' "$proof"
 ```
@@ -220,34 +222,44 @@ In 1.4, 689 two-cubic fits were accepted with a largest sampled deviation of 0.4
 
 **Diagnose the scale of the problem before editing a pair.** Read a paragraph at natural width and justified, then the target word in several surroundings. Repeat with kerning off. If most combinations on one side look wrong, inspect the sidebearing and shape on that side. If a whole word floats between neighbors, inspect the space. If the problem depends on the third character, isolate punctuation, a combining mark or a substitution. If the problem appears only at a few pixel sizes, inspect the raster first.
 
+### The italic stems
+
+Compare *il li ill lilies listless* and *still* in both weights. Measure each stem at the same heights. Fit a line to the midpoints of the ink between 120 and 300 units above the baseline. Extending the sample into the entry stroke of *i* or the foot of *l* biases the result. The straight parts of *i*, *l* and *u* agree within 0.03° of each other, near 10°. Their median horizontal widths are about 72 units in Italic and 106 in Bold Italic.
+
+Look at the spaces between successive stems before changing the advance. The changes to *il* and *li* cancel in *ili*. Check the dotted, dotless and accented forms at small sizes. The CFF top ghost hint at 444 on the body of *i* keeps its alignment consistent when a dot or an accent is present. Check the last stem of *fi*, *fl*, *ffi* and *ffl* below the crossbar and inspect the joins above it at display size.
+
 ### The italic s
 
-Compare *os us si is so su ss* in both weights. Inspect *music*, *inside* and *succession* at reading size. To compare the bowls, average the midpoint between the outermost edges on each scan line in two bands, 15–95 and 335–415 units above the baseline. Measure the lean between those two averages. This is an optical comparison with *o*. The straight stems of *i* and *u* retain the family’s 10° angle.
+Compare *os us si is so su ss* in both weights. Inspect *music*, *inside* and *succession* at reading size. To compare the bowls, average the midpoint between the outermost edges on each scan line in two bands, 15–95 and 335–415 units above the baseline. Measure the lean between those two averages. This is an optical comparison with *o*. The curves of *s* and *o* lean more than the straight stems.
 
 | Bowl angle | Italic | Bold Italic |
 |---|---:|---:|
 | *o* | 13.3° | 15.1° |
 | *s* in 1.5 | 15.9° | 18.3° |
 | *s* in 1.5.1 | 12.8° | 15.0° |
+| *s* in 1.5.2 | 13.3° | 15.1° |
 
-The shared contours `p2e2698ea209696` and `pe550b325539bcf` also supply 𝑠 and 𝒔. Check the separate joined cedilla, both levels of math indices and the two alternate bold weights. Moving the upper turn left and the lower turn right also changes the fit of accents, the comma below and neighbors on both sides.
+Split the ink halfway between the two vertical extremes of the plain *s*. Sum the ink widths in each half at one-unit intervals. The upper half has 95.8% of the ink of the lower half in Italic and 96.0% in Bold Italic. After removing the 10° stem slant, the upper spans are 97.6% and 97.7% of the lower spans. Check the [measurements](../tests/coherence.py) alongside *sos*, *isles*, *glass* and *songs* so a smooth curve also reads well between other letters.
+
+The shared contours `p2e2698ea209696` and `pe550b325539bcf` also supply 𝑠 and 𝒔. Check the separate joined cedilla, both levels of math indices and the two alternate bold weights. Changing the turns affects the fit of accents, the comma below and neighbors on both sides.
 
 ### The italic o lesson
 
 In an earlier pass the italic word spaces occupied too much of the line. Tightening *os* could not fix that. Once the spaces were reduced to 222 and 236 units, the pair itself still looked wider than *so*. A further ten-unit adjustment in 1.4 brought the nearest clearances to 80.5 versus 79.2 units in Italic and 76.9 versus 76.6 in Bold Italic. The closest points slide along the curves as the letters move. A ten-unit kern need not remove ten units of minimum clearance.
 
-| 1.5.1 shaped adjustment | Italic | Bold Italic |
+| 1.5.2 shaped adjustment | Italic | Bold Italic |
 |---|---:|---:|
-| `os` | −39 | −33 |
-| `so` | −36 | −30 |
+| `os` | −43 | −39 |
+| `so` | −34 | −28 |
+| `il` / `li` | −7 / −24 | −5 / −21 |
 | `om` | −11 | −7 |
 | `to` / `op` | −28 / −13 | −24 / −13 |
-| `bs` / `ps` | −23 / −23 | −22 / −21 |
+| `bs` / `ps` | −28 / −28 | −27 / −26 |
 | `wo` / `gg` | −21 / +31 | −23 / +37 |
 | `oc` / `ốc` / `oß` | −14 / −14 / −18 | −14 / −14 / −17 |
-| `ơs` / `øs` / `ǿs` | −35 / −22 / −16 | −35 / −22 / −15 |
+| `ơs` / `øs` / `ǿs` | −39 / −25 / −19 | −39 / −26 / −19 |
 
-**The number in the source is only one contribution.** For Italic `spacing.json` contains −29 for `o` followed by `s`. Existing positioning contributes −10. In Bold Italic these contributions are −22 and −11. Writing −39 into the Italic source row would overtighten the pair. Use the measured difference from the current total as a trial delta. Verify the new total after rebuilding. Never apply a text kerning recipe blindly to math lookups.
+**The number in the source is only one contribution.** For Italic `spacing.json` contains −33 for `o` followed by `s`. Existing positioning contributes −10. In Bold Italic these contributions are −28 and −11. Writing −43 into the Italic source row would overtighten the pair. Use the measured difference from the current total as a trial delta. Verify the new total after rebuilding. Never apply a text kerning recipe blindly to math lookups.
 
 The following read-only check measures the change in total advance with `kern` enabled, keeping glyph IDs fixed. To check a mark, inspect the glyph offsets too. An offset can move ink without changing the advance.
 
@@ -277,7 +289,7 @@ for style in ("Italic", "BoldItalic"):
 PY
 ```
 
-Read *osso, cosmos, post, almost, most, top, common, morning, suggest, hôm, thông*. Compare *re/ri*, *th/Th* and *We/Wê*. Read the full passage in [the italic test](../tests/italics.py). It measures 77,002 and 83,713 units with the 1.4 defaults. Its width changed by only 27 units in each weight during the last pass. A near-constant line length can conceal substantial local improvement or a pair of opposing errors.
+Read *osso, cosmos, post, almost, most, top, common, morning, suggest, hôm, thông*. Compare *re/ri*, *th/Th* and *We/Wê*. Read the full passage in [the italic test](../tests/italics.py). It measures 76,986 units in Italic and 83,701 in Bold Italic, down from 76,999 and 83,715 in 1.5.1. A near-constant line length can conceal substantial local improvement or a pair of opposing errors.
 
 ### Contexts and features
 
@@ -421,14 +433,13 @@ python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 python build.py --web
-sha256sum -c tests/SHA256SUMS.txt
 python build.py --web --out ../baseline --jobs 2
 python src/verify.py ../baseline/otf
 diff -qr build/otf ../baseline/otf
 diff -qr build/web ../baseline/web
 ```
 
-The checksums cover the five OTFs and four WOFF2s. On macOS, `shasum -a 256 -c tests/SHA256SUMS.txt` is an alternative. A clean rebuild with the pinned tools should match the release. Investigate unexpected differences before relying on a comparison. If the checkout lacks generated files, build first. The source build is self-contained once dependencies are installed.
+Compare the five OTFs and four WOFF2s against the corresponding release ZIP or the checksum manifest from an approved [test run](../tests/readme.md#local-results). A second build of the same sources checks reproducibility. Investigate unexpected differences before relying on the comparison.
 
 ### Iterate on the actual candidate
 
@@ -460,9 +471,9 @@ Use the [test guide](../tests/readme.md) for the additional dependencies, scope 
 ### Hand off a change or cut a release
 
 - For a working change, report the affected source keys and owners, measured before and after values, proof words or formulas, tests run, limitations and the next useful visual check. Keep the design reason here when it will affect later decisions. Put the dated change in [changelog.md](../changelog.md). Reserve the readme for installation and use.
-- For a release, reconcile `settings.json`, version checks, OpenType name IDs 3 and 5, CFF version and `head.fontRevision` across all nine files. Version 1.5.1 uses CFF 1.5.1 and revision 1.501. Preserve the family and style names, installable embedding setting `fsType=0`, Quoc Ho’s copyright and all upstream notices. Check that every copy of `OFL.txt` in the font ZIP starts with `Intreccio and Intreccio Math 1.5.1` for this release. Update the project heading for each new release and preserve the SIL OFL 1.1 license text.
+- For a release, reconcile `settings.json`, version checks, OpenType name IDs 3 and 5, CFF version and `head.fontRevision` across all nine files. Version 1.5.2 uses CFF 1.5.2 and revision 1.502. Preserve the family and style names, installable embedding setting `fsType=0`, Quoc Ho’s copyright and all upstream notices. Check that every copy of `OFL.txt` in the font ZIP starts with `Intreccio and Intreccio Math 1.5.2` for this release. Update the project heading for each new release and preserve the SIL OFL 1.1 license text.
 - Retain the documented ETbb, ET Bembo, XETBook, ETBook, Cardo, Garamond-Math, Euler and STIX Two provenance. Distinguish incorporated material from visual studies. Avoid reintroducing retired family names into distribution files.
-- Rebuild from clean sources. Refresh font checksums after reviewing all intended differences. Test the examples from a fresh extraction. Include `intreccio.sty` beside the OTFs and the compiled guide at `doc/intreccio.pdf`.
+- Rebuild from clean sources. Verify the packaged fonts against the checksums from the reviewed build. Test the examples from a fresh extraction. Include `intreccio.sty` beside the OTFs and the compiled guide at `doc/intreccio.pdf`.
 - Run `python tests/check_release.py dist/Intreccio-Fonts.zip`. Keep reports, comparison proofs, caches and TeX intermediates out of the ZIP. Publish the specimen and glyph sheet separately. A documentation-only edit should leave all nine font files byte-identical.
 
 The last proof is an ordinary page. Read a few lines without looking for the edited letter. Let the eye pass through prose, accents, italic passages, small indices and a displayed formula. If a detail repeatedly draws attention away from the argument, return to that line and identify which relationship has changed.

@@ -3711,7 +3711,7 @@
               </BaseRecord>
               <BaseRecord index="27">
                 <BaseAnchor index="0" Format="1">
-                  <XCoordinate value="325"/>
+                  <XCoordinate value="324"/>
                   <YCoordinate value="836"/>
                 </BaseAnchor>
                 <BaseAnchor index="1" Format="1">
@@ -3755,7 +3755,7 @@
               </BaseRecord>
               <BaseRecord index="29">
                 <BaseAnchor index="0" Format="1">
-                  <XCoordinate value="482"/>
+                  <XCoordinate value="481"/>
                   <YCoordinate value="836"/>
                 </BaseAnchor>
                 <BaseAnchor index="1" Format="1">
@@ -3763,7 +3763,7 @@
                   <YCoordinate value="-71"/>
                 </BaseAnchor>
                 <BaseAnchor index="2" Format="1">
-                  <XCoordinate value="488"/>
+                  <XCoordinate value="486"/>
                   <YCoordinate value="743"/>
                 </BaseAnchor>
                 <BaseAnchor index="3" Format="1">
@@ -3843,7 +3843,7 @@
               </BaseRecord>
               <BaseRecord index="33">
                 <BaseAnchor index="0" Format="1">
-                  <XCoordinate value="248"/>
+                  <XCoordinate value="247"/>
                   <YCoordinate value="836"/>
                 </BaseAnchor>
                 <BaseAnchor index="1" Format="1">
@@ -3909,7 +3909,7 @@
               </BaseRecord>
               <BaseRecord index="36">
                 <BaseAnchor index="0" Format="1">
-                  <XCoordinate value="381"/>
+                  <XCoordinate value="380"/>
                   <YCoordinate value="836"/>
                 </BaseAnchor>
                 <BaseAnchor index="1" Format="1">
@@ -3931,7 +3931,7 @@
               </BaseRecord>
               <BaseRecord index="37">
                 <BaseAnchor index="0" Format="1">
-                  <XCoordinate value="255"/>
+                  <XCoordinate value="254"/>
                   <YCoordinate value="836"/>
                 </BaseAnchor>
                 <BaseAnchor index="1" Format="1">
@@ -3939,7 +3939,7 @@
                   <YCoordinate value="-70"/>
                 </BaseAnchor>
                 <BaseAnchor index="2" Format="1">
-                  <XCoordinate value="261"/>
+                  <XCoordinate value="260"/>
                   <YCoordinate value="743"/>
                 </BaseAnchor>
                 <BaseAnchor index="3" Format="1">
@@ -4085,15 +4085,15 @@
               </BaseRecord>
               <BaseRecord index="44">
                 <BaseAnchor index="0" Format="1">
-                  <XCoordinate value="252"/>
+                  <XCoordinate value="254"/>
                   <YCoordinate value="498"/>
                 </BaseAnchor>
                 <BaseAnchor index="1" Format="1">
-                  <XCoordinate value="161"/>
+                  <XCoordinate value="162"/>
                   <YCoordinate value="-71"/>
                 </BaseAnchor>
                 <BaseAnchor index="2" Format="1">
-                  <XCoordinate value="349"/>
+                  <XCoordinate value="347"/>
                   <YCoordinate value="405"/>
                 </BaseAnchor>
                 <BaseAnchor index="3" Format="1">
@@ -4101,7 +4101,7 @@
                   <YCoordinate value="0"/>
                 </BaseAnchor>
                 <BaseAnchor index="4" Format="1">
-                  <XCoordinate value="194"/>
+                  <XCoordinate value="195"/>
                   <YCoordinate value="0"/>
                 </BaseAnchor>
               </BaseRecord>
@@ -6901,7 +6901,7 @@
               </BaseRecord>
               <BaseRecord index="172">
                 <BaseAnchor index="0" Format="1">
-                  <XCoordinate value="297"/>
+                  <XCoordinate value="296"/>
                   <YCoordinate value="1070"/>
                 </BaseAnchor>
                 <BaseAnchor index="1" Format="1">
@@ -6909,7 +6909,7 @@
                   <YCoordinate value="-70"/>
                 </BaseAnchor>
                 <BaseAnchor index="2" Format="1">
-                  <XCoordinate value="357"/>
+                  <XCoordinate value="356"/>
                   <YCoordinate value="977"/>
                 </BaseAnchor>
                 <BaseAnchor index="3" Format="1">
@@ -6945,7 +6945,7 @@
               </BaseRecord>
               <BaseRecord index="174">
                 <BaseAnchor index="0" Format="1">
-                  <XCoordinate value="255"/>
+                  <XCoordinate value="254"/>
                   <YCoordinate value="836"/>
                 </BaseAnchor>
                 <BaseAnchor index="1" Format="1">
@@ -6953,7 +6953,7 @@
                   <YCoordinate value="-329"/>
                 </BaseAnchor>
                 <BaseAnchor index="2" Format="1">
-                  <XCoordinate value="261"/>
+                  <XCoordinate value="260"/>
                   <YCoordinate value="743"/>
                 </BaseAnchor>
                 <BaseAnchor index="3" Format="1">
@@ -6989,7 +6989,7 @@
               </BaseRecord>
               <BaseRecord index="176">
                 <BaseAnchor index="0" Format="1">
-                  <XCoordinate value="255"/>
+                  <XCoordinate value="254"/>
                   <YCoordinate value="836"/>
                 </BaseAnchor>
                 <BaseAnchor index="1" Format="1">
@@ -7077,7 +7077,7 @@
               </BaseRecord>
               <BaseRecord index="180">
                 <BaseAnchor index="0" Format="1">
-                  <XCoordinate value="260"/>
+                  <XCoordinate value="259"/>
                   <YCoordinate value="836"/>
                 </BaseAnchor>
                 <BaseAnchor index="1" Format="1">
@@ -7085,7 +7085,7 @@
                   <YCoordinate value="-70"/>
                 </BaseAnchor>
                 <BaseAnchor index="2" Format="1">
-                  <XCoordinate value="299"/>
+                  <XCoordinate value="298"/>
                   <YCoordinate value="743"/>
                 </BaseAnchor>
                 <BaseAnchor index="3" Format="1">
@@ -7627,15 +7627,15 @@
               </BaseRecord>
               <BaseRecord index="205">
                 <BaseAnchor index="0" Format="1">
-                  <XCoordinate value="293"/>
+                  <XCoordinate value="295"/>
                   <YCoordinate value="732"/>
                 </BaseAnchor>
                 <BaseAnchor index="1" Format="1">
-                  <XCoordinate value="161"/>
+                  <XCoordinate value="162"/>
                   <YCoordinate value="-71"/>
                 </BaseAnchor>
                 <BaseAnchor index="2" Format="1">
-                  <XCoordinate value="358"/>
+                  <XCoordinate value="360"/>
                   <YCoordinate value="639"/>
                 </BaseAnchor>
                 <BaseAnchor index="3" Format="1">
@@ -7643,7 +7643,7 @@
                   <YCoordinate value="0"/>
                 </BaseAnchor>
                 <BaseAnchor index="4" Format="1">
-                  <XCoordinate value="194"/>
+                  <XCoordinate value="195"/>
                   <YCoordinate value="0"/>
                 </BaseAnchor>
               </BaseRecord>
@@ -7671,15 +7671,15 @@
               </BaseRecord>
               <BaseRecord index="207">
                 <BaseAnchor index="0" Format="1">
-                  <XCoordinate value="292"/>
+                  <XCoordinate value="294"/>
                   <YCoordinate value="723"/>
                 </BaseAnchor>
                 <BaseAnchor index="1" Format="1">
-                  <XCoordinate value="161"/>
+                  <XCoordinate value="162"/>
                   <YCoordinate value="-71"/>
                 </BaseAnchor>
                 <BaseAnchor index="2" Format="1">
-                  <XCoordinate value="366"/>
+                  <XCoordinate value="368"/>
                   <YCoordinate value="630"/>
                 </BaseAnchor>
                 <BaseAnchor index="3" Format="1">
@@ -7687,7 +7687,7 @@
                   <YCoordinate value="0"/>
                 </BaseAnchor>
                 <BaseAnchor index="4" Format="1">
-                  <XCoordinate value="194"/>
+                  <XCoordinate value="195"/>
                   <YCoordinate value="0"/>
                 </BaseAnchor>
               </BaseRecord>
@@ -7715,7 +7715,7 @@
               </BaseRecord>
               <BaseRecord index="209">
                 <BaseAnchor index="0" Format="1">
-                  <XCoordinate value="252"/>
+                  <XCoordinate value="254"/>
                   <YCoordinate value="498"/>
                 </BaseAnchor>
                 <BaseAnchor index="1" Format="1">
@@ -7723,7 +7723,7 @@
                   <YCoordinate value="-266"/>
                 </BaseAnchor>
                 <BaseAnchor index="2" Format="1">
-                  <XCoordinate value="349"/>
+                  <XCoordinate value="347"/>
                   <YCoordinate value="405"/>
                 </BaseAnchor>
                 <BaseAnchor index="3" Format="1">
@@ -7731,7 +7731,7 @@
                   <YCoordinate value="0"/>
                 </BaseAnchor>
                 <BaseAnchor index="4" Format="1">
-                  <XCoordinate value="194"/>
+                  <XCoordinate value="195"/>
                   <YCoordinate value="0"/>
                 </BaseAnchor>
               </BaseRecord>
@@ -7759,15 +7759,15 @@
               </BaseRecord>
               <BaseRecord index="211">
                 <BaseAnchor index="0" Format="1">
-                  <XCoordinate value="290"/>
+                  <XCoordinate value="292"/>
                   <YCoordinate value="713"/>
                 </BaseAnchor>
                 <BaseAnchor index="1" Format="1">
-                  <XCoordinate value="161"/>
+                  <XCoordinate value="162"/>
                   <YCoordinate value="-71"/>
                 </BaseAnchor>
                 <BaseAnchor index="2" Format="1">
-                  <XCoordinate value="369"/>
+                  <XCoordinate value="371"/>
                   <YCoordinate value="620"/>
                 </BaseAnchor>
                 <BaseAnchor index="3" Format="1">
@@ -7775,7 +7775,7 @@
                   <YCoordinate value="0"/>
                 </BaseAnchor>
                 <BaseAnchor index="4" Format="1">
-                  <XCoordinate value="194"/>
+                  <XCoordinate value="195"/>
                   <YCoordinate value="0"/>
                 </BaseAnchor>
               </BaseRecord>
@@ -10707,15 +10707,15 @@
               </BaseRecord>
               <BaseRecord index="345">
                 <BaseAnchor index="0" Format="1">
-                  <XCoordinate value="252"/>
+                  <XCoordinate value="254"/>
                   <YCoordinate value="498"/>
                 </BaseAnchor>
                 <BaseAnchor index="1" Format="1">
-                  <XCoordinate value="115"/>
+                  <XCoordinate value="116"/>
                   <YCoordinate value="-330"/>
                 </BaseAnchor>
                 <BaseAnchor index="2" Format="1">
-                  <XCoordinate value="349"/>
+                  <XCoordinate value="347"/>
                   <YCoordinate value="405"/>
                 </BaseAnchor>
                 <BaseAnchor index="3" Format="1">
@@ -10723,7 +10723,7 @@
                   <YCoordinate value="0"/>
                 </BaseAnchor>
                 <BaseAnchor index="4" Format="1">
-                  <XCoordinate value="194"/>
+                  <XCoordinate value="195"/>
                   <YCoordinate value="0"/>
                 </BaseAnchor>
               </BaseRecord>

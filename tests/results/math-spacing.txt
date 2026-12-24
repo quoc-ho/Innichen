@@ -1,3 +1,0 @@
-ell • 2,376 expressions
-ell • 11,020 measured pairs, 0 contacts, minimum 20.008 per 1,000 at case 1234
-Total • 2,376 expressions, 11,020 glyph pairs, 0 contacts

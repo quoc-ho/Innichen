@@ -33,13 +33,18 @@ def italic(root, style, ordinary, stroked):
     # Each group shares the same right profile at the height of s.
     target = {}
     for letters, k in [("oòóôõöōŏőȫȭȯȱọỏốồổỗộ", ordinary),
-                       ("ơớờởỡợ", -35), ("ø", -22), ("ǿ", stroked)]:
+                       ("ơớờởỡợ", -39), ("ø", stroked), ("ǿ", -19)]:
         for left, right in product(letters, "sśŝşšș"):
             target[left + right] = k
     assert len(target) == 168
-    # Check the other edge, the two short stems and the repeated letter.
-    values = (-10, -16, 1, -36, -19, -33) if style == "Italic" else (1, -7, 9, -30, -9, -32)
-    target.update(zip(("us", "si", "is", "so", "su", "ss"), values))
+    # Check both sides of s and the stem rhythm in lilies.
+    regular, bold = (
+        {"us": -10, "si": -15, "is": 1, "so": -34, "su": -19, "ss": -36,
+         "il": -7, "li": -24, "sl": -33, "ls": -7, "gs": -62, "rs": -46},
+        {"us": 1, "si": -7, "is": 9, "so": -28, "su": -9, "ss": -34,
+         "il": -5, "li": -21, "sl": -32, "ls": 0, "gs": -56, "rs": -44},
+    )
+    target.update(regular if style == "Italic" else bold)
     for folder, ext in [("otf", "otf"), ("web", "woff2")]:
         with TTFont(root / "build" / folder / f"Intreccio-{style}.{ext}") as tt:
             font = font_for_shaping(tt)
@@ -51,11 +56,21 @@ def italic(root, style, ordinary, stroked):
             delta = sum(q[1] for q in run) - sum(q[1] for q in plain)
             assert delta == expected, (style, word, expected, delta)
             runs[word] = run
+        # The ordinary neighbors of s must retain both adjustments in a word.
+        for left, middle, right in product("gilors", "sśŝşšș", "ilosu"):
+            word = left + middle + right
+            run = shape(font, word)
+            assert len(run) == 3 and run == shape(font, normalize("NFD", word)), (style, word)
+            first = shape(font, word[:2])
+            last = shape(font, word[1:])
+            assert run == first[:1] + last, (style, word, run)
+            runs[word] = run
         if ext == "otf":
             desktop = runs
         else:
             assert desktop == runs, style
-    print(style, len(target), "pairs passed in OTF and WOFF2, NFC and NFD")
+    print(style, len(target), "pairs and", len(desktop) - len(target),
+          "triples passed in OTF and WOFF2, NFC and NFD")
 
 
 def paths(gs, name):
@@ -112,6 +127,6 @@ def indices(root):
 
 if __name__ == "__main__":
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
-    italic(root, "Italic", -39, -16)
-    italic(root, "BoldItalic", -33, -15)
+    italic(root, "Italic", -43, -25)
+    italic(root, "BoldItalic", -39, -26)
     indices(root)

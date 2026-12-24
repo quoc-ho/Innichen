@@ -1,7 +1,25 @@
 # Generated fonts and documents
+/build/
+/src/Intreccio/build/
+/proof/
 *.pdf
 *.otf
 *.woff2
+
+# Local test reports, checksums and measurement directories
+/tests/results/
+/tests/SHA256SUMS.txt
+intreccio-measurements.*/
+
+# TeX intermediates
+*.aux
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+/doc/*.out
+/samples/*.out
+/tests/*.out
 
 # Created by https://www.toptal.com/developers/gitignore/api/macos,linux,windows,python,jspm
 # Edit at https://www.toptal.com/developers/gitignore?templates=macos,linux,windows,python,jspm
@@ -68,7 +86,6 @@ __pycache__/
 
 # Distribution / packaging
 .Python
-# build/
 develop-eggs/
 dist/
 downloads/

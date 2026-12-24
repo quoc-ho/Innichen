@@ -1,8 +1,0 @@
-Intreccio-Bold.otf {'exact': 57132, 'substituted': 138, 'ell': 39} mismatches 0 []
-Intreccio-Bold.woff2 {'exact': 57132, 'substituted': 138, 'ell': 39} mismatches 0 []
-Intreccio-BoldItalic.otf {'exact': 56834, 'substituted': 138, 'ell': 39} mismatches 0 []
-Intreccio-BoldItalic.woff2 {'exact': 56834, 'substituted': 138, 'ell': 39} mismatches 0 []
-Intreccio-Italic.otf {'exact': 57107, 'substituted': 138, 'ell': 39} mismatches 0 []
-Intreccio-Italic.woff2 {'exact': 57107, 'substituted': 138, 'ell': 39} mismatches 0 []
-Intreccio-Regular.otf {'exact': 56040, 'substituted': 99, 'ell': 39} mismatches 0 []
-Intreccio-Regular.woff2 {'exact': 56040, 'substituted': 99, 'ell': 39} mismatches 0 []

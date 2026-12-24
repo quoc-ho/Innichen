@@ -1,4 +1,4 @@
-# Intreccio & Intreccio Math 1.5.1
+# Intreccio & Intreccio Math 1.5.2
 
 [Read the specimen](https://github.com/quoc-ho/Intreccio/releases/latest/download/Intreccio-Specimen.pdf) · [Browse every glyph](https://github.com/quoc-ho/Intreccio/releases/latest/download/Intreccio-Glyphs.pdf) · [Download the fonts](https://github.com/quoc-ho/Intreccio/releases/latest/download/Intreccio-Fonts.zip) · [Changelog](changelog.md)
 

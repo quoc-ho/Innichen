@@ -239,7 +239,8 @@ def verify_indices(tt, master):
             assert [v.Value for v in t.CorrectionHeight] == expected
             assert [v.Value for v in t.KernValue] == values
             assert len(values) == len(expected) + 1
-    for suffix, x in (("", -20), (".s", -24), (".ss", -24)):
+    # Follow the repositioned h crest in all three optical sizes.
+    for suffix, x in (("", -22), (".s", -27), (".ss", -28)):
         h = source["uni210E" + suffix]
         assert h == source["uni210F" + suffix] == source["uni210F.bar" + suffix]
         assert h["TopRight"] == [[], [x]]
@@ -651,9 +652,9 @@ def verify(style, size, folder):
     top = tt["CFF "].cff.topDictIndex[0]
     assert names.getDebugName(1) == ("Intreccio Math" if is_math else "Intreccio")
     assert names.getDebugName(6) + ".otf" == filename
-    assert names.getDebugName(5) == "Version 1.5.1"
-    assert names.getDebugName(3).startswith("1.5.1;INCH;" + names.getDebugName(6) + ";")
-    assert top.version == "1.5.1" and abs(tt["head"].fontRevision - 1.501) < 0.00001
+    assert names.getDebugName(5) == "Version 1.5.2"
+    assert names.getDebugName(3) == f"1.5.2;INCH;{names.getDebugName(6)};20261224-152"
+    assert top.version == "1.5.2" and abs(tt["head"].fontRevision - 1.502) < 0.00001
     assert names.getDebugName(0).startswith("Copyright © 2026 Quoc Ho.")
     assert top.Copyright == "Copyright (c) 2026 Quoc Ho."
     if is_math:
@@ -728,7 +729,7 @@ def verify(style, size, folder):
             blank = 222 if style == "Italic" else 236
             for char in (" ", "\u00a0"):
                 assert tt["hmtx"][tt.getBestCmap()[ord(char)]][0] == blank
-            expected_o = (-39, -11, -28, -13) if style == "Italic" else (-33, -7, -24, -13)
+            expected_o = (-43, -11, -28, -13) if style == "Italic" else (-39, -7, -24, -13)
             for pair, goal in zip(("os", "om", "to", "op"), expected_o):
                 on, off = shape(font, pair), shape(font, pair, kern=False)
                 assert on[0][1] - off[0][1] == goal, (style, pair)

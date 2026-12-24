@@ -17,6 +17,7 @@ jobs:
             doc
             src
             samples
+            tests
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -52,7 +53,14 @@ jobs:
       - name: Package fonts and PDFs
         run: |
           mkdir dist
-          python -m zipfile -c dist/Intreccio-Fonts.zip build/otf build/web build/samples build/doc readme.md OFL.txt
+          # Keep only links to bundled files and public downloads.
+          sed -e 's|(samples/intreccio.sty)|(otf/intreccio.sty)|g' \
+              -e 's|(samples/Intreccio-Paper.tex)|(samples/tex/Intreccio-Paper.tex)|g' \
+              -e 's|(samples/Intreccio.html)|(samples/web/Intreccio.html)|g' \
+              -e 's| · \[Changelog\](changelog\.md)||g' \
+              readme.md > build/readme.md
+          python -m zipfile -c dist/Intreccio-Fonts.zip build/otf build/web build/samples build/doc build/readme.md OFL.txt
+          python tests/check_release.py dist/Intreccio-Fonts.zip
           cp samples/Intreccio-Specimen.pdf samples/Intreccio-Glyphs.pdf dist/
 
       - uses: actions/upload-artifact@v6

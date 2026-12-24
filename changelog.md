@@ -1,5 +1,14 @@
 # Intreccio and Intreccio Math
 
+## 1.5.2 · 24 December 2026
+
+- Matched the straight stems of italic *i*, *l* and *u* at 10° in both weights. Smoothed the turns into the ascenders and the join at the top of *ffl*. Adjusted hinting for dotted and accented forms.
+- Made the top of italic *s* slightly narrower and lighter. The upper half now carries about 4% less ink than the lower half. Its lean follows *o* in each weight. Updated *ś ŝ ş š ș*, their mark positions and spacing on both sides of *s*.
+- Balanced *il* and *li* in words such as *lilies*. Kept all glyph advances and word spaces unchanged.
+- Carried these adjustments into the mathematical italic alphabets and their smaller sizes. Updated accent positions and corner kerning, including the related forms of ℎ and ℏ.
+- Added checks for italic stem angles, curve joins and spacing around accented forms of *s*. The test runner now saves measurements and font checksums under `tests/results/`. Git ignores this directory along with `build/` and `proof/`.
+- Fixed the README links in the font ZIP to the bundled LuaLaTeX package, example paper and web sample.
+
 ## 1.5.1 · 24 December 2026
 
 - Reduced the lean of lowercase *s* in Italic and Bold Italic, including *ś ŝ ş š ș*. The new curves follow the slope of *o* more closely in words such as *music*, *inside* and *almost*.

@@ -9,6 +9,8 @@ def check_archive(path):
         names = archive.namelist()
         for name in names:
             entry = PurePosixPath(name.replace("\\", "/").casefold())
+            if entry.stem == "changelog":
+                raise ValueError(f"Keep the changelog outside release ZIPs: {name}")
             if "audit" in str(entry) or "results" in entry.parts:
                 raise ValueError(f"Keep reports and generated results outside release ZIPs: {name}")
             if entry.suffix == ".pdf" and not (
